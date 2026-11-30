@@ -1,0 +1,29 @@
+EN_US	ALPHA	OFF	false	true	q w e r t y u i o p || a s d f g h j k l || ⇧ z x c v b n m ⌫ || ?123 , ☺ EN pixelkeys . ↵
+EN_US	ALPHA	ONCE	false	true	Q W E R T Y U I O P || A S D F G H J K L || ⬆ Z X C V B N M ⌫ || ?123 , ☺ EN pixelkeys . ↵
+EN_US	ALPHA	CAPS_LOCK	false	true	Q W E R T Y U I O P || A S D F G H J K L || ⬆ Z X C V B N M ⌫ || ?123 , ☺ EN pixelkeys . ↵
+EN_US	SYMBOLS_1	OFF	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ EN pixelkeys . ↵
+EN_US	SYMBOLS_1	ONCE	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ EN pixelkeys . ↵
+EN_US	SYMBOLS_1	CAPS_LOCK	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ EN pixelkeys . ↵
+EN_US	SYMBOLS_2	OFF	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ EN pixelkeys . ↵
+EN_US	SYMBOLS_2	ONCE	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ EN pixelkeys . ↵
+EN_US	SYMBOLS_2	CAPS_LOCK	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ EN pixelkeys . ↵
+AVRO_BN	ALPHA	OFF	false	true	q w e r t y u i o p || a s d f g h j k l || ⇧ z x c v b n m ⌫ || ?123 , ☺ AVRO pixelkeys . ↵
+AVRO_BN	ALPHA	ONCE	false	true	Q W E R T Y U I O P || A S D F G H J K L || ⬆ Z X C V B N M ⌫ || ?123 , ☺ AVRO pixelkeys . ↵
+AVRO_BN	ALPHA	CAPS_LOCK	false	true	Q W E R T Y U I O P || A S D F G H J K L || ⬆ Z X C V B N M ⌫ || ?123 , ☺ AVRO pixelkeys . ↵
+AVRO_BN	SYMBOLS_1	OFF	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ AVRO pixelkeys . ↵
+AVRO_BN	SYMBOLS_1	ONCE	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ AVRO pixelkeys . ↵
+AVRO_BN	SYMBOLS_1	CAPS_LOCK	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ AVRO pixelkeys . ↵
+AVRO_BN	SYMBOLS_2	OFF	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ AVRO pixelkeys . ↵
+AVRO_BN	SYMBOLS_2	ONCE	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ AVRO pixelkeys . ↵
+AVRO_BN	SYMBOLS_2	CAPS_LOCK	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ AVRO pixelkeys . ↵
+BENGALI_NATIVE	ALPHA	OFF	false	true	ঙ য ড প ট চ জ হ গ ড় || ৃ ু ি া ্ ব ক ত দ || ⇧ ে র ন স ম ল ল ⌫ || ?123 , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	ALPHA	ONCE	false	true	ং য় ঢ ফ ঠ ছ ঝ ঞ ঘ ঢ় || ূ ী ৌ ৈ ো ভ খ থ ধ || ⬆ অ ণ শ ষ হ ৎ ঁ ⌫ || ?123 , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	ALPHA	CAPS_LOCK	false	true	ং য় ঢ ফ ঠ ছ ঝ ঞ ঘ ঢ় || ূ ী ৌ ৈ ো ভ খ থ ধ || ⬆ অ ণ শ ষ হ ৎ ঁ ⌫ || ?123 , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	SYMBOLS_1	OFF	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	SYMBOLS_1	ONCE	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	SYMBOLS_1	CAPS_LOCK	false	true	1 2 3 4 5 6 7 8 9 0 || @ # $ _ & - + ( ) / || =\< * " ' : ; ! ? ⌫ || ABC , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	SYMBOLS_2	OFF	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	SYMBOLS_2	ONCE	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ বাংলা pixelkeys . ↵
+BENGALI_NATIVE	SYMBOLS_2	CAPS_LOCK	false	true	~ ` | • √ π ÷ × § ∆ || £ ¢ € ¥ ^ ° = { } \ || 1/2 % © ® ™ ✓ [ ] ⌫ || ABC , ☺ বাংলা pixelkeys . ↵
+EN_US	ALPHA	OFF	true	false	1 2 3 4 5 6 7 8 9 0 || q w e r t y u i o p || a s d f g h j k l || ⇧ z x c v b n m ⌫ || ?123 , EN pixelkeys . ↵
+BENGALI_NATIVE	ALPHA	OFF	true	false	1 2 3 4 5 6 7 8 9 0 || ঙ য ড প ট চ জ হ গ ড় || ৃ ু ি া ্ ব ক ত দ || ⇧ ে র ন স ম ল ল ⌫ || ?123 , বাংলা pixelkeys . ↵
