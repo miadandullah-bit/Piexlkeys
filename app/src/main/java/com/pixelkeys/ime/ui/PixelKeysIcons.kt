@@ -5,7 +5,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.group
-import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
 /**
@@ -157,9 +156,9 @@ object PixelKeysIcons {
         ).apply {
             // Material Symbols SVGs use viewBox="0 -960 960 960"
             group(translationY = 960f) {
-                path(
-                    fill = SolidColor(Color.Black),
-                    pathData = PathParser().parsePathString(pathData).toNodes()
+                addPath(
+                    pathData = PathParser().parsePathString(pathData).toNodes(),
+                    fill = SolidColor(Color.Black)
                 )
             }
         }.build()
