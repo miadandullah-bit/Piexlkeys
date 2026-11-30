@@ -21,9 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -338,7 +335,7 @@ private fun ThemePresetCard(
                 if (onDelete != null) {
                     IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                         Icon(
-                            Icons.Outlined.DeleteOutline,
+                            PixelKeysIcons.DeleteOutline,
                             contentDescription = "Delete theme",
                             tint = spec.secondaryText,
                             modifier = Modifier.size(18.dp)
@@ -347,7 +344,7 @@ private fun ThemePresetCard(
                 }
                 if (selected) {
                     Icon(
-                        Icons.Outlined.CheckCircle,
+                        PixelKeysIcons.CheckCircle,
                         contentDescription = "Selected",
                         tint = spec.accentColor
                     )

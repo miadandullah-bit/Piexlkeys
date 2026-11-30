@@ -20,9 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -429,7 +426,7 @@ fun SettingsScreen(
                         )
                         IconButton(onClick = { showApiKey = !showApiKey }) {
                             Icon(
-                                imageVector = if (showApiKey) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                imageVector = if (showApiKey) PixelKeysIcons.VisibilityOff else PixelKeysIcons.Visibility,
                                 contentDescription = if (showApiKey) "Hide API key" else "Show API key",
                                 tint = StudioPalette.TextSecondary
                             )

@@ -1,0 +1,12 @@
+# Static ART Baseline Profile for Pixelkeys IME startup & hot typing paths
+HSPLcom/pixelkeys/ime/PixelKeysApp;->**(**)**
+HSPLcom/pixelkeys/ime/MainActivity;->**(**)**
+HSPLcom/pixelkeys/ime/ime/**;->**(**)**
+HSPLcom/pixelkeys/ime/keyboard/**;->**(**)**
+HSPLcom/pixelkeys/ime/engine/**;->**(**)**
+HSPLcom/pixelkeys/ime/theme/**;->**(**)**
+HSPLcom/pixelkeys/ime/data/**;->**(**)**
+HSPLcom/pixelkeys/ime/haptics/**;->**(**)**
+HSPLcom/pixelkeys/ime/ui/PixelKeysIcons;->**(**)**
+Landroidx/compose/runtime/**;
+Landroidx/compose/ui/**;

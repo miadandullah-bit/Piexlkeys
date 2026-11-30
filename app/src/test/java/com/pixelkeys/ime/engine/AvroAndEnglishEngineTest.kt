@@ -66,7 +66,7 @@ class AvroAndEnglishEngineTest {
         assertTrue(AvroPhoneticEngine.transliterate("a^").contains("ঁ"))
 
         // : → Visarga ঃ
-        assertTrue(AvroPhoneticEngine.transliterate("duH").contains("ঃ"))
+        assertTrue(AvroPhoneticEngine.transliterate("du:").contains("ঃ"))
 
         // . → Dari (।)
         assertTrue(AvroPhoneticEngine.transliterate("ami.").contains("।"))
@@ -155,8 +155,13 @@ class AvroAndEnglishEngineTest {
         val close = EnglishEngine.suggestWithAutocorrect("helo", autocorrectEnabled = true)
         assertTrue("Expected non-null autoCorrection for 'helo'", close.autoCorrection != null)
 
+        // Distance-2 typo on a >= 6-char word with matching first char autocorrects
+        val keybaord = EnglishEngine.suggestWithAutocorrect("keybaord", autocorrectEnabled = true)
+        assertEquals("keyboard", keybaord.autoCorrection)
+
+        // Short (< 6 char) distance-2 strings are preserved to avoid false positives
         val thnik = EnglishEngine.suggestWithAutocorrect("thnik", autocorrectEnabled = true)
-        assertTrue("Expected non-null autoCorrection for 'thnik'", thnik.autoCorrection != null)
+        assertNull(thnik.autoCorrection)
 
         val banglish = EnglishEngine.suggestWithAutocorrect("valobashi", autocorrectEnabled = true)
         assertNull(banglish.autoCorrection)
