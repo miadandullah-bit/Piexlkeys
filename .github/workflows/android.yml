@@ -63,5 +63,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/Pixelkeys-*.apk
+          files: |
+            app/build/outputs/apk/release/Pixelkeys-*-release-unsigned.apk
+            app/build/outputs/apk/debug/Pixelkeys-*.apk
           generate_release_notes: true
