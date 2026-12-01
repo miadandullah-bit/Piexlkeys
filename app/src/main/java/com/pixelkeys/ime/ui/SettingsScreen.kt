@@ -100,6 +100,7 @@ fun SettingsScreen(
     var aiStatusIsError by remember { mutableStateOf(false) }
     var testingAi by remember { mutableStateOf(false) }
     var clipStatusMsg by remember { mutableStateOf<String?>(null) }
+    var learnStatusMsg by remember { mutableStateOf<String?>(null) }
 
     fun showSection(cat: SettingsCategory): Boolean =
         selectedCategory == SettingsCategory.ALL || selectedCategory == cat
@@ -282,6 +283,30 @@ fun SettingsScreen(
                         checked = prefs.swipeTypingEnabled,
                         accent = accent
                     ) { scope.launch { repo.setSwipeTypingEnabled(it) } }
+
+                    StudioToggleRow(
+                        title = "Personal Learning",
+                        description = "Learn words you type often and suggest them first. Stored only on this device",
+                        checked = prefs.learningEnabled,
+                        accent = accent
+                    ) { scope.launch { repo.setLearningEnabled(it) } }
+
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                app.database.userWordDao().clearAll()
+                                app.personalLearning.clear()
+                                learnStatusMsg = "Cleared learned words."
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Clear Learned Words", color = Color(0xFFFF6B6B), fontSize = 12.sp)
+                    }
+
+                    if (learnStatusMsg != null) {
+                        Text(learnStatusMsg!!, color = StudioPalette.TextSecondary, fontSize = 11.sp)
+                    }
                 }
             }
         }
