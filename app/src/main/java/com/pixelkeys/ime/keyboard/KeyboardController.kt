@@ -10,12 +10,17 @@ import com.pixelkeys.ime.engine.EnglishEngine
 import com.pixelkeys.ime.engine.SwipePoint
 import com.pixelkeys.ime.haptics.HapticController
 import com.pixelkeys.ime.ime.TextTargetAdapter
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class AiRefineState(
     val isLoading: Boolean = false,
@@ -36,20 +41,52 @@ data class KeyboardUiState(
     val aiRefine: AiRefineState = AiRefineState()
 )
 
+private data class SuggestionCacheKey(
+    val composing: String,
+    val lang: InputLanguage,
+    val autocorrectEnabled: Boolean,
+    val userWordsVersion: Int
+)
+
+private data class CachedSuggestionOutput(
+    val displayComposing: String,
+    val suggestions: List<String>,
+    val autoCorrection: String?
+)
+
+private data class SuggestionRequest(
+    val epoch: Long,
+    val composing: String,
+    val displayComposing: String,
+    val lang: InputLanguage,
+    val userWords: List<String>,
+    val autocorrectEnabled: Boolean,
+    val cacheKey: SuggestionCacheKey
+)
+
 class KeyboardController(
     private val scope: CoroutineScope,
     private val prefsRepo: PreferencesRepository,
     private val hapticController: HapticController,
-    private var target: TextTargetAdapter
+    private var target: TextTargetAdapter,
+    private val suggestionDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
-    // Lazily initialize the Bangla fuzzy dictionary off the main thread
-    private val fuzzyDict by lazy { BanglaFuzzyDictionary.getInstance() }
     private val _uiState = MutableStateFlow(KeyboardUiState())
     val uiState: StateFlow<KeyboardUiState> = _uiState.asStateFlow()
 
     private var currentPrefs = KeyboardPreferences()
     private var lastShiftTapMs = 0L
     private var trackpadAccumulatedPx = 0f
+    private var userWordsVersion = 0
+    private var suggestionEpoch = 0L
+    private var suggestionsReadyEpoch = 0L
+    private var suggestionWorkerJob: Job? = null
+    private val suggestionChannel = Channel<SuggestionRequest>(Channel.CONFLATED)
+
+    private val suggestionCache = object : LinkedHashMap<SuggestionCacheKey, CachedSuggestionOutput>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<SuggestionCacheKey, CachedSuggestionOutput>?): Boolean =
+            size > 32
+    }
 
     fun updateTarget(newTarget: TextTargetAdapter) {
         target = newTarget
@@ -60,11 +97,19 @@ class KeyboardController(
     }
 
     fun updateUserWords(words: List<String>) {
-        _uiState.update { it.copy(userWords = words) }
+        if (words != _uiState.value.userWords) {
+            userWordsVersion++
+            synchronized(suggestionCache) {
+                suggestionCache.clear()
+            }
+            _uiState.update { it.copy(userWords = words) }
+        }
     }
 
     fun resetSession() {
         trackpadAccumulatedPx = 0f
+        suggestionEpoch++
+        suggestionsReadyEpoch = suggestionEpoch
         _uiState.update {
             it.copy(
                 composingWord = "",
@@ -124,21 +169,7 @@ class KeyboardController(
             charText[0].isLetter()
         ) {
             val newComposing = _uiState.value.composingWord + charText
-            val displayComposing = if (lang == InputLanguage.AVRO_BN) {
-                AvroPhoneticEngine.transliterate(newComposing)
-            } else {
-                newComposing
-            }
-            target.setComposingText(displayComposing)
-            val (newSuggestions, autoCorrection) = computeSuggestions(newComposing, lang)
-            _uiState.update {
-                it.copy(
-                    composingWord = newComposing,
-                    suggestions = newSuggestions,
-                    pendingAutoCorrection = autoCorrection,
-                    shiftState = if (it.shiftState == ShiftState.ONCE) ShiftState.OFF else it.shiftState
-                )
-            }
+            applyComposingWord(newComposing, lang, clearShiftOnce = true)
         } else {
             commitPendingComposing()
             target.commitText(charText)
@@ -164,27 +195,15 @@ class KeyboardController(
         if (composing.isNotEmpty()) {
             val trimmed = composing.dropLast(1)
             if (trimmed.isEmpty()) {
+                suggestionEpoch++
+                suggestionsReadyEpoch = suggestionEpoch
                 target.setComposingText("")
                 target.finishComposingText()
                 _uiState.update {
                     it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
                 }
             } else {
-                val lang = currentPrefs.activeLanguage
-                val display = if (lang == InputLanguage.AVRO_BN) {
-                    AvroPhoneticEngine.transliterate(trimmed)
-                } else {
-                    trimmed
-                }
-                target.setComposingText(display)
-                val (newSuggestions, autoCorrection) = computeSuggestions(trimmed, lang)
-                _uiState.update {
-                    it.copy(
-                        composingWord = trimmed,
-                        suggestions = newSuggestions,
-                        pendingAutoCorrection = autoCorrection
-                    )
-                }
+                applyComposingWord(trimmed, currentPrefs.activeLanguage, clearShiftOnce = false)
             }
         } else {
             target.deleteBackward(1)
@@ -214,15 +233,29 @@ class KeyboardController(
         val state = _uiState.value
         val composing = state.composingWord
         if (composing.isNotEmpty()) {
-            val toCommit = when (currentPrefs.activeLanguage) {
-                InputLanguage.AVRO_BN -> state.suggestions.firstOrNull() ?: AvroPhoneticEngine.transliterate(composing)
-                InputLanguage.EN_US -> if (currentPrefs.autocorrectEnabled) {
+            val lang = currentPrefs.activeLanguage
+            val suggestionsCurrent = suggestionsReadyEpoch == suggestionEpoch
+            val toCommit = when (lang) {
+                InputLanguage.AVRO_BN -> {
+                    if (suggestionsCurrent) {
+                        state.suggestions.firstOrNull() ?: AvroPhoneticEngine.transliterate(composing)
+                    } else {
+                        val key = SuggestionCacheKey(composing, lang, currentPrefs.autocorrectEnabled, userWordsVersion)
+                        val cached = synchronized(suggestionCache) { suggestionCache[key] }
+                        cached?.suggestions?.firstOrNull()
+                            ?: AvroPhoneticEngine.getCandidates(composing).firstOrNull()
+                            ?: AvroPhoneticEngine.transliterate(composing)
+                    }
+                }
+                InputLanguage.EN_US -> if (currentPrefs.autocorrectEnabled && suggestionsCurrent) {
                     state.pendingAutoCorrection ?: composing
                 } else {
                     composing
                 }
                 InputLanguage.BENGALI_NATIVE -> composing
             }
+            suggestionEpoch++
+            suggestionsReadyEpoch = suggestionEpoch
             target.commitText("$toCommit ")
             _uiState.update {
                 it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
@@ -243,6 +276,8 @@ class KeyboardController(
             style = currentPrefs.hapticStyle,
             soundEnabled = currentPrefs.soundEnabled
         )
+        suggestionEpoch++
+        suggestionsReadyEpoch = suggestionEpoch
         target.commitText("$word ")
         _uiState.update {
             it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
@@ -257,6 +292,8 @@ class KeyboardController(
     private fun commitPendingComposing() {
         val composing = _uiState.value.composingWord
         if (composing.isNotEmpty()) {
+            suggestionEpoch++
+            suggestionsReadyEpoch = suggestionEpoch
             val text = if (currentPrefs.activeLanguage == InputLanguage.AVRO_BN) {
                 AvroPhoneticEngine.transliterate(composing)
             } else {
@@ -354,6 +391,8 @@ class KeyboardController(
         _uiState.update { it.copy(swipePoints = emptyList()) }
         if (points.size < 4 || currentPrefs.activeLanguage != InputLanguage.EN_US) return
 
+        suggestionEpoch++
+        suggestionsReadyEpoch = suggestionEpoch
         val decoded = EnglishEngine.decodeSwipe(points, _uiState.value.userWords)
         val best = decoded.firstOrNull() ?: return
         target.commitText("$best ")
@@ -377,20 +416,108 @@ class KeyboardController(
         }
     }
 
-    private fun computeSuggestions(composing: String, lang: InputLanguage): Pair<List<String>, String?> {
+    private fun applyComposingWord(
+        newComposing: String,
+        lang: InputLanguage,
+        clearShiftOnce: Boolean
+    ) {
+        val autocorrect = currentPrefs.autocorrectEnabled
+        val cacheKey = SuggestionCacheKey(newComposing, lang, autocorrect, userWordsVersion)
+        val cached = synchronized(suggestionCache) { suggestionCache[cacheKey] }
+        if (cached != null) {
+            val epoch = ++suggestionEpoch
+            suggestionsReadyEpoch = epoch
+            target.setComposingText(cached.displayComposing)
+            _uiState.update {
+                it.copy(
+                    composingWord = newComposing,
+                    suggestions = cached.suggestions,
+                    pendingAutoCorrection = cached.autoCorrection,
+                    shiftState = if (clearShiftOnce && it.shiftState == ShiftState.ONCE) ShiftState.OFF else it.shiftState
+                )
+            }
+            return
+        }
+
+        val displayComposing = if (lang == InputLanguage.AVRO_BN) {
+            AvroPhoneticEngine.transliterate(newComposing)
+        } else {
+            newComposing
+        }
+        // Commit composing text to InputConnection immediately; never block typing on suggestions.
+        target.setComposingText(displayComposing)
+        val epoch = ++suggestionEpoch
+        val userWordsSnapshot = _uiState.value.userWords
+        _uiState.update {
+            it.copy(
+                composingWord = newComposing,
+                pendingAutoCorrection = null,
+                shiftState = if (clearShiftOnce && it.shiftState == ShiftState.ONCE) ShiftState.OFF else it.shiftState
+            )
+        }
+        ensureSuggestionWorker()
+        suggestionChannel.trySend(
+            SuggestionRequest(
+                epoch = epoch,
+                composing = newComposing,
+                displayComposing = displayComposing,
+                lang = lang,
+                userWords = userWordsSnapshot,
+                autocorrectEnabled = autocorrect,
+                cacheKey = cacheKey
+            )
+        )
+    }
+
+    private fun ensureSuggestionWorker() {
+        if (suggestionWorkerJob?.isActive == true) return
+        suggestionWorkerJob = scope.launch {
+            for (req in suggestionChannel) {
+                val (newSuggestions, autoCorrection) = withContext(suggestionDispatcher) {
+                    computeSuggestions(req.composing, req.lang, req.userWords, req.autocorrectEnabled)
+                }
+                if (req.epoch != suggestionEpoch ||
+                    _uiState.value.composingWord != req.composing ||
+                    currentPrefs.activeLanguage != req.lang
+                ) {
+                    continue
+                }
+                synchronized(suggestionCache) {
+                    suggestionCache[req.cacheKey] = CachedSuggestionOutput(
+                        displayComposing = req.displayComposing,
+                        suggestions = newSuggestions,
+                        autoCorrection = autoCorrection
+                    )
+                }
+                suggestionsReadyEpoch = req.epoch
+                _uiState.update {
+                    it.copy(
+                        suggestions = newSuggestions,
+                        pendingAutoCorrection = autoCorrection
+                    )
+                }
+            }
+        }
+    }
+
+    private fun computeSuggestions(
+        composing: String,
+        lang: InputLanguage,
+        userWords: List<String>,
+        autocorrectEnabled: Boolean
+    ): Pair<List<String>, String?> {
         return when (lang) {
             InputLanguage.EN_US -> {
                 val res = EnglishEngine.suggestWithAutocorrect(
                     composing = composing,
-                    userWords = _uiState.value.userWords,
-                    autocorrectEnabled = currentPrefs.autocorrectEnabled
+                    userWords = userWords,
+                    autocorrectEnabled = autocorrectEnabled
                 )
                 res.suggestions to res.autoCorrection
             }
             InputLanguage.AVRO_BN -> {
-                // Merge: Avro engine candidates + fuzzy dictionary lookup
                 val avroCandidates = AvroPhoneticEngine.getCandidates(composing)
-                val fuzzyCandidates = fuzzyDict.lookup(composing, maxResults = 5)
+                val fuzzyCandidates = BanglaFuzzyDictionary.getInstance().lookup(composing, maxResults = 5)
                 val merged = LinkedHashSet<String>()
                 merged.addAll(avroCandidates)
                 merged.addAll(fuzzyCandidates)

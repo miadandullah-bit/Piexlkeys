@@ -20,6 +20,9 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.pixelkeys.ime.PixelKeysApp
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
+import com.pixelkeys.ime.engine.AvroPhoneticEngine
+import com.pixelkeys.ime.engine.BanglaFuzzyDictionary
+import com.pixelkeys.ime.engine.EnglishEngine
 import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.keyboard.KeyboardController
 import com.pixelkeys.ime.keyboard.PixelKeysBoard
@@ -67,6 +70,12 @@ class PixelKeysImeService : InputMethodService(),
         )
         voiceController = VoiceTypingController(this) { spoken ->
             keyboardController.commitTextDirectly(spoken)
+        }
+
+        serviceScope.launch(Dispatchers.Default) {
+            EnglishEngine.warmUp()
+            AvroPhoneticEngine.warmUp()
+            BanglaFuzzyDictionary.getInstance()
         }
 
         serviceScope.launch {

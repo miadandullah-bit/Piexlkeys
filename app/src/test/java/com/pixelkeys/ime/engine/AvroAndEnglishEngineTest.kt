@@ -178,4 +178,28 @@ class AvroAndEnglishEngineTest {
         val decoded = EnglishEngine.decodeSwipe(points)
         assertTrue(decoded.contains("hi"))
     }
+
+    // ─── Phase 2: Index caching, warm-up & Trie prefix checks ─────────────────
+
+    @Test
+    fun englishUserWordsIndexRefreshesOnChange() {
+        EnglishEngine.warmUp()
+        val first = EnglishEngine.suggestWithAutocorrect("pixl", userWords = listOf("pixltest"), autocorrectEnabled = true)
+        assertTrue("Expected custom user word in suggestions", first.suggestions.contains("pixltest"))
+
+        val second = EnglishEngine.suggestWithAutocorrect("pixl", userWords = listOf("otherword"), autocorrectEnabled = true)
+        assertTrue("Expected stale user word to be evicted", !second.suggestions.contains("pixltest"))
+    }
+
+    @Test
+    fun avroTrieAndTransliterateCacheRemainConsistent() {
+        AvroPhoneticEngine.warmUp()
+        val prefixCandidates = AvroPhoneticEngine.getCandidates("am")
+        assertTrue("Prefix 'am' should surface phrase trie matches", prefixCandidates.isNotEmpty())
+
+        // Simulate typing forward then backspacing to verify cache matches fresh transliteration
+        val forward = listOf("b", "ba", "ban", "bang", "bangl", "bangla").map { AvroPhoneticEngine.transliterate(it) }
+        val backward = listOf("bangla", "bangl", "bang", "ban", "ba", "b").map { AvroPhoneticEngine.transliterate(it) }
+        assertEquals(forward.reversed(), backward)
+    }
 }
