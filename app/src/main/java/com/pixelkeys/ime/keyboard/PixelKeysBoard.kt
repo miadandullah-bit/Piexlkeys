@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -75,6 +76,29 @@ private data class KeyPreviewState(
     val isSecondary: Boolean
 )
 
+/**
+ * Phase 3A: the preview state used to live as bare snapshot state read in the
+ * board root, so every preview show/hide (and every root layout pass writing
+ * rootCoords) recomposed the whole board. Keeping it in this holder means the
+ * state is only *read* inside [KeyPreviewOverlay], so preview changes
+ * recompose just that small overlay. KeyCap reads rootCoords only through a
+ * provider lambda invoked during gestures, never during composition.
+ */
+private class KeyPreviewHolder {
+    var rootCoords by mutableStateOf<LayoutCoordinates?>(null)
+    var activePreview by mutableStateOf<KeyPreviewState?>(null)
+
+    fun show(preview: KeyPreviewState) {
+        activePreview = preview
+    }
+
+    fun hide(keyId: String) {
+        if (activePreview?.keyId == keyId) {
+            activePreview = null
+        }
+    }
+}
+
 @Composable
 fun PixelKeysBoard(
     controller: KeyboardController,
@@ -134,16 +158,14 @@ fun PixelKeysBoard(
         OneHandedMode.NONE -> Alignment.Center
     }
 
-    var rootCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    var activePreview by remember { mutableStateOf<KeyPreviewState?>(null) }
-    val density = LocalDensity.current
+    val previewHolder = remember { KeyPreviewHolder() }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .background(theme.boardBackground)
             .padding(bottom = 8.dp)
-            .onGloballyPositioned { rootCoords = it },
+            .onGloballyPositioned { previewHolder.rootCoords = it },
         contentAlignment = boardAlignment
     ) {
         Column(modifier = Modifier.fillMaxWidth(boardWidthFraction)) {
@@ -207,7 +229,7 @@ fun PixelKeysBoard(
                                 keyFontSizeSp = prefs.keyFontSizeSp,
                                 isTrackpadMode = isTrackpadMode,
                                 shiftState = shiftState,
-                                rootCoordsProvider = { rootCoords },
+                                rootCoordsProvider = { previewHolder.rootCoords },
                                 modifier = Modifier
                                     .weight(key.weight)
                                     .height(keyHeight),
@@ -217,12 +239,8 @@ fun PixelKeysBoard(
                                 onTrackpadStart = { controller.onTrackpadStart() },
                                 onTrackpadDrag = { controller.onTrackpadDrag(it) },
                                 onTrackpadEnd = { controller.onTrackpadEnd() },
-                                onPreviewShow = { preview -> activePreview = preview },
-                                onPreviewHide = { id ->
-                                    if (activePreview?.keyId == id) {
-                                        activePreview = null
-                                    }
-                                }
+                                onPreviewShow = previewHolder::show,
+                                onPreviewHide = previewHolder::hide
                             )
                         }
                     }
@@ -230,38 +248,47 @@ fun PixelKeysBoard(
             }
         }
 
-        // Zero-lag Compose key preview bubble
-        activePreview?.let { preview ->
-            val bubbleW = 46.dp
-            val bubbleH = 46.dp
-            val bubbleWPx = with(density) { bubbleW.roundToPx() }
-            val bubbleHPx = with(density) { bubbleH.roundToPx() }
-            val gapPx = with(density) { 4.dp.roundToPx() }
-            val rootW = rootCoords?.size?.width ?: 1080
-            val offsetX = (preview.centerX - bubbleWPx / 2).coerceIn(4, (rootW - bubbleWPx - 4).coerceAtLeast(4))
-            val offsetY = (preview.topY - bubbleHPx - gapPx).coerceAtLeast(2)
+        // Zero-lag Compose key preview bubble, in its own overlay composable
+        // so showing/hiding it never recomposes the board above.
+        KeyPreviewOverlay(holder = previewHolder, theme = theme)
+    }
+}
 
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .offset { IntOffset(offsetX, offsetY) }
-                    .zIndex(20f)
-                    .size(width = bubbleW, height = bubbleH)
-                    .shadow(6.dp, RoundedCornerShape(10.dp))
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (preview.isSecondary) theme.accentColor else theme.keySurface)
-                    .border(1.5.dp, theme.accentColor, RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                DotMatrixText(
-                    text = preview.text,
-                    color = if (preview.isSecondary) contrastTextOn(theme.accentColor) else theme.keyText,
-                    fontSize = 22.sp,
-                    typographyStyle = theme.typographyStyle,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
+@Composable
+private fun BoxScope.KeyPreviewOverlay(
+    holder: KeyPreviewHolder,
+    theme: KeyboardThemeSpec
+) {
+    val preview = holder.activePreview ?: return
+    val density = LocalDensity.current
+    val bubbleW = 46.dp
+    val bubbleH = 46.dp
+    val bubbleWPx = with(density) { bubbleW.roundToPx() }
+    val bubbleHPx = with(density) { bubbleH.roundToPx() }
+    val gapPx = with(density) { 4.dp.roundToPx() }
+    val rootW = holder.rootCoords?.size?.width ?: 1080
+    val offsetX = (preview.centerX - bubbleWPx / 2).coerceIn(4, (rootW - bubbleWPx - 4).coerceAtLeast(4))
+    val offsetY = (preview.topY - bubbleHPx - gapPx).coerceAtLeast(2)
+
+    Box(
+        modifier = Modifier
+            .align(Alignment.TopStart)
+            .offset { IntOffset(offsetX, offsetY) }
+            .zIndex(20f)
+            .size(width = bubbleW, height = bubbleH)
+            .shadow(6.dp, RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (preview.isSecondary) theme.accentColor else theme.keySurface)
+            .border(1.5.dp, theme.accentColor, RoundedCornerShape(10.dp)),
+        contentAlignment = Alignment.Center
+    ) {
+        DotMatrixText(
+            text = preview.text,
+            color = if (preview.isSecondary) contrastTextOn(theme.accentColor) else theme.keyText,
+            fontSize = 22.sp,
+            typographyStyle = theme.typographyStyle,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 

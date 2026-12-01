@@ -65,7 +65,41 @@ object KeyboardLayouts {
     private val bengaliRow3 = listOf("ে" to "এ", "র" to "ন", "ন" to "ণ", "স" to "শ", "ম" to "ষ", "ল" to "ৎ", "ল" to "ঁ")
     private val bengaliRow3Shift = listOf("অ" to "আ", "ণ" to "ন", "শ" to "স", "ষ" to "স", "হ" to "ঃ", "ৎ" to "ঁ", "ঁ" to "্")
 
+    // Phase 3A: getRows() used to allocate a fresh set of KeySpec lists on
+    // every shift/language/layer change. The row set is a pure function of
+    // (language x layer x shift x numberRow x emojiKey), so cache the built
+    // lists and hand back the same immutable instances — a shift toggle then
+    // only flips which cached reference the board renders.
+    private data class RowsKey(
+        val language: InputLanguage,
+        val layer: KeyboardLayer,
+        val shiftState: ShiftState,
+        val showNumberRow: Boolean,
+        val showEmojiKey: Boolean
+    )
+
+    private val rowsCache = HashMap<RowsKey, List<List<KeySpec>>>()
+
     fun getRows(
+        language: InputLanguage,
+        layer: KeyboardLayer,
+        shiftState: ShiftState,
+        showNumberRow: Boolean,
+        showEmojiKey: Boolean = true
+    ): List<List<KeySpec>> {
+        val cacheKey = RowsKey(language, layer, shiftState, showNumberRow, showEmojiKey)
+        synchronized(rowsCache) {
+            rowsCache[cacheKey]?.let { return it }
+        }
+        val built = buildRows(language, layer, shiftState, showNumberRow, showEmojiKey)
+        synchronized(rowsCache) {
+            // Another thread may have built the same key first; keep one
+            // canonical instance so callers always see the same reference.
+            return rowsCache.getOrPut(cacheKey) { built }
+        }
+    }
+
+    private fun buildRows(
         language: InputLanguage,
         layer: KeyboardLayer,
         shiftState: ShiftState,
@@ -118,7 +152,8 @@ object KeyboardLayouts {
                 rows.add(buildBottomBar(language, isSymbols = true, showEmojiKey = showEmojiKey))
             }
         }
-        return rows
+        // Defensive copy: the cached instance must never be mutated by a caller.
+        return rows.toList()
     }
 
     private fun buildBottomAlphaRow(midKeys: List<KeySpec>, isUpper: Boolean): List<KeySpec> {

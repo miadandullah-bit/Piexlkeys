@@ -6,6 +6,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontFamily
@@ -21,12 +22,18 @@ enum class KeyTypographyStyle {
     CLEAN_SANS
 }
 
+@Immutable
 data class KeyColorSwatch(
     val background: Color,
     val text: Color,
     val border: Color
 )
 
+// @Immutable: every property is a val of a stable type and the swatch list is
+// only ever built with listOf(...) at construction (see BuiltInThemes), so a
+// spec instance never changes after creation. Marking it stable lets Compose
+// skip board composables when the same theme instance is passed again.
+@Immutable
 data class KeyboardThemeSpec(
     val id: String,
     val name: String,
