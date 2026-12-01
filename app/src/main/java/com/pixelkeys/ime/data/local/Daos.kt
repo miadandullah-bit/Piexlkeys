@@ -56,4 +56,7 @@ interface UserWordDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(word: UserWordEntity)
+
+    @Query("DELETE FROM user_words")
+    suspend fun clearAll()
 }
