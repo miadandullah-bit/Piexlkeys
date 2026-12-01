@@ -7,6 +7,7 @@ import com.pixelkeys.ime.data.prefs.PreferencesRepository
 import com.pixelkeys.ime.engine.AvroPhoneticEngine
 import com.pixelkeys.ime.engine.BanglaFuzzyDictionary
 import com.pixelkeys.ime.engine.EnglishEngine
+import com.pixelkeys.ime.engine.NextWordModel
 import com.pixelkeys.ime.engine.SwipePoint
 import com.pixelkeys.ime.haptics.HapticController
 import com.pixelkeys.ime.ime.TextTargetAdapter
@@ -80,6 +81,9 @@ class KeyboardController(
     private var userWordsVersion = 0
     private var suggestionEpoch = 0L
     private var suggestionsReadyEpoch = 0L
+    // Step 2: last word committed with a trailing space, kept as the
+    // next-word prediction key. Session-only; resetSession clears it.
+    private var lastCommittedWord: String? = null
     private var suggestionWorkerJob: Job? = null
     private val suggestionChannel = Channel<SuggestionRequest>(Channel.CONFLATED)
 
@@ -108,6 +112,7 @@ class KeyboardController(
 
     fun resetSession() {
         trackpadAccumulatedPx = 0f
+        lastCommittedWord = null
         suggestionEpoch++
         suggestionsReadyEpoch = suggestionEpoch
         _uiState.update {
@@ -171,8 +176,17 @@ class KeyboardController(
             val newComposing = _uiState.value.composingWord + charText
             applyComposingWord(newComposing, lang, clearShiftOnce = true)
         } else {
+            val hadComposing = _uiState.value.composingWord.isNotEmpty()
             commitPendingComposing()
             target.commitText(charText)
+            if (!hadComposing) {
+                // A digit/punctuation committed straight into the target ends
+                // the word context: drop next-word predictions with it.
+                lastCommittedWord = null
+                if (_uiState.value.suggestions.isNotEmpty()) {
+                    _uiState.update { it.copy(suggestions = emptyList()) }
+                }
+            }
             if (_uiState.value.shiftState == ShiftState.ONCE) {
                 _uiState.update { it.copy(shiftState = ShiftState.OFF) }
             }
@@ -199,13 +213,26 @@ class KeyboardController(
                 suggestionsReadyEpoch = suggestionEpoch
                 target.setComposingText("")
                 target.finishComposingText()
+                // Step 2: composing backspaced to empty — the word before it
+                // in this session becomes the prediction context again.
                 _uiState.update {
-                    it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
+                    it.copy(
+                        composingWord = "",
+                        suggestions = predictionsFor(lastCommittedWord),
+                        pendingAutoCorrection = null
+                    )
                 }
             } else {
                 applyComposingWord(trimmed, currentPrefs.activeLanguage, clearShiftOnce = false)
             }
         } else {
+            // Deleting text already in the target: its new last word cannot be
+            // read back through TextTargetAdapter, so do not guess from stale
+            // session state — clear the prediction context instead.
+            lastCommittedWord = null
+            if (_uiState.value.suggestions.isNotEmpty()) {
+                _uiState.update { it.copy(suggestions = emptyList()) }
+            }
             target.deleteBackward(1)
         }
     }
@@ -257,8 +284,15 @@ class KeyboardController(
             suggestionEpoch++
             suggestionsReadyEpoch = suggestionEpoch
             target.commitText("$toCommit ")
+            // Step 2: the committed word becomes the next-word context; the
+            // bar shows its predictions instead of going empty.
+            lastCommittedWord = NextWordModel.normalize(toCommit).ifEmpty { null }
             _uiState.update {
-                it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
+                it.copy(
+                    composingWord = "",
+                    suggestions = predictionsFor(lastCommittedWord),
+                    pendingAutoCorrection = null
+                )
             }
         } else {
             target.commitText(" ")
@@ -279,8 +313,15 @@ class KeyboardController(
         suggestionEpoch++
         suggestionsReadyEpoch = suggestionEpoch
         target.commitText("$word ")
+        // Step 2: chain — the tapped word (composing suggestion or next-word
+        // chip alike) becomes the context for the next predictions.
+        lastCommittedWord = NextWordModel.normalize(word).ifEmpty { null }
         _uiState.update {
-            it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
+            it.copy(
+                composingWord = "",
+                suggestions = predictionsFor(lastCommittedWord),
+                pendingAutoCorrection = null
+            )
         }
     }
 
@@ -292,6 +333,10 @@ class KeyboardController(
     private fun commitPendingComposing() {
         val composing = _uiState.value.composingWord
         if (composing.isNotEmpty()) {
+            // Committed without a trailing space (language switch, editor
+            // action, drawer commit...): the prediction context no longer
+            // matches the text, so drop it rather than restore stale words.
+            lastCommittedWord = null
             suggestionEpoch++
             suggestionsReadyEpoch = suggestionEpoch
             val text = if (currentPrefs.activeLanguage == InputLanguage.AVRO_BN) {
@@ -498,6 +543,17 @@ class KeyboardController(
                 }
             }
         }
+    }
+
+    /**
+     * Step 2: next-word predictions for the suggestion bar while composing is
+     * empty. Synchronous on purpose: [NextWordModel.predict] is a map hit
+     * (plus the Step 3 personal hook), never a scan, so it does not need the
+     * suggestion worker channel. Max 3 chips, same as composing suggestions.
+     */
+    private fun predictionsFor(word: String?): List<String> {
+        if (word.isNullOrEmpty()) return emptyList()
+        return NextWordModel.predict(word, limit = 3)
     }
 
     private fun computeSuggestions(

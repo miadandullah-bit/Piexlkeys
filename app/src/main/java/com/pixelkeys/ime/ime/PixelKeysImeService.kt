@@ -24,6 +24,7 @@ import com.pixelkeys.ime.engine.AvroPhoneticEngine
 import com.pixelkeys.ime.engine.BanglaFuzzyDictionary
 import com.pixelkeys.ime.engine.DictionaryProvider
 import com.pixelkeys.ime.engine.EnglishEngine
+import com.pixelkeys.ime.engine.NextWordModel
 import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.keyboard.KeyboardController
 import com.pixelkeys.ime.keyboard.PixelKeysBoard
@@ -79,6 +80,14 @@ class PixelKeysImeService : InputMethodService(),
             runCatching {
                 assets.open(DictionaryProvider.ASSET_FILE_NAME).use { stream ->
                     EnglishEngine.installDictionary(DictionaryProvider.fromStream(stream))
+                }
+            }
+            // Step 2: load the bigram next-word model from assets, same
+            // off-main-thread warm-up; the hand-built core table serves
+            // until it lands.
+            runCatching {
+                assets.open(NextWordModel.ASSET_FILE_NAME).use { stream ->
+                    NextWordModel.installFromStream(stream)
                 }
             }
             EnglishEngine.warmUp()
