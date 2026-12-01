@@ -74,7 +74,7 @@ object EnglishEngine {
             }
 
         // Preserves allWords order within each length bucket for deterministic fuzzy ranking
-        val byLength: Array<List<String>> = Array(maxWordLength + 1) { emptyList() }.also { arr ->
+        val byLength: Array<List<String>> = Array<List<String>>(maxWordLength + 1) { emptyList() }.also { arr ->
             val buckets = Array(maxWordLength + 1) { mutableListOf<String>() }
             for (w in words) {
                 buckets[w.length].add(w)
