@@ -1,5 +1,6 @@
 package com.pixelkeys.ime.data.local
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -44,6 +45,10 @@ data class CustomThemeEntity(
     )
 }
 
+// @Immutable: all properties are vals of stable types, so an instance never
+// changes after creation; this lets Compose skip clipboard item composables
+// when the same instance is passed again.
+@Immutable
 @Entity(tableName = "clipboard_items")
 data class ClipboardItemEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
