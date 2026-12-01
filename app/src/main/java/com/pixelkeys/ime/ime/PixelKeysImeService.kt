@@ -19,12 +19,16 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.pixelkeys.ime.PixelKeysApp
+import com.pixelkeys.ime.data.local.UserWordDao
+import com.pixelkeys.ime.data.local.UserWordEntity
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.engine.AvroPhoneticEngine
 import com.pixelkeys.ime.engine.BanglaFuzzyDictionary
 import com.pixelkeys.ime.engine.DictionaryProvider
 import com.pixelkeys.ime.engine.EnglishEngine
 import com.pixelkeys.ime.engine.NextWordModel
+import com.pixelkeys.ime.engine.PersonalLearning
+import com.pixelkeys.ime.engine.PersonalWordStore
 import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.keyboard.KeyboardController
 import com.pixelkeys.ime.keyboard.PixelKeysBoard
@@ -68,8 +72,19 @@ class PixelKeysImeService : InputMethodService(),
             scope = serviceScope,
             prefsRepo = app.preferencesRepository,
             hapticController = app.hapticController,
-            target = adapter
+            target = adapter,
+            // Step 3: personal learning — the app-wide tracker plus its Room
+            // bridge. The controller loads the top-200 learned words per
+            // language in the background and flushes batched upserts on IO.
+            learning = app.personalLearning,
+            personalWordStore = DaoPersonalWordStore(app.database.userWordDao())
         )
+        // Step 3: feed the tracker's session-only personal bigrams into
+        // Step 2's prediction hook (the user_words schema stores single
+        // words only, so pairs are deliberately not persisted).
+        NextWordModel.personalProvider = NextWordModel.PersonalNextWordProvider { word, limit ->
+            app.personalLearning.personalNextWords(word, limit)
+        }
         voiceController = VoiceTypingController(this) { spoken ->
             keyboardController.commitTextDirectly(spoken)
         }
@@ -174,5 +189,33 @@ class PixelKeysImeService : InputMethodService(),
         store.clear()
         serviceScope.cancel()
         super.onDestroy()
+    }
+}
+
+/** Step 3: Room bridge for [PersonalLearning] over the user_words table. */
+private class DaoPersonalWordStore(
+    private val dao: UserWordDao
+) : PersonalWordStore {
+    override suspend fun loadTopWords(language: String): List<PersonalLearning.LearnedWord> =
+        dao.getTopWords(language).map { entity ->
+            PersonalLearning.LearnedWord(
+                word = entity.word,
+                language = entity.language,
+                frequency = entity.frequency,
+                lastUsedAt = entity.lastUsedAt
+            )
+        }
+
+    override suspend fun upsertAll(words: List<PersonalLearning.LearnedWord>) {
+        for (word in words) {
+            dao.upsert(
+                UserWordEntity(
+                    word = word.word,
+                    language = word.language,
+                    frequency = word.frequency,
+                    lastUsedAt = word.lastUsedAt
+                )
+            )
+        }
     }
 }
