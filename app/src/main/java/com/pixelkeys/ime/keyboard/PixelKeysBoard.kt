@@ -4,46 +4,29 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.pixelkeys.ime.ui.PixelKeysIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -62,42 +45,8 @@ import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.theme.DotMatrixText
 import com.pixelkeys.ime.theme.KeyboardThemeSpec
 import com.pixelkeys.ime.theme.contrastTextOn
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
-
-private data class KeyPreviewState(
-    val keyId: String,
-    val text: String,
-    val centerX: Int,
-    val topY: Int,
-    val isSecondary: Boolean
-)
-
-/**
- * Phase 3A: the preview state used to live as bare snapshot state read in the
- * board root, so every preview show/hide (and every root layout pass writing
- * rootCoords) recomposed the whole board. Keeping it in this holder means the
- * state is only *read* inside [KeyPreviewOverlay], so preview changes
- * recompose just that small overlay. KeyCap reads rootCoords only through a
- * provider lambda invoked during gestures, never during composition.
- */
-private class KeyPreviewHolder {
-    var rootCoords by mutableStateOf<LayoutCoordinates?>(null)
-    var activePreview by mutableStateOf<KeyPreviewState?>(null)
-
-    fun show(preview: KeyPreviewState) {
-        activePreview = preview
-    }
-
-    fun hide(keyId: String) {
-        if (activePreview?.keyId == keyId) {
-            activePreview = null
-        }
-    }
-}
 
 @Composable
 fun PixelKeysBoard(
@@ -209,42 +158,32 @@ fun PixelKeysBoard(
 
             val keyHeight = (54f * prefs.heightScale).dp
 
-            Column(
+            // Phase 3B: the whole key grid is one Canvas with one gesture
+            // handler (CanvasKeyGrid) instead of a Row/Column tree of
+            // per-key composables. The container keeps the old key Column's
+            // exact padding, so grid coordinates line up with the geometry
+            // the Rows produced.
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 5.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                    .padding(horizontal = 5.dp, vertical = 4.dp)
             ) {
-                rows.forEachIndexed { rowIndex, rowKeys ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        rowKeys.forEachIndexed { colIndex, key ->
-                            KeyCap(
-                                key = key,
-                                rowIndex = rowIndex,
-                                colIndex = colIndex,
-                                theme = theme,
-                                keyFontSizeSp = prefs.keyFontSizeSp,
-                                isTrackpadMode = isTrackpadMode,
-                                shiftState = shiftState,
-                                rootCoordsProvider = { previewHolder.rootCoords },
-                                modifier = Modifier
-                                    .weight(key.weight)
-                                    .height(keyHeight),
-                                onTap = { controller.onKeyTap(key) },
-                                onSecondaryTap = { sec -> controller.onSecondaryCharTap(sec) },
-                                onBackspaceRepeatTick = { controller.onBackspaceRepeatTick() },
-                                onTrackpadStart = { controller.onTrackpadStart() },
-                                onTrackpadDrag = { controller.onTrackpadDrag(it) },
-                                onTrackpadEnd = { controller.onTrackpadEnd() },
-                                onPreviewShow = previewHolder::show,
-                                onPreviewHide = previewHolder::hide
-                            )
-                        }
-                    }
-                }
+                CanvasKeyGrid(
+                    rows = rows,
+                    theme = theme,
+                    keyFontSizeSp = prefs.keyFontSizeSp,
+                    keyHeight = keyHeight,
+                    isTrackpadMode = isTrackpadMode,
+                    shiftState = shiftState,
+                    previewHolder = previewHolder,
+                    onTap = { controller.onKeyTap(it) },
+                    onSecondaryTap = { controller.onSecondaryCharTap(it) },
+                    onBackspaceRepeatTick = { controller.onBackspaceRepeatTick() },
+                    onTrackpadStart = { controller.onTrackpadStart() },
+                    onTrackpadDrag = { controller.onTrackpadDrag(it) },
+                    onTrackpadEnd = { controller.onTrackpadEnd() },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
 
@@ -383,213 +322,3 @@ private fun TopSuggestionBar(
     }
 }
 
-@Composable
-private fun KeyCap(
-    key: KeySpec,
-    rowIndex: Int,
-    colIndex: Int,
-    theme: KeyboardThemeSpec,
-    keyFontSizeSp: Float,
-    isTrackpadMode: Boolean,
-    shiftState: ShiftState,
-    rootCoordsProvider: () -> LayoutCoordinates?,
-    modifier: Modifier = Modifier,
-    onTap: () -> Unit,
-    onSecondaryTap: (String) -> Unit,
-    onBackspaceRepeatTick: () -> Unit,
-    onTrackpadStart: () -> Unit,
-    onTrackpadDrag: (Float) -> Unit,
-    onTrackpadEnd: () -> Unit,
-    onPreviewShow: (KeyPreviewState) -> Unit,
-    onPreviewHide: (String) -> Unit
-) {
-    val scope = rememberCoroutineScope()
-    var isPressed by remember { mutableStateOf(false) }
-    var keyCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
-
-    val currentKey by rememberUpdatedState(key)
-    val currentOnTap by rememberUpdatedState(onTap)
-    val currentOnSecondaryTap by rememberUpdatedState(onSecondaryTap)
-    val currentOnBackspaceRepeatTick by rememberUpdatedState(onBackspaceRepeatTick)
-    val currentOnTrackpadStart by rememberUpdatedState(onTrackpadStart)
-    val currentOnTrackpadDrag by rememberUpdatedState(onTrackpadDrag)
-    val currentOnTrackpadEnd by rememberUpdatedState(onTrackpadEnd)
-    val currentOnPreviewShow by rememberUpdatedState(onPreviewShow)
-    val currentOnPreviewHide by rememberUpdatedState(onPreviewHide)
-
-    val isColorBlock = !theme.keyColorBlocks.isNullOrEmpty()
-    val shape = if (key.type == KeyType.ACTION && !isColorBlock) {
-        CircleShape
-    } else {
-        RoundedCornerShape(theme.keyCornerRadiusDp.dp)
-    }
-
-    val swatch = theme.resolveKeySwatch(
-        rowIndex = rowIndex,
-        colIndex = colIndex,
-        key = key,
-        isShiftActive = shiftState != ShiftState.OFF
-    )
-
-    val baseBg = if (key.type == KeyType.SPACE && isTrackpadMode) {
-        theme.accentColor.copy(alpha = 0.25f)
-    } else {
-        swatch.background
-    }
-    val bgColor = if (isPressed) {
-        if (key.type == KeyType.ACTION || isColorBlock) baseBg.copy(alpha = 0.78f)
-        else theme.accentColor.copy(alpha = 0.28f)
-    } else {
-        baseBg
-    }
-    val textColor = swatch.text
-    val secondaryHintColor = if (isColorBlock) {
-        swatch.text.copy(alpha = 0.72f)
-    } else {
-        theme.secondaryText
-    }
-
-    fun updatePreview(isSecondary: Boolean) {
-        val kSpec = currentKey
-        if (kSpec.type != KeyType.CHAR) return
-        val kCoords = keyCoords
-        val rCoords = rootCoordsProvider()
-        if (kCoords != null && rCoords != null && kCoords.isAttached && rCoords.isAttached) {
-            val pos = rCoords.localPositionOf(kCoords, Offset.Zero)
-            val text = if (isSecondary && kSpec.secondaryLabel != null) kSpec.secondaryLabel else kSpec.label
-            currentOnPreviewShow(
-                KeyPreviewState(
-                    keyId = kSpec.id,
-                    text = text,
-                    centerX = (pos.x + kCoords.size.width / 2f).roundToInt(),
-                    topY = pos.y.roundToInt(),
-                    isSecondary = isSecondary
-                )
-            )
-        }
-    }
-
-    Box(
-        modifier = modifier
-            .onGloballyPositioned { keyCoords = it }
-            .graphicsLayer {
-                val scale = if (isPressed) 1.04f else 1f
-                scaleX = scale
-                scaleY = scale
-                translationY = if (isPressed) -3f else 0f
-            }
-            .clip(shape)
-            .background(bgColor)
-            .border(
-                width = if (isPressed) 1.5.dp else if (theme.isHardwareBevel) 1.2.dp else 0.7.dp,
-                color = if (isPressed) theme.accentColor else swatch.border,
-                shape = shape
-            )
-            .pointerInput(key.id) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    isPressed = true
-                    var isLongPressed = false
-                    var trackpadActive = false
-                    var lastX = down.position.x
-                    updatePreview(isSecondary = false)
-
-                    val longPressJob = scope.launch {
-                        val kSpec = currentKey
-                        when {
-                            kSpec.type == KeyType.BACKSPACE -> {
-                                delay(340L)
-                                isLongPressed = true
-                                while (true) {
-                                    currentOnBackspaceRepeatTick()
-                                    delay(45L)
-                                }
-                            }
-                            kSpec.type == KeyType.CHAR && kSpec.secondaryLabel != null -> {
-                                delay(300L)
-                                isLongPressed = true
-                                updatePreview(isSecondary = true)
-                            }
-                            kSpec.type == KeyType.SPACE -> {
-                                delay(260L)
-                                isLongPressed = true
-                                trackpadActive = true
-                                currentOnTrackpadStart()
-                            }
-                        }
-                    }
-
-                    try {
-                        if (currentKey.type == KeyType.SPACE) {
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull { it.id == down.id }
-                                if (change == null || !change.pressed) {
-                                    break
-                                }
-                                val dx = change.position.x - lastX
-                                lastX = change.position.x
-                                if (trackpadActive && dx != 0f) {
-                                    change.consume()
-                                    currentOnTrackpadDrag(dx)
-                                }
-                            }
-                        } else {
-                            waitForUpOrCancellation()
-                        }
-                    } finally {
-                        longPressJob.cancel()
-                        isPressed = false
-                        currentOnPreviewHide(currentKey.id)
-                    }
-
-                    val secLabel = currentKey.secondaryLabel
-                    if (trackpadActive) {
-                        currentOnTrackpadEnd()
-                    } else if (isLongPressed && currentKey.type == KeyType.CHAR && secLabel != null) {
-                        currentOnSecondaryTap(secLabel)
-                    } else if (!isLongPressed) {
-                        currentOnTap()
-                    }
-                }
-            },
-        contentAlignment = Alignment.Center
-    ) {
-        if (isTrackpadMode && key.type != KeyType.SPACE) {
-            DotMatrixText(
-                text = "•",
-                color = secondaryHintColor.copy(alpha = 0.55f),
-                fontSize = 14.sp,
-                typographyStyle = theme.typographyStyle
-            )
-        } else {
-            Box(modifier = Modifier.fillMaxSize().padding(3.dp)) {
-                if (key.secondaryLabel != null) {
-                    DotMatrixText(
-                        text = key.secondaryLabel,
-                        color = secondaryHintColor,
-                        fontSize = 8.5.sp,
-                        typographyStyle = theme.typographyStyle,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(end = 2.dp)
-                            .alpha(0.85f)
-                    )
-                }
-                DotMatrixText(
-                    text = if (isTrackpadMode && key.type == KeyType.SPACE) "◀  trackpad  ▶" else key.label,
-                    color = textColor,
-                    fontSize = when (key.type) {
-                        KeyType.SPACE -> 11.sp
-                        KeyType.SYMBOLS, KeyType.LANGUAGE -> 12.sp
-                        else -> keyFontSizeSp.sp
-                    },
-                    typographyStyle = theme.typographyStyle,
-                    fontWeight = if (key.type == KeyType.ACTION) FontWeight.Bold else FontWeight.Medium,
-                    maxLines = 1,
-                    modifier = Modifier.align(Alignment.Center)
-                )
-            }
-        }
-    }
-}
