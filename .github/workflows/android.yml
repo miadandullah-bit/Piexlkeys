@@ -30,17 +30,22 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+      - name: Build Debug & Release APKs
+        run: gradle assembleDebug assembleRelease --stacktrace
+
+      - name: Report APK Sizes
+        run: |
+          ls -lh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk
 
       - name: Run Unit Tests
         run: gradle testDebugUnitTest --stacktrace
-        continue-on-error: true
 
       - name: Rename APK for Release
         run: |
-          VERSION_TAG="${GITHUB_REF_NAME:-dev}"
-          cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/Pixelkeys-${VERSION_TAG}.apk"
+          RAW_TAG="${GITHUB_REF_NAME:-dev}"
+          SAFE_TAG="${RAW_TAG//\//-}"
+          cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/Pixelkeys-${SAFE_TAG}.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "app/build/outputs/apk/release/Pixelkeys-${SAFE_TAG}-release-unsigned.apk"
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
@@ -48,9 +53,17 @@ jobs:
           name: Pixelkeys-apk
           path: app/build/outputs/apk/debug/Pixelkeys-*.apk
 
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pixelkeys-release-apk
+          path: app/build/outputs/apk/release/Pixelkeys-*-release-unsigned.apk
+
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/Pixelkeys-*.apk
+          files: |
+            app/build/outputs/apk/release/Pixelkeys-*-release-unsigned.apk
+            app/build/outputs/apk/debug/Pixelkeys-*.apk
           generate_release_notes: true

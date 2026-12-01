@@ -21,10 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.GridView
+import com.pixelkeys.ime.ui.PixelKeysIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -280,7 +277,7 @@ private fun TopSuggestionBar(
     ) {
         IconButton(onClick = onToggleUtility, modifier = Modifier.size(34.dp)) {
             Icon(
-                imageVector = if (isDrawerOpen) Icons.Outlined.GridView else Icons.Outlined.ChevronRight,
+                imageVector = if (isDrawerOpen) PixelKeysIcons.GridView else PixelKeysIcons.ChevronRight,
                 contentDescription = "Utilities",
                 tint = if (isDrawerOpen) theme.accentColor else theme.secondaryText,
                 modifier = Modifier.size(20.dp)
@@ -334,7 +331,7 @@ private fun TopSuggestionBar(
 
         IconButton(onClick = onClipboardClick, modifier = Modifier.size(34.dp)) {
             Icon(
-                imageVector = Icons.Outlined.ContentPaste,
+                imageVector = PixelKeysIcons.ContentPaste,
                 contentDescription = "Clipboard",
                 tint = theme.secondaryText,
                 modifier = Modifier.size(18.dp)

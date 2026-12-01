@@ -10,10 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Keyboard
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Tune
+import com.pixelkeys.ime.ui.PixelKeysIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -127,21 +124,21 @@ fun PixelKeysStudioScreen(app: PixelKeysApp) {
                 NavigationBarItem(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    icon = { Icon(Icons.Outlined.Keyboard, contentDescription = "Trial") },
+                    icon = { Icon(PixelKeysIcons.Keyboard, contentDescription = "Trial") },
                     label = { Text("Trial") },
                     colors = navColors
                 )
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
-                    icon = { Icon(Icons.Outlined.Palette, contentDescription = "Themes") },
+                    icon = { Icon(PixelKeysIcons.Palette, contentDescription = "Themes") },
                     label = { Text("Themes") },
                     colors = navColors
                 )
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
-                    icon = { Icon(Icons.Outlined.Tune, contentDescription = "Settings") },
+                    icon = { Icon(PixelKeysIcons.Tune, contentDescription = "Settings") },
                     label = { Text("Settings") },
                     colors = navColors
                 )

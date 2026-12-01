@@ -23,18 +23,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.EmojiEmotions
-import androidx.compose.material.icons.outlined.Height
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.Numbers
-import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.AutoFixHigh
+import com.pixelkeys.ime.ui.PixelKeysIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -93,32 +82,32 @@ fun UtilityStripDrawer(
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        UtilityActionChip(Icons.Outlined.EmojiEmotions, "Emoji", theme) {
+        UtilityActionChip(PixelKeysIcons.EmojiEmotions, "Emoji", theme) {
             controller.openDrawer(UtilityDrawer.EMOJI_KAOMOJI)
         }
-        UtilityActionChip(Icons.Outlined.ContentPaste, "Clips", theme) {
+        UtilityActionChip(PixelKeysIcons.ContentPaste, "Clips", theme) {
             controller.openDrawer(UtilityDrawer.CLIPBOARD)
         }
-        UtilityActionChip(Icons.Outlined.Height, "Resize", theme) {
+        UtilityActionChip(PixelKeysIcons.Height, "Resize", theme) {
             controller.openDrawer(UtilityDrawer.RESIZE)
         }
-        UtilityActionChip(Icons.Outlined.Mic, "Voice", theme) {
+        UtilityActionChip(PixelKeysIcons.Mic, "Voice", theme) {
             controller.openDrawer(UtilityDrawer.VOICE)
         }
-        UtilityActionChip(Icons.Outlined.Translate, "Translate", theme) {
+        UtilityActionChip(PixelKeysIcons.Translate, "Translate", theme) {
             controller.openDrawer(UtilityDrawer.TRANSLATE)
         }
-        UtilityActionChip(Icons.Outlined.AutoFixHigh, "AI Refine", theme) {
+        UtilityActionChip(PixelKeysIcons.AutoFixHigh, "AI Refine", theme) {
             controller.openDrawer(UtilityDrawer.AI_REFINE)
         }
         UtilityActionChip(
-            icon = Icons.Outlined.Numbers,
+            icon = PixelKeysIcons.Numbers,
             label = if (prefs.showNumberRow) "123 On" else "123 Off",
             theme = theme
         ) {
             scope.launch { prefsRepo.setShowNumberRow(!prefs.showNumberRow) }
         }
-        UtilityActionChip(Icons.Outlined.Language, prefs.activeLanguage.shortLabel, theme) {
+        UtilityActionChip(PixelKeysIcons.Language, prefs.activeLanguage.shortLabel, theme) {
             scope.launch { prefsRepo.cycleLanguage(prefs.activeLanguage) }
         }
     }
@@ -334,7 +323,7 @@ fun ClipboardDrawer(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        Icons.Outlined.Refresh,
+                        PixelKeysIcons.Refresh,
                         contentDescription = "Sync clipboard",
                         tint = theme.keyText,
                         modifier = Modifier.size(13.dp)
@@ -425,7 +414,7 @@ fun ClipboardDrawer(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
-                                Icons.Outlined.PushPin,
+                                PixelKeysIcons.PushPin,
                                 contentDescription = "Pin",
                                 tint = if (clip.isPinned) theme.accentColor else theme.secondaryText,
                                 modifier = Modifier.size(16.dp)
@@ -436,7 +425,7 @@ fun ClipboardDrawer(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
-                                Icons.Outlined.DeleteOutline,
+                                PixelKeysIcons.DeleteOutline,
                                 contentDescription = "Delete",
                                 tint = theme.secondaryText,
                                 modifier = Modifier.size(16.dp)
@@ -548,7 +537,7 @@ fun VoiceDrawer(
             },
             colors = ButtonDefaults.buttonColors(containerColor = theme.actionSurface)
         ) {
-            Icon(Icons.Outlined.Mic, contentDescription = "Mic")
+            Icon(PixelKeysIcons.Mic, contentDescription = "Mic")
             Spacer(Modifier.width(6.dp))
             Text(if (state.isListening) "Stop" else "Speak")
         }
