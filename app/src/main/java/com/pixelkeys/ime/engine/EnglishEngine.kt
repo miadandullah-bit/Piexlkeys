@@ -97,6 +97,37 @@ object EnglishEngine {
     @Volatile
     private var cachedUserIndex: WordIndex? = null
 
+    /**
+     * Step 1: the real frequency-ranked dictionary, loaded from assets off the
+     * main thread during IME warm-up. While null (briefly at startup, and in
+     * unit tests) the bootstrap list above keeps suggestions working exactly
+     * as before.
+     */
+    @Volatile
+    private var dictionary: DictionaryProvider? = null
+
+    /**
+     * Installs the real dictionary. Any bootstrap-list words missing from it
+     * (app-specific terms like "pixel", "bangla", "kotlin") are appended at
+     * the lowest frequency rank so no previously suggestible word is lost.
+     */
+    fun installDictionary(provider: DictionaryProvider) {
+        val extra = baseDictionaryDistinct.filter { !provider.contains(it) }
+        dictionary = if (extra.isEmpty()) {
+            provider
+        } else {
+            DictionaryProvider.fromWords(provider.words + extra)
+        }
+    }
+
+    /** Removes the installed dictionary (tests only; production never calls this). */
+    fun uninstallDictionary() {
+        dictionary = null
+    }
+
+    /** Word count of the installed dictionary, 0 when on the bootstrap list. */
+    fun installedDictionarySize(): Int = dictionary?.size ?: 0
+
     private val dpBufferThreadLocal = object : ThreadLocal<IntArray>() {
         override fun initialValue(): IntArray = IntArray(64)
     }
@@ -140,6 +171,10 @@ object EnglishEngine {
     ): EnglishSuggestionResult {
         if (composing.isBlank()) return EnglishSuggestionResult(emptyList(), null)
         val lower = composing.lowercase()
+        val provider = dictionary
+        if (provider != null) {
+            return suggestWithProvider(composing, lower, userWords, autocorrectEnabled, provider)
+        }
         val index = getWordIndex(userWords)
         val isExactKnown = lower in index.wordSet || lower in index.lowercaseSet
 
@@ -230,6 +265,189 @@ object EnglishEngine {
             suggestions = chipCandidates,
             autoCorrection = if (shouldAutocorrect) bestFuzzyWord else null
         )
+    }
+
+    private class FuzzyCandidate(val word: String, val distance: Int, val rank: Int)
+
+    private const val MAX_FUZZY_WORD_LENGTH = 40
+    private const val MAX_FUZZY_EVALUATIONS = 600
+
+    /** Short words (<= 3 chars) autocorrect via transposition only to a top-100 word. */
+    private const val SHORT_TRANSPOSITION_MAX_RANK = 100
+
+    /**
+     * Step 1 suggestion path, used once the real dictionary is installed.
+     *
+     * Ranking: personal words first, then prefix matches in dictionary
+     * frequency order, then fuzzy candidates by frequency rank and finally
+     * edit distance. Autocorrect stays conservative (Banglish-safe): it only
+     * fires when there is no prefix match, for a distance-1 candidate
+     * (distance-2 only for words of length >= 6 sharing the first letter), or
+     * for a known contraction (distance-0). Very short words only autocorrect
+     * via an adjacent transposition to a top-100 word, so Banglish words like
+     * "ami" are never rewritten to "am" / "aim".
+     */
+    private fun suggestWithProvider(
+        composing: String,
+        lower: String,
+        userWords: List<String>,
+        autocorrectEnabled: Boolean,
+        provider: DictionaryProvider
+    ): EnglishSuggestionResult {
+        // Contractions count as distance-0 corrections.
+        val contraction = provider.correctionFor(lower)
+        if (contraction != null) {
+            return EnglishSuggestionResult(
+                suggestions = listOf(contraction),
+                autoCorrection = if (autocorrectEnabled) contraction else null
+            )
+        }
+
+        val userLower = HashSet<String>(userWords.size * 2)
+        for (w in userWords) userLower.add(w.lowercase())
+
+        val isExactKnown = provider.contains(lower) || lower in userLower
+
+        // Prefix matches: personal words first, then dictionary frequency order.
+        val prefixMatches = ArrayList<String>(3)
+        fun addPrefix(word: String) {
+            if (prefixMatches.size < 3 && word !in prefixMatches) prefixMatches.add(word)
+        }
+        for (w in userWords) {
+            if (w.isNotEmpty() && w.lowercase().startsWith(lower)) addPrefix(w)
+        }
+        for (w in provider.prefixMatches(lower, 3)) addPrefix(w)
+
+        if (isExactKnown) {
+            return EnglishSuggestionResult(
+                suggestions = if (prefixMatches.isEmpty()) listOf(composing) else prefixMatches,
+                autoCorrection = null
+            )
+        }
+
+        // With 3 prefix matches the chips are pure frequency-ranked predictions.
+        if (prefixMatches.size >= 3) {
+            return EnglishSuggestionResult(suggestions = prefixMatches, autoCorrection = null)
+        }
+
+        // Fuzzy scan: length buckets within +-2, but only candidates sharing
+        // the first letter or within length +-1 get a distance computation,
+        // and the number of evaluations is capped. The full word list is
+        // never copied on the keystroke path; the index was built at load.
+        val candidates = ArrayList<FuzzyCandidate>()
+        if (lower.length <= MAX_FUZZY_WORD_LENGTH) {
+            var evaluated = 0
+            val minLen = (lower.length - 2).coerceAtLeast(1)
+            val maxLen = (lower.length + 2).coerceAtMost(provider.maxWordLength)
+            scan@ for (len in minLen..maxLen) {
+                for (word in provider.lengthBucket(len)) {
+                    if (word in prefixMatches) continue
+                    if (word[0] != lower[0] && kotlin.math.abs(word.length - lower.length) > 1) continue
+                    if (++evaluated > MAX_FUZZY_EVALUATIONS) break@scan
+                    val d = damerauDistance(lower, word)
+                    if (d in 1..2) {
+                        candidates.add(FuzzyCandidate(word, d, provider.rankOf(word)))
+                    }
+                }
+            }
+        }
+
+        val best = candidates.minWithOrNull(
+            compareBy<FuzzyCandidate> { it.distance }.thenBy { it.rank }
+        )
+
+        val shouldAutocorrect = autocorrectEnabled &&
+            prefixMatches.isEmpty() &&
+            best != null &&
+            when (best.distance) {
+                1 -> lower.length >= 4 ||
+                    (isAdjacentTransposition(lower, best.word) && best.rank < SHORT_TRANSPOSITION_MAX_RANK)
+                2 -> lower.length >= 6 && best.word.firstOrNull() == lower.firstOrNull()
+                else -> false
+            }
+
+        val chipCandidates = ArrayList<String>(3)
+        fun addUnique(w: String) {
+            if (chipCandidates.size < 3 && w !in chipCandidates) chipCandidates.add(w)
+        }
+        if (!shouldAutocorrect) addUnique(composing)
+        for (w in prefixMatches) addUnique(w)
+        if (shouldAutocorrect && best != null) addUnique(best.word)
+        for (c in candidates.sortedWith(compareBy<FuzzyCandidate> { it.rank }.thenBy { it.distance })) {
+            addUnique(c.word)
+        }
+
+        return EnglishSuggestionResult(
+            suggestions = chipCandidates,
+            autoCorrection = if (shouldAutocorrect) best?.word else null
+        )
+    }
+
+    private class DamerauBuffers {
+        var prevPrev = IntArray(64)
+        var prev = IntArray(64)
+        var cur = IntArray(64)
+    }
+
+    private val damerauBuffersThreadLocal = object : ThreadLocal<DamerauBuffers>() {
+        override fun initialValue(): DamerauBuffers = DamerauBuffers()
+    }
+
+    /**
+     * Optimal-string-alignment Damerau-Levenshtein distance: one adjacent
+     * transposition ("teh" -> "the") costs a single edit.
+     */
+    private fun damerauDistance(a: String, b: String): Int {
+        val buffers = damerauBuffersThreadLocal.get() ?: DamerauBuffers()
+        val needed = b.length + 1
+        if (buffers.cur.size < needed) {
+            buffers.prevPrev = IntArray(needed)
+            buffers.prev = IntArray(needed)
+            buffers.cur = IntArray(needed)
+        }
+        var prevPrev = buffers.prevPrev
+        var prev = buffers.prev
+        var cur = buffers.cur
+        for (j in 0..b.length) prev[j] = j
+        for (i in 1..a.length) {
+            cur[0] = i
+            for (j in 1..b.length) {
+                val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+                var best = min(prev[j] + 1, min(cur[j - 1] + 1, prev[j - 1] + cost))
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+                    best = min(best, prevPrev[j - 2] + 1)
+                }
+                cur[j] = best
+            }
+            val tmp = prevPrev
+            prevPrev = prev
+            prev = cur
+            cur = tmp
+        }
+        val result = prev[b.length]
+        buffers.prevPrev = prevPrev
+        buffers.prev = prev
+        buffers.cur = cur
+        return result
+    }
+
+    /** True when [b] is [a] with exactly one pair of adjacent letters swapped. */
+    private fun isAdjacentTransposition(a: String, b: String): Boolean {
+        if (a.length != b.length) return false
+        var first = -1
+        var second = -1
+        for (i in a.indices) {
+            if (a[i] != b[i]) {
+                if (first < 0) {
+                    first = i
+                } else if (second < 0) {
+                    second = i
+                } else {
+                    return false
+                }
+            }
+        }
+        return first >= 0 && second == first + 1 && a[first] == b[second] && a[second] == b[first]
     }
 
     fun decodeSwipe(
