@@ -1,0 +1,10 @@
+english_words.txt — frequency-ranked English wordlist (top 20,000)
+
+Source: FrequencyWords project (hermitdave/FrequencyWords), file
+content/2018/en/en_50k.txt, derived from the OpenSubtitles2018 English
+corpus (http://opus.nlpl.eu/OpenSubtitles2018.php).
+
+Licence: content CC BY-SA 4.0 (generator code MIT), per the FrequencyWords
+repository README. This file keeps the top 20,000 alphabetic entries of
+that list, one word per line, in frequency order (line 1 = most frequent);
+occurrence counts were stripped.

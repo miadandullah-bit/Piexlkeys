@@ -22,6 +22,7 @@ import com.pixelkeys.ime.PixelKeysApp
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.engine.AvroPhoneticEngine
 import com.pixelkeys.ime.engine.BanglaFuzzyDictionary
+import com.pixelkeys.ime.engine.DictionaryProvider
 import com.pixelkeys.ime.engine.EnglishEngine
 import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.keyboard.KeyboardController
@@ -73,6 +74,13 @@ class PixelKeysImeService : InputMethodService(),
         }
 
         serviceScope.launch(Dispatchers.Default) {
+            // Step 1: load the real frequency-ranked dictionary from assets
+            // off the main thread; until it lands, the bootstrap list serves.
+            runCatching {
+                assets.open(DictionaryProvider.ASSET_FILE_NAME).use { stream ->
+                    EnglishEngine.installDictionary(DictionaryProvider.fromStream(stream))
+                }
+            }
             EnglishEngine.warmUp()
             AvroPhoneticEngine.warmUp()
             BanglaFuzzyDictionary.getInstance()
