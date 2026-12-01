@@ -1,0 +1,25 @@
+english_bigrams.txt — next-word (bigram) model for Piexlkeys Step 2.
+
+SOURCE
+Bigram counts: Peter Norvig's ngram data file "count_2w.txt"
+(https://norvig.com/ngrams/), derived from the Google Books Ngram corpus
+and published by the author for research/educational use. Unigram
+vocabulary and frequency ranks: FrequencyWords en_50k (OpenSubtitles2018,
+CC BY-SA 4.0) — the same top-20,000 list shipped in english_words.txt
+(Step 1).
+
+GENERATION (one-off, offline; the generator is not part of the app)
+1. Lowercased every bigram and kept only pairs where BOTH words appear in
+   the Step 1 top-20,000 dictionary and match [a-z]+('[a-z]+)?.
+2. Aggregated counts per (first word, next word), kept the top 5 next
+   words per first word by corpus count, and dropped first words whose
+   best continuation count was below 3,000.
+3. A small hand-built set of common-phrase overrides (thank -> you,
+   good -> morning/night/evening/afternoon/luck/job, how -> are/do/is/was,
+   happy -> birthday, merry -> christmas, see -> you, take -> care, ...)
+   was merged ahead of the corpus continuations, de-duplicated, cap 5.
+4. Emitted one line per first word, in dictionary frequency order:
+   "word<TAB>next1,next2,next3,next4,next5".
+
+Result: 11,589 first words, ~264 KB. Lookup at runtime is a single map
+hit (NextWordModel); nothing is scanned on the keystroke path.
