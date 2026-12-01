@@ -91,6 +91,12 @@ fun PixelKeysBoard(
         controller.uiState.map { it.suggestions }.distinctUntilChanged()
     }.collectAsState(initial = emptyList())
 
+    // Step 3: the controller marks WHY the first chip is special (frequent
+    // personal word or next-word prediction); the bar just renders it.
+    val topSuggestionKind by remember(controller) {
+        controller.uiState.map { it.topSuggestionKind }.distinctUntilChanged()
+    }.collectAsState(initial = TopSuggestionKind.NONE)
+
     val aiRefineState by remember(controller) {
         controller.uiState.map { it.aiRefine }.distinctUntilChanged()
     }.collectAsState(initial = AiRefineState())
@@ -144,6 +150,7 @@ fun PixelKeysBoard(
             TopSuggestionBar(
                 theme = theme,
                 suggestions = suggestions,
+                highlightFirst = topSuggestionKind != TopSuggestionKind.NONE,
                 isDrawerOpen = activeDrawer != UtilityDrawer.NONE,
                 onToggleUtility = { controller.toggleUtilityStrip() },
                 onSuggestionClick = { controller.onSuggestionSelected(it) },
@@ -262,6 +269,7 @@ fun PixelKeysBoard(
 private fun TopSuggestionBar(
     theme: KeyboardThemeSpec,
     suggestions: List<String>,
+    highlightFirst: Boolean = false,
     isDrawerOpen: Boolean,
     onToggleUtility: () -> Unit,
     onSuggestionClick: (String) -> Unit,
@@ -317,7 +325,15 @@ private fun TopSuggestionBar(
                     ) {
                         DotMatrixText(
                             text = word,
-                            color = if (index == 0) theme.keyText else theme.secondaryText,
+                            // Step 3: a frequent personal word or a next-word
+                            // prediction in the top slot renders in the theme
+                            // accent color (SemiBold, as the top chip already
+                            // was). Size and layout are unchanged.
+                            color = when {
+                                index == 0 && highlightFirst -> theme.accentColor
+                                index == 0 -> theme.keyText
+                                else -> theme.secondaryText
+                            },
                             fontSize = 13.sp,
                             typographyStyle = theme.typographyStyle,
                             fontWeight = if (index == 0) FontWeight.SemiBold else FontWeight.Normal,
