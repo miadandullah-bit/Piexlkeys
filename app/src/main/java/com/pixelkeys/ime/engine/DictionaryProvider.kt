@@ -46,7 +46,7 @@ class DictionaryProvider private constructor(
     val maxWordLength: Int = words.maxOfOrNull { it.length } ?: 0
 
     /** Length buckets in frequency order (index = word length). */
-    private val byLength: Array<List<String>> = Array(maxWordLength + 1) { emptyList() }.also { arr ->
+    private val byLength: Array<List<String>> = Array<List<String>>(maxWordLength + 1) { emptyList() }.also { arr ->
         val buckets = Array(maxWordLength + 1) { mutableListOf<String>() }
         for (w in words) buckets[w.length].add(w)
         for (len in 0..maxWordLength) {
