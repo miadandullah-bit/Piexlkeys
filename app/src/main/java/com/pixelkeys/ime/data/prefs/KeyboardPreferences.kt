@@ -98,6 +98,7 @@ data class KeyboardPreferences(
     val hapticStyle: HapticStyle = HapticStyle.CRISP,
     val soundEnabled: Boolean = false,
     val autocorrectEnabled: Boolean = true,
+    val learningEnabled: Boolean = true,
     val swipeTypingEnabled: Boolean = true,
     val clipboardAutoCapture: Boolean = true,
     val aiProvider: AiProvider = AiProvider.GEMINI,
@@ -148,6 +149,7 @@ class PreferencesRepository(private val context: Context) {
         val HAPTIC_STYLE = stringPreferencesKey("haptic_style")
         val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
         val AUTOCORRECT = booleanPreferencesKey("autocorrect_enabled")
+        val LEARNING_ENABLED = booleanPreferencesKey("learning_enabled")
         val SWIPE_TYPING = booleanPreferencesKey("swipe_typing_enabled")
         val CLIPBOARD_AUTO_CAPTURE = booleanPreferencesKey("clipboard_auto_capture")
         val AI_PROVIDER = stringPreferencesKey("ai_provider")
@@ -183,6 +185,7 @@ class PreferencesRepository(private val context: Context) {
             }.getOrDefault(HapticStyle.CRISP),
             soundEnabled = prefs[Keys.SOUND_ENABLED] ?: false,
             autocorrectEnabled = prefs[Keys.AUTOCORRECT] ?: true,
+            learningEnabled = prefs[Keys.LEARNING_ENABLED] ?: true,
             swipeTypingEnabled = prefs[Keys.SWIPE_TYPING] ?: true,
             clipboardAutoCapture = prefs[Keys.CLIPBOARD_AUTO_CAPTURE] ?: true,
             aiProvider = runCatching {
@@ -257,6 +260,10 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setAutocorrectEnabled(enabled: Boolean) {
         context.dataStore.edit { it[Keys.AUTOCORRECT] = enabled }
+    }
+
+    suspend fun setLearningEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.LEARNING_ENABLED] = enabled }
     }
 
     suspend fun setSwipeTypingEnabled(enabled: Boolean) {

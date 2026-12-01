@@ -8,6 +8,8 @@ import com.pixelkeys.ime.engine.AvroPhoneticEngine
 import com.pixelkeys.ime.engine.BanglaFuzzyDictionary
 import com.pixelkeys.ime.engine.EnglishEngine
 import com.pixelkeys.ime.engine.NextWordModel
+import com.pixelkeys.ime.engine.PersonalLearning
+import com.pixelkeys.ime.engine.PersonalWordStore
 import com.pixelkeys.ime.engine.SwipePoint
 import com.pixelkeys.ime.haptics.HapticController
 import com.pixelkeys.ime.ime.TextTargetAdapter
@@ -29,12 +31,26 @@ data class AiRefineState(
     val errorMessage: String? = null
 )
 
+/**
+ * Step 3: why the first suggestion chip is special, so the board can
+ * highlight it (accent + SemiBold) without guessing. PERSONAL_FREQUENT =
+ * a learned word typed at least [PersonalLearning.FREQUENT_THRESHOLD]
+ * times; NEXT_WORD_PREDICTION = the bar is showing Step 2 predictions
+ * while composing is empty.
+ */
+enum class TopSuggestionKind {
+    NONE,
+    PERSONAL_FREQUENT,
+    NEXT_WORD_PREDICTION
+}
+
 data class KeyboardUiState(
     val layer: KeyboardLayer = KeyboardLayer.ALPHA,
     val shiftState: ShiftState = ShiftState.OFF,
     val activeDrawer: UtilityDrawer = UtilityDrawer.NONE,
     val composingWord: String = "",
     val suggestions: List<String> = emptyList(),
+    val topSuggestionKind: TopSuggestionKind = TopSuggestionKind.NONE,
     val pendingAutoCorrection: String? = null,
     val isTrackpadMode: Boolean = false,
     val swipePoints: List<SwipePoint> = emptyList(),
@@ -46,7 +62,8 @@ private data class SuggestionCacheKey(
     val composing: String,
     val lang: InputLanguage,
     val autocorrectEnabled: Boolean,
-    val userWordsVersion: Int
+    val userWordsVersion: Int,
+    val learningVersion: Int
 )
 
 private data class CachedSuggestionOutput(
@@ -62,6 +79,8 @@ private data class SuggestionRequest(
     val lang: InputLanguage,
     val userWords: List<String>,
     val autocorrectEnabled: Boolean,
+    val userWordFrequencies: Map<String, Int>,
+    val suppressedCorrections: Set<String>,
     val cacheKey: SuggestionCacheKey
 )
 
@@ -70,7 +89,9 @@ class KeyboardController(
     private val prefsRepo: PreferencesRepository,
     private val hapticController: HapticController,
     private var target: TextTargetAdapter,
-    private val suggestionDispatcher: CoroutineDispatcher = Dispatchers.Default
+    private val suggestionDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    private val learning: PersonalLearning = PersonalLearning(),
+    private val personalWordStore: PersonalWordStore? = null
 ) {
     private val _uiState = MutableStateFlow(KeyboardUiState())
     val uiState: StateFlow<KeyboardUiState> = _uiState.asStateFlow()
@@ -84,6 +105,22 @@ class KeyboardController(
     // Step 2: last word committed with a trailing space, kept as the
     // next-word prediction key. Session-only; resetSession clears it.
     private var lastCommittedWord: String? = null
+    // Step 3: bumped whenever learning state that feeds ranking changes, so
+    // cached suggestion output never serves a stale personal ranking.
+    private var learningVersion = 0
+    private var loadedUserWordsLanguage: InputLanguage? = null
+
+    /** An autocorrection the user may be about to undo (see handleBackspace). */
+    private data class CorrectionUndo(
+        val original: String,
+        val corrected: String,
+        var deletesRemaining: Int
+    )
+
+    private var pendingCorrectionUndo: CorrectionUndo? = null
+
+    /** Original word whose retype (after a full undo) records a suppression. */
+    private var retypeOriginal: String? = null
     private var suggestionWorkerJob: Job? = null
     private val suggestionChannel = Channel<SuggestionRequest>(Channel.CONFLATED)
 
@@ -98,6 +135,64 @@ class KeyboardController(
 
     fun updatePreferences(prefs: KeyboardPreferences) {
         currentPrefs = prefs
+        // Step 3: the Settings toggle gates every learning write.
+        learning.enabled = prefs.learningEnabled
+        maybeLoadUserWords()
+    }
+
+    /**
+     * Step 3: loads the top-200 learned words for the active language from
+     * Room in the background, seeds the tracker, and feeds the words to the
+     * engines through [updateUserWords]. Runs once per language change;
+     * typing never waits on it.
+     */
+    private fun maybeLoadUserWords() {
+        val store = personalWordStore ?: return
+        val lang = currentPrefs.activeLanguage
+        if (lang == loadedUserWordsLanguage) return
+        loadedUserWordsLanguage = lang
+        scope.launch(Dispatchers.IO) {
+            val persisted = runCatching { store.loadTopWords(lang.name) }
+                .getOrDefault(emptyList())
+            learning.loadPersisted(lang.name, persisted)
+            refreshUserWordsFromTracker()
+        }
+    }
+
+    /** Pushes the tracker's top words for the active language into the UI state. */
+    private fun refreshUserWordsFromTracker() {
+        updateUserWords(learning.topWords(currentPrefs.activeLanguage.name))
+    }
+
+    /** Persists drained learning batches on IO; never blocks a keystroke. */
+    private fun flushLearning() {
+        val store = personalWordStore ?: run {
+            learning.drainPending()
+            return
+        }
+        val batch = learning.drainPending()
+        if (batch.isEmpty()) return
+        scope.launch(Dispatchers.IO) {
+            runCatching { store.upsertAll(batch) }
+        }
+    }
+
+    private fun maybeFlushLearning() {
+        if (learning.pendingCount() >= FLUSH_EVERY_COMMITS) flushLearning()
+    }
+
+    /**
+     * Step 3: records a word the user committed as typed (space/enter, or
+     * its own chip). Refreshes the engine-facing word list when the
+     * tracker's ranking state actually changed.
+     */
+    private fun recordTypedCommit(word: String, language: InputLanguage) {
+        val previous = lastCommittedWord
+        if (learning.recordCommit(word, language.name, previousWord = previous)) {
+            learningVersion++
+            if (language == currentPrefs.activeLanguage) refreshUserWordsFromTracker()
+        }
+        maybeFlushLearning()
     }
 
     fun updateUserWords(words: List<String>) {
@@ -113,12 +208,22 @@ class KeyboardController(
     fun resetSession() {
         trackpadAccumulatedPx = 0f
         lastCommittedWord = null
+        // Step 3: a new input session starts (the two-session new-word rule
+        // counts these), the previous session's pending learning is flushed,
+        // and any half-finished autocorrect-undo watch is dropped.
+        learning.beginSession()
+        flushLearning()
+        pendingCorrectionUndo = null
+        retypeOriginal = null
+        // Learned words may have been cleared from Settings meanwhile.
+        refreshUserWordsFromTracker()
         suggestionEpoch++
         suggestionsReadyEpoch = suggestionEpoch
         _uiState.update {
             it.copy(
                 composingWord = "",
                 suggestions = emptyList(),
+                topSuggestionKind = TopSuggestionKind.NONE,
                 pendingAutoCorrection = null,
                 isTrackpadMode = false,
                 swipePoints = emptyList(),
@@ -173,7 +278,15 @@ class KeyboardController(
             charText.length == 1 &&
             charText[0].isLetter()
         ) {
+            // Step 3: typing on means the user is not undoing the last
+            // autocorrection; if they are retyping it, the watch survives
+            // only while the new composing stays a prefix of the original.
+            pendingCorrectionUndo = null
+            val retype = retypeOriginal
             val newComposing = _uiState.value.composingWord + charText
+            if (retype != null && !retype.lowercase().startsWith(newComposing.lowercase())) {
+                retypeOriginal = null
+            }
             applyComposingWord(newComposing, lang, clearShiftOnce = true)
         } else {
             val hadComposing = _uiState.value.composingWord.isNotEmpty()
@@ -183,8 +296,12 @@ class KeyboardController(
                 // A digit/punctuation committed straight into the target ends
                 // the word context: drop next-word predictions with it.
                 lastCommittedWord = null
+                pendingCorrectionUndo = null
+                retypeOriginal = null
                 if (_uiState.value.suggestions.isNotEmpty()) {
-                    _uiState.update { it.copy(suggestions = emptyList()) }
+                    _uiState.update {
+                        it.copy(suggestions = emptyList(), topSuggestionKind = TopSuggestionKind.NONE)
+                    }
                 }
             }
             if (_uiState.value.shiftState == ShiftState.ONCE) {
@@ -215,10 +332,12 @@ class KeyboardController(
                 target.finishComposingText()
                 // Step 2: composing backspaced to empty — the word before it
                 // in this session becomes the prediction context again.
+                val predictions = predictionsFor(lastCommittedWord)
                 _uiState.update {
                     it.copy(
                         composingWord = "",
-                        suggestions = predictionsFor(lastCommittedWord),
+                        suggestions = predictions,
+                        topSuggestionKind = predictionKind(predictions),
                         pendingAutoCorrection = null
                     )
                 }
@@ -226,12 +345,25 @@ class KeyboardController(
                 applyComposingWord(trimmed, currentPrefs.activeLanguage, clearShiftOnce = false)
             }
         } else {
+            // Step 3: count deletes against a just-applied autocorrection —
+            // deleting the whole corrected word (+ its space) arms the
+            // retype watch for the original word.
+            val undo = pendingCorrectionUndo
+            if (undo != null) {
+                undo.deletesRemaining--
+                if (undo.deletesRemaining <= 0) {
+                    retypeOriginal = undo.original
+                    pendingCorrectionUndo = null
+                }
+            }
             // Deleting text already in the target: its new last word cannot be
             // read back through TextTargetAdapter, so do not guess from stale
             // session state — clear the prediction context instead.
             lastCommittedWord = null
             if (_uiState.value.suggestions.isNotEmpty()) {
-                _uiState.update { it.copy(suggestions = emptyList()) }
+                _uiState.update {
+                    it.copy(suggestions = emptyList(), topSuggestionKind = TopSuggestionKind.NONE)
+                }
             }
             target.deleteBackward(1)
         }
@@ -262,19 +394,27 @@ class KeyboardController(
         if (composing.isNotEmpty()) {
             val lang = currentPrefs.activeLanguage
             val suggestionsCurrent = suggestionsReadyEpoch == suggestionEpoch
+            // Step 3: the user deleted an autocorrection and retyped the
+            // original word — it commits exactly as typed, never corrected.
+            val isRetypedOriginal = lang == InputLanguage.EN_US &&
+                retypeOriginal != null &&
+                composing.equals(retypeOriginal, ignoreCase = true)
             val toCommit = when (lang) {
                 InputLanguage.AVRO_BN -> {
                     if (suggestionsCurrent) {
                         state.suggestions.firstOrNull() ?: AvroPhoneticEngine.transliterate(composing)
                     } else {
-                        val key = SuggestionCacheKey(composing, lang, currentPrefs.autocorrectEnabled, userWordsVersion)
+                        val key = SuggestionCacheKey(
+                            composing, lang, currentPrefs.autocorrectEnabled,
+                            userWordsVersion, learningVersion
+                        )
                         val cached = synchronized(suggestionCache) { suggestionCache[key] }
                         cached?.suggestions?.firstOrNull()
                             ?: AvroPhoneticEngine.getCandidates(composing).firstOrNull()
                             ?: AvroPhoneticEngine.transliterate(composing)
                     }
                 }
-                InputLanguage.EN_US -> if (currentPrefs.autocorrectEnabled && suggestionsCurrent) {
+                InputLanguage.EN_US -> if (currentPrefs.autocorrectEnabled && suggestionsCurrent && !isRetypedOriginal) {
                     state.pendingAutoCorrection ?: composing
                 } else {
                     composing
@@ -284,22 +424,63 @@ class KeyboardController(
             suggestionEpoch++
             suggestionsReadyEpoch = suggestionEpoch
             target.commitText("$toCommit ")
+
+            // Step 3 learning: only words committed as typed are learned. An
+            // autocorrection substitution is not learned — it arms the undo
+            // watch instead, so a full delete + retype can suppress it.
+            val wasAutoCorrected = lang == InputLanguage.EN_US && toCommit != composing
+            if (wasAutoCorrected) {
+                pendingCorrectionUndo = CorrectionUndo(
+                    original = composing,
+                    corrected = toCommit,
+                    deletesRemaining = toCommit.length + 1
+                )
+            } else {
+                pendingCorrectionUndo = null
+                if (isRetypedOriginal) {
+                    learning.recordSuppressedCorrection(composing, lang.name)
+                    learningVersion++
+                }
+                when (lang) {
+                    InputLanguage.EN_US -> recordTypedCommit(composing, lang)
+                    // Avro commits the transliterated Bangla word; that is
+                    // the word its suggestion bar shows, so that is what learns.
+                    InputLanguage.AVRO_BN -> recordTypedCommit(toCommit, lang)
+                    InputLanguage.BENGALI_NATIVE -> recordTypedCommit(composing, lang)
+                }
+            }
+            retypeOriginal = null
+
             // Step 2: the committed word becomes the next-word context; the
             // bar shows its predictions instead of going empty.
             lastCommittedWord = NextWordModel.normalize(toCommit).ifEmpty { null }
+            val predictions = predictionsFor(lastCommittedWord)
             _uiState.update {
                 it.copy(
                     composingWord = "",
-                    suggestions = predictionsFor(lastCommittedWord),
+                    suggestions = predictions,
+                    topSuggestionKind = predictionKind(predictions),
                     pendingAutoCorrection = null
                 )
             }
         } else {
+            pendingCorrectionUndo = null
             target.commitText(" ")
         }
     }
 
     private fun handleActionTap() {
+        // Step 3: an enter commit counts for learning just like a space
+        // commit. commitPendingComposing never autocorrects, so the typed
+        // word (or its Avro transliteration) is what was committed.
+        val composing = _uiState.value.composingWord
+        if (composing.isNotEmpty()) {
+            when (currentPrefs.activeLanguage) {
+                InputLanguage.AVRO_BN ->
+                    recordTypedCommit(AvroPhoneticEngine.transliterate(composing), InputLanguage.AVRO_BN)
+                else -> recordTypedCommit(composing, currentPrefs.activeLanguage)
+            }
+        }
         commitPendingComposing()
         target.performEditorAction()
     }
@@ -310,16 +491,35 @@ class KeyboardController(
             style = currentPrefs.hapticStyle,
             soundEnabled = currentPrefs.soundEnabled
         )
+        // Step 3 learning: tapping the chip that IS the typed word (or a
+        // next-word chip, when nothing is composing) is a normal commit; a
+        // different chip is a correction — it only teaches the tracker when
+        // the word is brand-new, which the tap explicitly confirms.
+        val lang = currentPrefs.activeLanguage
+        val composing = _uiState.value.composingWord
+        when {
+            composing.isEmpty() || word.equals(composing, ignoreCase = true) ->
+                recordTypedCommit(word, lang)
+            learning.recordChipSelection(word, lang.name) -> {
+                learningVersion++
+                if (lang == currentPrefs.activeLanguage) refreshUserWordsFromTracker()
+                maybeFlushLearning()
+            }
+        }
+        pendingCorrectionUndo = null
+        retypeOriginal = null
         suggestionEpoch++
         suggestionsReadyEpoch = suggestionEpoch
         target.commitText("$word ")
         // Step 2: chain — the tapped word (composing suggestion or next-word
         // chip alike) becomes the context for the next predictions.
         lastCommittedWord = NextWordModel.normalize(word).ifEmpty { null }
+        val predictions = predictionsFor(lastCommittedWord)
         _uiState.update {
             it.copy(
                 composingWord = "",
-                suggestions = predictionsFor(lastCommittedWord),
+                suggestions = predictions,
+                topSuggestionKind = predictionKind(predictions),
                 pendingAutoCorrection = null
             )
         }
@@ -346,7 +546,12 @@ class KeyboardController(
             }
             target.commitText(text)
             _uiState.update {
-                it.copy(composingWord = "", suggestions = emptyList(), pendingAutoCorrection = null)
+                it.copy(
+                    composingWord = "",
+                    suggestions = emptyList(),
+                    topSuggestionKind = TopSuggestionKind.NONE,
+                    pendingAutoCorrection = null
+                )
             }
         }
     }
@@ -442,7 +647,12 @@ class KeyboardController(
         val best = decoded.firstOrNull() ?: return
         target.commitText("$best ")
         _uiState.update {
-            it.copy(composingWord = "", suggestions = decoded, pendingAutoCorrection = null)
+            it.copy(
+                composingWord = "",
+                suggestions = decoded,
+                topSuggestionKind = personalKind(decoded),
+                pendingAutoCorrection = null
+            )
         }
     }
 
@@ -467,7 +677,7 @@ class KeyboardController(
         clearShiftOnce: Boolean
     ) {
         val autocorrect = currentPrefs.autocorrectEnabled
-        val cacheKey = SuggestionCacheKey(newComposing, lang, autocorrect, userWordsVersion)
+        val cacheKey = SuggestionCacheKey(newComposing, lang, autocorrect, userWordsVersion, learningVersion)
         val cached = synchronized(suggestionCache) { suggestionCache[cacheKey] }
         if (cached != null) {
             val epoch = ++suggestionEpoch
@@ -477,6 +687,7 @@ class KeyboardController(
                 it.copy(
                     composingWord = newComposing,
                     suggestions = cached.suggestions,
+                    topSuggestionKind = personalKind(cached.suggestions),
                     pendingAutoCorrection = cached.autoCorrection,
                     shiftState = if (clearShiftOnce && it.shiftState == ShiftState.ONCE) ShiftState.OFF else it.shiftState
                 )
@@ -493,9 +704,22 @@ class KeyboardController(
         target.setComposingText(displayComposing)
         val epoch = ++suggestionEpoch
         val userWordsSnapshot = _uiState.value.userWords
+        // Step 3: snapshot the ranking inputs (learned frequencies and
+        // suppressed corrections) with the request, like userWords.
+        val frequenciesSnapshot = if (lang == InputLanguage.EN_US) {
+            learning.frequencyMap(lang.name)
+        } else {
+            emptyMap()
+        }
+        val suppressedSnapshot = if (lang == InputLanguage.EN_US) {
+            learning.suppressedCorrections(lang.name)
+        } else {
+            emptySet()
+        }
         _uiState.update {
             it.copy(
                 composingWord = newComposing,
+                topSuggestionKind = personalKind(it.suggestions),
                 pendingAutoCorrection = null,
                 shiftState = if (clearShiftOnce && it.shiftState == ShiftState.ONCE) ShiftState.OFF else it.shiftState
             )
@@ -509,6 +733,8 @@ class KeyboardController(
                 lang = lang,
                 userWords = userWordsSnapshot,
                 autocorrectEnabled = autocorrect,
+                userWordFrequencies = frequenciesSnapshot,
+                suppressedCorrections = suppressedSnapshot,
                 cacheKey = cacheKey
             )
         )
@@ -519,7 +745,10 @@ class KeyboardController(
         suggestionWorkerJob = scope.launch {
             for (req in suggestionChannel) {
                 val (newSuggestions, autoCorrection) = withContext(suggestionDispatcher) {
-                    computeSuggestions(req.composing, req.lang, req.userWords, req.autocorrectEnabled)
+                    computeSuggestions(
+                        req.composing, req.lang, req.userWords, req.autocorrectEnabled,
+                        req.userWordFrequencies, req.suppressedCorrections
+                    )
                 }
                 if (req.epoch != suggestionEpoch ||
                     _uiState.value.composingWord != req.composing ||
@@ -538,6 +767,7 @@ class KeyboardController(
                 _uiState.update {
                     it.copy(
                         suggestions = newSuggestions,
+                        topSuggestionKind = personalKind(newSuggestions),
                         pendingAutoCorrection = autoCorrection
                     )
                 }
@@ -556,18 +786,41 @@ class KeyboardController(
         return NextWordModel.predict(word, limit = 3)
     }
 
+    /**
+     * Step 3: highlight reason for composing-mode suggestions — the first
+     * chip is a personal word typed at least [PersonalLearning.FREQUENT_THRESHOLD]
+     * times. (Prediction bars use [predictionKind] instead.)
+     */
+    private fun personalKind(suggestions: List<String>): TopSuggestionKind {
+        val first = suggestions.firstOrNull() ?: return TopSuggestionKind.NONE
+        val frequency = learning.frequencyOf(first, currentPrefs.activeLanguage.name)
+        return if (frequency >= PersonalLearning.FREQUENT_THRESHOLD) {
+            TopSuggestionKind.PERSONAL_FREQUENT
+        } else {
+            TopSuggestionKind.NONE
+        }
+    }
+
+    /** Step 3: highlight reason for Step 2 next-word prediction bars. */
+    private fun predictionKind(predictions: List<String>): TopSuggestionKind =
+        if (predictions.isEmpty()) TopSuggestionKind.NONE else TopSuggestionKind.NEXT_WORD_PREDICTION
+
     private fun computeSuggestions(
         composing: String,
         lang: InputLanguage,
         userWords: List<String>,
-        autocorrectEnabled: Boolean
+        autocorrectEnabled: Boolean,
+        userWordFrequencies: Map<String, Int> = emptyMap(),
+        suppressedCorrections: Set<String> = emptySet()
     ): Pair<List<String>, String?> {
         return when (lang) {
             InputLanguage.EN_US -> {
                 val res = EnglishEngine.suggestWithAutocorrect(
                     composing = composing,
                     userWords = userWords,
-                    autocorrectEnabled = autocorrectEnabled
+                    autocorrectEnabled = autocorrectEnabled,
+                    userWordFrequencies = userWordFrequencies,
+                    suppressedCorrections = suppressedCorrections
                 )
                 res.suggestions to res.autoCorrection
             }
@@ -581,5 +834,10 @@ class KeyboardController(
             }
             InputLanguage.BENGALI_NATIVE -> emptyList<String>() to null
         }
+    }
+
+    private companion object {
+        /** Step 3: pending learning is flushed to Room at most every 5 commits (and on session end). */
+        const val FLUSH_EVERY_COMMITS = 5
     }
 }

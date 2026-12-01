@@ -125,6 +125,19 @@ object EnglishEngine {
         dictionary = null
     }
 
+    /**
+     * Step 3: true when [word] is a known English word — in the installed
+     * real dictionary when present, or in the bootstrap list. Personal
+     * learning uses this to tell dictionary words from brand-new words.
+     */
+    fun isKnownWord(word: String): Boolean {
+        val lower = word.lowercase()
+        if (lower.isEmpty()) return false
+        val provider = dictionary
+        if (provider != null && provider.contains(lower)) return true
+        return lower in baseIndex.wordSet || lower in baseIndex.lowercaseSet
+    }
+
     /** Word count of the installed dictionary, 0 when on the bootstrap list. */
     fun installedDictionarySize(): Int = dictionary?.size ?: 0
 
@@ -156,24 +169,39 @@ object EnglishEngine {
     fun suggest(
         composing: String,
         userWords: List<String> = emptyList(),
-        autocorrectEnabled: Boolean = true
-    ): List<String> = suggestWithAutocorrect(composing, userWords, autocorrectEnabled).suggestions
+        autocorrectEnabled: Boolean = true,
+        userWordFrequencies: Map<String, Int> = emptyMap(),
+        suppressedCorrections: Set<String> = emptySet()
+    ): List<String> = suggestWithAutocorrect(
+        composing, userWords, autocorrectEnabled, userWordFrequencies, suppressedCorrections
+    ).suggestions
 
     /**
      * Returns up to 3 suggestions and an optional high-confidence autoCorrection.
      * Banglish / unknown words that aren't very close to an English word will NOT be
      * auto-corrected on Space; instead the exact typed word is preserved.
+     *
+     * Step 3 inputs (only used by the installed-dictionary path):
+     * [userWordFrequencies] maps lowercase learned words to their commit
+     * counts and adds a log(frequency) bonus to prefix ranking;
+     * [suppressedCorrections] holds lowercase words the user has un-corrected
+     * before, which are never autocorrected again.
      */
     fun suggestWithAutocorrect(
         composing: String,
         userWords: List<String> = emptyList(),
-        autocorrectEnabled: Boolean = true
+        autocorrectEnabled: Boolean = true,
+        userWordFrequencies: Map<String, Int> = emptyMap(),
+        suppressedCorrections: Set<String> = emptySet()
     ): EnglishSuggestionResult {
         if (composing.isBlank()) return EnglishSuggestionResult(emptyList(), null)
         val lower = composing.lowercase()
         val provider = dictionary
         if (provider != null) {
-            return suggestWithProvider(composing, lower, userWords, autocorrectEnabled, provider)
+            return suggestWithProvider(
+                composing, lower, userWords, autocorrectEnabled, provider,
+                userWordFrequencies, suppressedCorrections
+            )
         }
         val index = getWordIndex(userWords)
         val isExactKnown = lower in index.wordSet || lower in index.lowercaseSet
@@ -292,14 +320,19 @@ object EnglishEngine {
         lower: String,
         userWords: List<String>,
         autocorrectEnabled: Boolean,
-        provider: DictionaryProvider
+        provider: DictionaryProvider,
+        userWordFrequencies: Map<String, Int> = emptyMap(),
+        suppressedCorrections: Set<String> = emptySet()
     ): EnglishSuggestionResult {
+        // Step 3: a word the user once un-corrected is never autocorrected again.
+        val correctionSuppressed = lower in suppressedCorrections
+
         // Contractions count as distance-0 corrections.
         val contraction = provider.correctionFor(lower)
         if (contraction != null) {
             return EnglishSuggestionResult(
                 suggestions = listOf(contraction),
-                autoCorrection = if (autocorrectEnabled) contraction else null
+                autoCorrection = if (autocorrectEnabled && !correctionSuppressed) contraction else null
             )
         }
 
@@ -308,15 +341,23 @@ object EnglishEngine {
 
         val isExactKnown = provider.contains(lower) || lower in userLower
 
-        // Prefix matches: personal words first, then dictionary frequency order.
-        val prefixMatches = ArrayList<String>(3)
-        fun addPrefix(word: String) {
-            if (prefixMatches.size < 3 && word !in prefixMatches) prefixMatches.add(word)
+        // Prefix matches: with Step 3 frequencies, personal and dictionary
+        // candidates merge under one score (log-frequency bonus on top of
+        // the dictionary frequency score); without them, the Step 1 order
+        // stands — personal words first, then dictionary frequency order.
+        val prefixMatches = if (userWordFrequencies.isEmpty()) {
+            val list = ArrayList<String>(3)
+            fun addPrefix(word: String) {
+                if (list.size < 3 && word !in list) list.add(word)
+            }
+            for (w in userWords) {
+                if (w.isNotEmpty() && w.lowercase().startsWith(lower)) addPrefix(w)
+            }
+            for (w in provider.prefixMatches(lower, 3)) addPrefix(w)
+            list
+        } else {
+            scoredPrefixMatches(lower, userWords, userWordFrequencies, provider)
         }
-        for (w in userWords) {
-            if (w.isNotEmpty() && w.lowercase().startsWith(lower)) addPrefix(w)
-        }
-        for (w in provider.prefixMatches(lower, 3)) addPrefix(w)
 
         if (isExactKnown) {
             return EnglishSuggestionResult(
@@ -357,6 +398,7 @@ object EnglishEngine {
         )
 
         val shouldAutocorrect = autocorrectEnabled &&
+            !correctionSuppressed &&
             prefixMatches.isEmpty() &&
             best != null &&
             when (best.distance) {
@@ -381,6 +423,49 @@ object EnglishEngine {
             suggestions = chipCandidates,
             autoCorrection = if (shouldAutocorrect) best?.word else null
         )
+    }
+
+    /**
+     * Step 3 prefix ranking: one merged candidate set scored by
+     * score(word) = log(1 + personal frequency) + dictionary score, where
+     * the dictionary score is 1 / (1 + frequency rank) — so a frequently
+     * typed personal word beats a same-prefix dictionary word, a rarely
+     * typed one only edges out low-rank dictionary words, and pure
+     * dictionary words keep their Step 1 frequency order between
+     * themselves. Dedupes by lowercase, preferring the personal display
+     * form. Returns at most 3 chips, best first.
+     */
+    private fun scoredPrefixMatches(
+        lower: String,
+        userWords: List<String>,
+        userWordFrequencies: Map<String, Int>,
+        provider: DictionaryProvider
+    ): List<String> {
+        class Scored(val display: String, val score: Double, val rank: Int)
+
+        val byLower = LinkedHashMap<String, Scored>()
+        fun offer(display: String, personalFrequency: Int) {
+            if (display.isEmpty()) return
+            val key = display.lowercase()
+            if (!key.startsWith(lower)) return
+            val rank = provider.rankOf(key)
+            val dictScore = if (rank == Int.MAX_VALUE) 0.0 else 1.0 / (1.0 + rank)
+            val score = PersonalLearning.scoreBonus(personalFrequency) + dictScore
+            val existing = byLower[key]
+            if (existing == null || score > existing.score) {
+                byLower[key] = Scored(display, score, rank)
+            }
+        }
+        for (w in userWords) {
+            offer(w, userWordFrequencies[w.lowercase()] ?: 0)
+        }
+        for (w in provider.prefixMatches(lower, 10)) {
+            offer(w, userWordFrequencies[w.lowercase()] ?: 0)
+        }
+        return byLower.values
+            .sortedWith(compareByDescending<Scored> { it.score }.thenBy { it.rank })
+            .take(3)
+            .map { it.display }
     }
 
     private class DamerauBuffers {
