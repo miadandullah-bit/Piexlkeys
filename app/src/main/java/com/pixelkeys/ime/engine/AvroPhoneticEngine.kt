@@ -18,13 +18,21 @@ object AvroPhoneticEngine {
 
     // ─── Token types ──────────────────────────────────────────────────────────
 
-    private data class PhoneticRule(
+    private data class VowelRule(
         val roman: String,
-        val bangla: String,
-        val isVowel: Boolean = false,
-        val isConsonant: Boolean = false,
-        val isSpecial: Boolean = false
+        val independent: String,
+        val kar: String
     )
+
+    private data class ConsonantRule(
+        val roman: String,
+        val bangla: String
+    )
+
+    private class PhraseTrieNode {
+        val children: LinkedHashMap<Char, PhraseTrieNode> = LinkedHashMap(4)
+        var words: List<String> = emptyList()
+    }
 
     // ─── Sorted by length DESC for longest-match priority ─────────────────────
 
@@ -33,107 +41,122 @@ object AvroPhoneticEngine {
      * Independent form is used at word start or after another vowel.
      * Kar form is appended directly after a consonant base.
      */
-    private val vowelRules: List<Triple<String, String, String>> = listOf(
+    private val vowelRules: List<VowelRule> = listOf(
         // key        independent    kar
-        Triple("OI",  "ঐ",           "ৈ"),
-        Triple("OU",  "ঔ",           "ৌ"),
-        Triple("rri", "ঋ",           "ৃ"),
-        Triple("oo",  "উ",           "ু"),  // alias for U
-        Triple("ee",  "ঈ",           "ী"),  // alias for I
-        Triple("aa",  "আ",           "া"),  // double-a alias
-        Triple("O",   "ও",           "ো"),
-        Triple("I",   "ঈ",           "ী"),
-        Triple("U",   "ঊ",           "ূ"),
-        Triple("a",   "আ",           "া"),
-        Triple("e",   "এ",           "ে"),
-        Triple("i",   "ই",           "ি"),
-        Triple("o",   "অ",           ""),   // 'o' after consonant = inherent (empty kar)
-        Triple("u",   "উ",           "ু")
-    ).sortedByDescending { it.first.length }
+        VowelRule("OI",  "ঐ",           "ৈ"),
+        VowelRule("OU",  "ঔ",           "ৌ"),
+        VowelRule("rri", "ঋ",           "ৃ"),
+        VowelRule("oo",  "উ",           "ু"),  // alias for U
+        VowelRule("ee",  "ঈ",           "ী"),  // alias for I
+        VowelRule("aa",  "আ",           "া"),  // double-a alias
+        VowelRule("O",   "ও",           "ো"),
+        VowelRule("I",   "ঈ",           "ী"),
+        VowelRule("U",   "ঊ",           "ূ"),
+        VowelRule("a",   "আ",           "া"),
+        VowelRule("e",   "এ",           "ে"),
+        VowelRule("i",   "ই",           "ি"),
+        VowelRule("o",   "অ",           ""),   // 'o' after consonant = inherent (empty kar)
+        VowelRule("u",   "উ",           "ু")
+    ).sortedByDescending { it.roman.length }
 
     /**
      * Consonant rules sorted longest-first.
-     * Value = (bangla character, isConjunctEligible)
      * Special conjunct clusters are handled before single consonants.
      */
-    private val consonantRules: List<Pair<String, String>> = listOf(
+    private val consonantRules: List<ConsonantRule> = listOf(
         // ── Special clusters (must come before component letters) ───────────
-        "kkh"  to "ক্ষ",   // ক্ষ via kkh
-        "ksh"  to "ক্ষ",   // ক্ষ alternate
-        "jNG"  to "জ্ঞ",   // জ্ঞ
-        "gg"   to "জ্ঞ",   // জ্ঞ alternate (Avro 5 compat)
-        "ngg"  to "ঙ্গ",   // ঙ্গ
-        "ndr"  to "ন্দ্র", // ন্দ্র
-        "ShN"  to "ষ্ণ",   // ষ্ণ
-        "hm"   to "হ্ম",   // হ্ম (Brahmin cluster)
-        "ng"   to "ং",     // Anusvara
-        "NY"   to "ঞ",
+        ConsonantRule("kkh",  "ক্ষ"),   // ক্ষ via kkh
+        ConsonantRule("ksh",  "ক্ষ"),   // ক্ষ alternate
+        ConsonantRule("jNG",  "জ্ঞ"),   // জ্ঞ
+        ConsonantRule("gg",   "জ্ঞ"),   // জ্ঞ alternate (Avro 5 compat)
+        ConsonantRule("ngg",  "ঙ্গ"),   // ঙ্গ
+        ConsonantRule("ndr",  "ন্দ্র"), // ন্দ্র
+        ConsonantRule("ShN",  "ষ্ণ"),   // ষ্ণ
+        ConsonantRule("hm",   "হ্ম"),   // হ্ম (Brahmin cluster)
+        ConsonantRule("ng",   "ং"),     // Anusvara
+        ConsonantRule("NY",   "ঞ"),
         // ── Multi-char consonants ────────────────────────────────────────────
-        "kh"   to "খ",
-        "gh"   to "ঘ",
-        "Ng"   to "ঙ",
-        "ch"   to "ছ",   // ch → ছ  (Avro: c → চ, ch → ছ)
-        "jh"   to "ঝ",
-        "Th"   to "ঠ",
-        "Dh"   to "ঢ",
-        "th"   to "থ",
-        "dh"   to "ধ",
-        "ph"   to "ফ",
-        "bh"   to "ভ",
-        "Sh"   to "ষ",
-        "sh"   to "শ",
-        "Rh"   to "ঢ়",
+        ConsonantRule("kh",   "খ"),
+        ConsonantRule("gh",   "ঘ"),
+        ConsonantRule("Ng",   "ঙ"),
+        ConsonantRule("ch",   "ছ"),   // ch → ছ  (Avro: c → চ, ch → ছ)
+        ConsonantRule("jh",   "ঝ"),
+        ConsonantRule("Th",   "ঠ"),
+        ConsonantRule("Dh",   "ঢ"),
+        ConsonantRule("th",   "থ"),
+        ConsonantRule("dh",   "ধ"),
+        ConsonantRule("ph",   "ফ"),
+        ConsonantRule("bh",   "ভ"),
+        ConsonantRule("Sh",   "ষ"),
+        ConsonantRule("sh",   "শ"),
+        ConsonantRule("Rh",   "ঢ়"),
         // ── Single-char consonants ───────────────────────────────────────────
-        "k"    to "ক",
-        "g"    to "গ",
-        "c"    to "চ",   // c → চ  (bare c)
-        "j"    to "জ",
-        "T"    to "ট",
-        "D"    to "ড",
-        "N"    to "ণ",
-        "t"    to "ত",
-        "d"    to "দ",
-        "n"    to "ন",
-        "p"    to "প",
-        "f"    to "ফ",
-        "b"    to "ব",
-        "v"    to "ভ",
-        "m"    to "ম",
-        "z"    to "য",
-        "r"    to "র",
-        "l"    to "ল",
-        "S"    to "ষ",
-        "s"    to "স",
-        "h"    to "হ",
-        "R"    to "ড়",
-        "y"    to "য়",
-        "Y"    to "য়",
-        "x"    to "ক্ষ"  // x → ক্ষ
-    ).sortedByDescending { it.first.length }
+        ConsonantRule("k",    "ক"),
+        ConsonantRule("g",    "গ"),
+        ConsonantRule("c",    "চ"),   // c → চ  (bare c)
+        ConsonantRule("j",    "জ"),
+        ConsonantRule("T",    "ট"),
+        ConsonantRule("D",    "ড"),
+        ConsonantRule("N",    "ণ"),
+        ConsonantRule("t",    "ত"),
+        ConsonantRule("d",    "দ"),
+        ConsonantRule("n",    "ন"),
+        ConsonantRule("p",    "প"),
+        ConsonantRule("f",    "ফ"),
+        ConsonantRule("b",    "ব"),
+        ConsonantRule("v",    "ভ"),
+        ConsonantRule("m",    "ম"),
+        ConsonantRule("z",    "য"),
+        ConsonantRule("r",    "র"),
+        ConsonantRule("l",    "ল"),
+        ConsonantRule("S",    "ষ"),
+        ConsonantRule("s",    "স"),
+        ConsonantRule("h",    "হ"),
+        ConsonantRule("R",    "ড়"),
+        ConsonantRule("y",    "য়"),
+        ConsonantRule("Y",    "য়"),
+        ConsonantRule("x",    "ক্ষ")  // x → ক্ষ
+    ).sortedByDescending { it.roman.length }
 
-    /**
-     * Phola (ফলা) rules: triggered when a consonant is followed directly by
-     * one of these while another consonant is the base.
-     * Key = triggering roman character(s), Value = phola unicode.
-     */
-    private val pholaRules: List<Pair<String, String>> = listOf(
-        "rr" to "র্",   // rr before consonant → Reph (র্‌)
-        "y"  to "্য",  // য-ফলা
-        "r"  to "্র",  // র-ফলা
-        "w"  to "্ব",  // ব-ফলা (w used as ব-ফলা trigger)
-        "m"  to "্ম",  // ম-ফলা
-        "l"  to "্ল",  // ল-ফলা
-        "n"  to "্ন"   // ন-ফলা (rare but valid)
-    ).sortedByDescending { it.first.length }
+    // First-character ASCII dispatch buckets (zero allocation on hot path)
+    private val consonantBuckets: Array<Array<ConsonantRule>?> = arrayOfNulls<Array<ConsonantRule>>(128).also { table ->
+        consonantRules.groupBy { it.roman[0] }.forEach { (ch, rules) ->
+            if (ch.code < 128) {
+                table[ch.code] = rules.toTypedArray()
+            }
+        }
+    }
 
-    // ─── Set helpers ──────────────────────────────────────────────────────────
+    private val vowelBuckets: Array<Array<VowelRule>?> = arrayOfNulls<Array<VowelRule>>(128).also { table ->
+        vowelRules.groupBy { it.roman[0] }.forEach { (ch, rules) ->
+            if (ch.code < 128) {
+                table[ch.code] = rules.toTypedArray()
+            }
+        }
+    }
 
-    private val vowelKeys = vowelRules.map { it.first }.toSet()
-    private val consonantKeys = consonantRules.map { it.first }.toSet()
+    private val phraseTrieRoot: PhraseTrieNode by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        PhraseTrieNode().also { root ->
+            for ((key, words) in phraseDictionary) {
+                var node = root
+                for (ch in key) {
+                    node = node.children.getOrPut(ch) { PhraseTrieNode() }
+                }
+                node.words = words
+            }
+        }
+    }
 
-    /** Returns true if `c` starts a vowel pattern */
-    private fun isVowelStart(c: Char): Boolean =
-        c in setOf('a', 'e', 'i', 'o', 'u', 'O', 'I', 'U', 'r')
+    private val translitCache = object : LinkedHashMap<String, String>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?): Boolean = size > 64
+    }
+
+    /** Pre-builds the Avro phrase trie and dispatch tables off the main thread. */
+    fun warmUp() {
+        consonantBuckets
+        vowelBuckets
+        phraseTrieRoot
+    }
 
     // ─── Parsing State ────────────────────────────────────────────────────────
 
@@ -143,10 +166,14 @@ object AvroPhoneticEngine {
 
     /**
      * Transliterates the full composing buffer (Romanized → Unicode Bangla).
-     * Called on every keystroke; must be O(n) or better.
+     * Uses pre-indexed first-char rule buckets and a 64-entry LRU cache.
      */
     fun transliterate(input: String): String {
         if (input.isEmpty()) return ""
+        synchronized(translitCache) {
+            translitCache[input]?.let { return it }
+        }
+
         val sb = StringBuilder(input.length * 2)
         var i = 0
         var last = LastType.NONE
@@ -174,7 +201,7 @@ object AvroPhoneticEngine {
             }
 
             // ── Explicit Hoshonto: ,, ──────────────────────────────────────
-            if (input.startsWith(",,", i)) {
+            if (ch == ',' && input.startsWith(",,", i)) {
                 if (last == LastType.CONSONANT) {
                     sb.append("্")
                     last = LastType.SPECIAL
@@ -184,7 +211,7 @@ object AvroPhoneticEngine {
             }
 
             // ── Khanda-Ta: t` ──────────────────────────────────────────────
-            if (input.startsWith("t`", i)) {
+            if (ch == 't' && input.startsWith("t`", i)) {
                 if (last == LastType.CONSONANT) sb.append("্")
                 sb.append("ৎ")
                 last = LastType.CONSONANT
@@ -211,10 +238,9 @@ object AvroPhoneticEngine {
 
             // ── Reph: rr before a consonant ───────────────────────────────
             // rr at non-word-start, before a consonant → র্‌ (prepended reph)
-            if (input.startsWith("rr", i) && i + 2 < input.length) {
+            if (ch == 'r' && input.startsWith("rr", i) && i + 2 < input.length) {
                 val nextChar = input[i + 2]
-                val nextIsConsonant = consonantRules.any { input.startsWith(it.first, i + 2) }
-                if (nextIsConsonant && !nextChar.isDigit()) {
+                if (!nextChar.isDigit() && startsWithConsonant(input, i + 2)) {
                     // Reph: output র্ before the next consonant
                     if (last == LastType.CONSONANT) sb.append("্")
                     sb.append("র্")
@@ -226,75 +252,71 @@ object AvroPhoneticEngine {
             }
 
             // ── Try consonant match ────────────────────────────────────────
-            val consonantMatch = matchLongest(input, i, consonantRules)
+            val consonantMatch = matchConsonant(input, i)
             if (consonantMatch != null) {
-                val banglaConsonant = consonantMatch.second
                 if (last == LastType.CONSONANT) {
                     // Automatic Juktakkhor: insert ্ (Hoshonto/virama) between consonants
                     sb.append("্")
                 }
-                sb.append(banglaConsonant)
+                sb.append(consonantMatch.bangla)
                 last = LastType.CONSONANT
-                i += consonantMatch.first.length
+                i += consonantMatch.roman.length
                 continue
             }
 
             // ── Try vowel match ────────────────────────────────────────────
-            val vowelMatch = matchLongest(input, i, vowelRules.map { it.first to it })
+            val vowelMatch = matchVowel(input, i)
             if (vowelMatch != null) {
-                val (key, triple) = vowelMatch.first to (vowelMatch.second as Triple<*, *, *>)
-                val independent = triple.second as String
-                val kar = triple.third as String
                 when (last) {
                     LastType.CONSONANT -> {
                         // After a consonant: use Kar (dependent) form
                         // For 'o' (inherent vowel), kar is empty → no extra character needed
-                        sb.append(kar)
+                        sb.append(vowelMatch.kar)
                     }
                     else -> {
                         // Word-start or after vowel/space: use Independent form
-                        sb.append(independent)
+                        sb.append(vowelMatch.independent)
                     }
                 }
                 last = LastType.VOWEL
-                i += key.length
+                i += vowelMatch.roman.length
                 continue
             }
 
             // ── Fallback: space / punctuation / unknown char ───────────────
-            if (last == LastType.CONSONANT) {
-                // Bare consonant at word end (before space) keeps inherent 'অ' sound
-                // No hoshonto needed — the consonant is complete
-            }
             sb.append(ch)
             last = LastType.NONE
             i++
         }
 
-        return sb.toString()
+        val result = sb.toString()
+        synchronized(translitCache) {
+            translitCache[input] = result
+        }
+        return result
     }
 
     // ─── Candidate generation ─────────────────────────────────────────────────
 
     /**
      * Returns up to 5 Bangla candidates for a given roman composing string.
-     * Merges: dictionary phrases > direct transliteration > fuzzy dictionary.
+     * Uses prebuilt phrase Trie for O(k) exact & prefix lookup.
      */
     fun getCandidates(romanInput: String): List<String> {
         if (romanInput.isBlank()) return emptyList()
         val lower = romanInput.lowercase()
         val results = LinkedHashSet<String>()
 
-        // 1. Phrase dictionary match (exact & prefix)
-        phraseDictionary[lower]?.forEach { results.add(it) }
-
-        // 2. Prefix matches from phrase dictionary
-        if (results.size < 3) {
-            phraseDictionary.entries
-                .filter { it.key.startsWith(lower) && it.key != lower }
-                .flatMap { it.value }
-                .take(3 - results.size)
-                .forEach { results.add(it) }
+        // 1. Phrase dictionary match (exact & prefix via Trie)
+        val exactNode = navigatePhraseTrie(lower)
+        if (exactNode != null) {
+            for (word in exactNode.words) {
+                results.add(word)
+            }
+            // 2. Prefix matches from phrase dictionary
+            if (results.size < 3) {
+                collectPhrasePrefixes(exactNode, results, maxTotal = 3)
+            }
         }
 
         // 3. Direct transliteration
@@ -310,15 +332,60 @@ object AvroPhoneticEngine {
         return results.take(5).toList()
     }
 
-    // ─── Match helpers ────────────────────────────────────────────────────────
+    // ─── Match & Trie helpers ─────────────────────────────────────────────────
 
-    private fun <T> matchLongest(input: String, index: Int, rules: List<Pair<String, T>>): Pair<String, T>? {
-        for ((key, value) in rules) {
-            if (input.startsWith(key, startIndex = index)) {
-                return key to value
-            }
+    private fun startsWithConsonant(input: String, index: Int): Boolean {
+        val code = input[index].code
+        if (code >= 128) return false
+        val bucket = consonantBuckets[code] ?: return false
+        for (rule in bucket) {
+            if (input.startsWith(rule.roman, startIndex = index)) return true
+        }
+        return false
+    }
+
+    private fun matchConsonant(input: String, index: Int): ConsonantRule? {
+        val code = input[index].code
+        if (code >= 128) return null
+        val bucket = consonantBuckets[code] ?: return null
+        for (rule in bucket) {
+            if (input.startsWith(rule.roman, startIndex = index)) return rule
         }
         return null
+    }
+
+    private fun matchVowel(input: String, index: Int): VowelRule? {
+        val code = input[index].code
+        if (code >= 128) return null
+        val bucket = vowelBuckets[code] ?: return null
+        for (rule in bucket) {
+            if (input.startsWith(rule.roman, startIndex = index)) return rule
+        }
+        return null
+    }
+
+    private fun navigatePhraseTrie(key: String): PhraseTrieNode? {
+        var node = phraseTrieRoot
+        for (ch in key) {
+            node = node.children[ch] ?: return null
+        }
+        return node
+    }
+
+    private fun collectPhrasePrefixes(
+        node: PhraseTrieNode,
+        results: MutableSet<String>,
+        maxTotal: Int
+    ) {
+        if (results.size >= maxTotal) return
+        for (child in node.children.values) {
+            for (word in child.words) {
+                results.add(word)
+                if (results.size >= maxTotal) return
+            }
+            collectPhrasePrefixes(child, results, maxTotal)
+            if (results.size >= maxTotal) return
+        }
     }
 
     // ─── Extended Phrase Dictionary ───────────────────────────────────────────

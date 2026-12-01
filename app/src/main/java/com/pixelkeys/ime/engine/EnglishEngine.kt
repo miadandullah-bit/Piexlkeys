@@ -1,6 +1,5 @@
 package com.pixelkeys.ime.engine
 
-import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.min
 
@@ -56,7 +55,72 @@ object EnglishEngine {
         "while", "without", "words", "years", "young"
     )
 
-    private val dictionarySet: HashSet<String> = baseDictionary.toHashSet()
+    private val baseDictionaryDistinct: List<String> = baseDictionary.distinct()
+
+    private class WordIndex(words: List<String>) {
+        val allWords: List<String> = words
+        val wordSet: HashSet<String> = words.toHashSet()
+        val lowercaseSet: HashSet<String> = HashSet<String>(words.size * 2).apply {
+            for (w in words) add(w.lowercase())
+        }
+        val maxWordLength: Int = words.maxOfOrNull { it.length } ?: 0
+
+        // Pre-sorted by (length, lexicographical) per first character for zero-sort prefix lookup
+        val byFirstCharSorted: Map<Char, List<String>> = words
+            .filter { it.isNotEmpty() }
+            .groupBy { it[0] }
+            .mapValues { (_, list) ->
+                list.sortedWith(compareBy<String> { it.length }.thenBy { it })
+            }
+
+        // Preserves allWords order within each length bucket for deterministic fuzzy ranking
+        val byLength: Array<List<String>> = Array<List<String>>(maxWordLength + 1) { emptyList() }.also { arr ->
+            val buckets = Array(maxWordLength + 1) { mutableListOf<String>() }
+            for (w in words) {
+                buckets[w.length].add(w)
+            }
+            for (len in 0..maxWordLength) {
+                if (buckets[len].isNotEmpty()) {
+                    arr[len] = buckets[len]
+                }
+            }
+        }
+    }
+
+    private val baseIndex: WordIndex by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        WordIndex(baseDictionaryDistinct)
+    }
+
+    @Volatile
+    private var cachedUserWords: List<String> = emptyList()
+
+    @Volatile
+    private var cachedUserIndex: WordIndex? = null
+
+    private val dpBufferThreadLocal = object : ThreadLocal<IntArray>() {
+        override fun initialValue(): IntArray = IntArray(64)
+    }
+
+    /** Pre-builds the dictionary index off the main thread during IME startup. */
+    fun warmUp() {
+        baseIndex
+        qwertyCoords
+    }
+
+    private fun getWordIndex(userWords: List<String>): WordIndex {
+        if (userWords.isEmpty()) return baseIndex
+        val existing = cachedUserIndex
+        if (existing != null && cachedUserWords == userWords) {
+            return existing
+        }
+        val merged = (userWords + baseDictionaryDistinct).distinct()
+        val built = WordIndex(merged)
+        synchronized(this) {
+            cachedUserWords = userWords.toList()
+            cachedUserIndex = built
+        }
+        return built
+    }
 
     fun suggest(
         composing: String,
@@ -76,50 +140,95 @@ object EnglishEngine {
     ): EnglishSuggestionResult {
         if (composing.isBlank()) return EnglishSuggestionResult(emptyList(), null)
         val lower = composing.lowercase()
-        val allWords = if (userWords.isEmpty()) baseDictionary else (userWords + baseDictionary).distinct()
-        val isExactKnown = lower in dictionarySet || userWords.any { it.equals(lower, ignoreCase = true) }
+        val index = getWordIndex(userWords)
+        val isExactKnown = lower in index.wordSet || lower in index.lowercaseSet
 
-        val prefixMatches = allWords
-            .asSequence()
-            .filter { it.startsWith(lower) }
-            .sortedWith(compareBy<String> { it.length }.thenBy { it })
-            .take(3)
-            .toList()
+        val prefixCandidates = index.byFirstCharSorted[lower[0]].orEmpty()
+        val prefixMatches = ArrayList<String>(3)
+        for (word in prefixCandidates) {
+            if (word.startsWith(lower)) {
+                prefixMatches.add(word)
+                if (prefixMatches.size == 3) break
+            }
+        }
 
         if (isExactKnown) {
             return EnglishSuggestionResult(
-                suggestions = prefixMatches.ifEmpty { listOf(composing) },
+                suggestions = if (prefixMatches.isEmpty()) listOf(composing) else prefixMatches,
                 autoCorrection = null
             )
         }
 
-        // Find close edit-distance candidates
-        val closeMatches = allWords
-            .asSequence()
-            .filter { abs(it.length - lower.length) <= 2 && it !in prefixMatches }
-            .map { it to editDistance(lower, it) }
-            .filter { it.second <= 2 }
-            .sortedWith(compareBy<Pair<String, Int>> { it.second }.thenBy { it.first.length })
-            .toList()
+        // When >= 2 prefix matches exist and composing isn't exact known,
+        // [composing] + prefixMatches already fills all 3 suggestion chips and autocorrect cannot trigger.
+        if (prefixMatches.size >= 2) {
+            return EnglishSuggestionResult(
+                suggestions = listOf(composing, prefixMatches[0], prefixMatches[1]),
+                autoCorrection = null
+            )
+        }
 
-        val bestFuzzy = closeMatches.firstOrNull()
+        // Scan only length buckets within edit distance 2 in strictly increasing length order.
+        // Preserves exact (editDistance, length, dictionaryOrder) ranking without sorting or Pair allocs.
+        val minLen = (lower.length - 2).coerceAtLeast(1)
+        val maxLen = (lower.length + 2).coerceAtMost(index.maxWordLength)
+        val dist1 = ArrayList<String>(3)
+        val dist2 = ArrayList<String>(3)
+
+        for (len in minLen..maxLen) {
+            val bucket = index.byLength[len]
+            if (bucket.isEmpty()) continue
+            for (word in bucket) {
+                if (word in prefixMatches) continue
+                val d = editDistance(lower, word)
+                if (d == 1) {
+                    dist1.add(word)
+                    if (prefixMatches.isNotEmpty() || dist1.size >= 3) break
+                } else if (d == 2 && dist2.size < 3) {
+                    dist2.add(word)
+                }
+            }
+            if ((prefixMatches.isNotEmpty() && dist1.isNotEmpty()) || dist1.size >= 3) {
+                break
+            }
+        }
+
+        val bestFuzzyWord: String?
+        val bestFuzzyDist: Int
+        if (dist1.isNotEmpty()) {
+            bestFuzzyWord = dist1[0]
+            bestFuzzyDist = 1
+        } else if (dist2.isNotEmpty()) {
+            bestFuzzyWord = dist2[0]
+            bestFuzzyDist = 2
+        } else {
+            bestFuzzyWord = null
+            bestFuzzyDist = Int.MAX_VALUE
+        }
+
         val shouldAutocorrect = autocorrectEnabled &&
             prefixMatches.isEmpty() &&
-            bestFuzzy != null &&
-            (bestFuzzy.second == 1 ||
-                (bestFuzzy.second == 2 && lower.length >= 6 && bestFuzzy.first.firstOrNull() == lower.firstOrNull()))
+            bestFuzzyWord != null &&
+            (bestFuzzyDist == 1 ||
+                (bestFuzzyDist == 2 && lower.length >= 6 && bestFuzzyWord.firstOrNull() == lower.firstOrNull()))
 
-        val chipCandidates = buildList {
-            if (!shouldAutocorrect) {
-                add(composing)
+        val chipCandidates = ArrayList<String>(3)
+        fun addUnique(w: String) {
+            if (chipCandidates.size < 3 && w !in chipCandidates) {
+                chipCandidates.add(w)
             }
-            addAll(prefixMatches)
-            addAll(closeMatches.map { it.first })
-        }.distinct().take(3)
+        }
+
+        if (!shouldAutocorrect) {
+            addUnique(composing)
+        }
+        for (w in prefixMatches) addUnique(w)
+        for (w in dist1) addUnique(w)
+        for (w in dist2) addUnique(w)
 
         return EnglishSuggestionResult(
             suggestions = chipCandidates,
-            autoCorrection = if (shouldAutocorrect) bestFuzzy?.first else null
+            autoCorrection = if (shouldAutocorrect) bestFuzzyWord else null
         )
     }
 
@@ -134,7 +243,7 @@ object EnglishEngine {
         val startChars = nearestKeys(start, 2)
         val endChars = nearestKeys(end, 2)
 
-        val allWords = if (userWords.isEmpty()) baseDictionary else (userWords + baseDictionary).distinct()
+        val allWords = getWordIndex(userWords).allWords
         return allWords.asSequence()
             .filter { it.length >= 2 }
             .filter { word -> word.first() in startChars && word.last() in endChars }
@@ -175,7 +284,15 @@ object EnglishEngine {
     }
 
     private fun editDistance(a: String, b: String): Int {
-        val dp = IntArray(b.length + 1) { it }
+        val needed = b.length + 1
+        var dp = dpBufferThreadLocal.get() ?: IntArray(64)
+        if (dp.size < needed) {
+            dp = IntArray(needed)
+            dpBufferThreadLocal.set(dp)
+        }
+        for (j in 0..b.length) {
+            dp[j] = j
+        }
         for (i in 1..a.length) {
             var prev = dp[0]
             dp[0] = i
