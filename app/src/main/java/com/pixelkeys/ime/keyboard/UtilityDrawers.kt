@@ -1,8 +1,10 @@
 package com.pixelkeys.ime.keyboard
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,6 +35,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -47,6 +50,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,6 +60,8 @@ import com.pixelkeys.ime.ai.AiRepository
 import com.pixelkeys.ime.data.local.ClipboardDao
 import com.pixelkeys.ime.data.local.ClipboardItemEntity
 import com.pixelkeys.ime.data.local.ClipboardSyncManager
+import com.pixelkeys.ime.data.local.DataStoreEmojiRecentsStore
+import com.pixelkeys.ime.data.local.EmojiRecentsTracker
 import com.pixelkeys.ime.data.prefs.InputLanguage
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.data.prefs.OneHandedMode
@@ -63,6 +69,8 @@ import com.pixelkeys.ime.data.prefs.PreferencesRepository
 import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.theme.KeyboardThemeSpec
 import com.pixelkeys.ime.theme.contrastTextOn
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 
@@ -146,8 +154,99 @@ fun EmojiKaomojiDrawer(
     onSelect: (String) -> Unit
 ) {
     var tab by remember { mutableIntStateOf(0) }
-    var selectedCategoryIdx by remember { mutableIntStateOf(0) }
-    val categories = EmojiCatalog.categories
+    // Category index: 0 = Recents, 1..n = the catalog groups in Unicode order.
+    var selectedCategoryIdx by remember { mutableIntStateOf(1) }
+
+    // Step 6: full catalog (lazy-loaded off the main thread, then cached by
+    // EmojiLibrary), recents and skin-tone preferences. Selections update
+    // the in-memory tracker immediately; persistence flushes on IO in
+    // batches (Step 3 pattern) so a tap never blocks on storage.
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var catalog by remember { mutableStateOf(EmojiLibrary.cachedOrNull()) }
+    var toneTemplates by remember {
+        mutableStateOf<Map<String, String>>(EmojiLibrary.toneTemplatesOrNull().orEmpty())
+    }
+    val recentsStore = remember(context) { DataStoreEmojiRecentsStore(context) }
+    val recentsTracker = remember { EmojiRecentsTracker() }
+    var recents by remember { mutableStateOf<List<String>>(emptyList()) }
+    var tonePrefs by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    var query by remember { mutableStateOf("") }
+    var tonePopupEntry by remember { mutableStateOf<EmojiEntry?>(null) }
+
+    fun flushRecents() {
+        if (!recentsTracker.hasUnflushedChanges) return
+        val snapshot = recentsTracker.snapshot()
+        recentsTracker.markFlushed()
+        scope.launch(Dispatchers.IO) { recentsStore.saveRecents(snapshot) }
+    }
+
+    fun insertEmoji(text: String) {
+        onSelect(text)
+        if (recentsTracker.recordUse(text)) flushRecents()
+        recents = recentsTracker.recents()
+    }
+
+    fun onEmojiTap(entry: EmojiEntry) {
+        tonePopupEntry = null
+        val template = toneTemplates[entry.emoji]
+        val preferred = tonePrefs[entry.emoji]
+        insertEmoji(
+            if (template != null && preferred != null) {
+                EmojiSkinTones.applyTone(template, preferred)
+            } else {
+                entry.emoji
+            }
+        )
+    }
+
+    fun onEmojiLongPress(entry: EmojiEntry) {
+        if (toneTemplates.containsKey(entry.emoji)) tonePopupEntry = entry
+    }
+
+    fun onToneChosen(entry: EmojiEntry, variant: String) {
+        val toneIndex = EmojiSkinTones.toneIndexOf(variant)
+        tonePrefs = if (toneIndex >= 0) {
+            tonePrefs + (entry.emoji to toneIndex)
+        } else {
+            tonePrefs - entry.emoji
+        }
+        val snapshot = tonePrefs
+        scope.launch(Dispatchers.IO) { recentsStore.saveTonePreferences(snapshot) }
+        tonePopupEntry = null
+        insertEmoji(variant)
+    }
+
+    LaunchedEffect(Unit) {
+        if (catalog == null) {
+            catalog = EmojiLibrary.load(context)
+            toneTemplates = EmojiLibrary.toneTemplatesOrNull().orEmpty()
+        }
+        recentsTracker.loadPersisted(recentsStore.loadRecents())
+        recents = recentsTracker.recents()
+        tonePrefs = recentsStore.loadTonePreferences()
+        if (recents.isNotEmpty()) selectedCategoryIdx = 0
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            if (recentsTracker.hasUnflushedChanges) {
+                val snapshot = recentsTracker.snapshot()
+                CoroutineScope(Dispatchers.IO).launch { recentsStore.saveRecents(snapshot) }
+            }
+        }
+    }
+
+    val data = catalog
+    val groups = data?.groups.orEmpty()
+    val gridEntries: List<EmojiEntry> = when {
+        data == null -> emptyList()
+        query.isNotBlank() -> data.search(query)
+        selectedCategoryIdx == 0 -> recents.map { recent ->
+            data.byEmoji[recent] ?: EmojiEntry(recent, "", -1, -1)
+        }
+        else -> data.groups.getOrNull(selectedCategoryIdx - 1)?.entries.orEmpty()
+    }
     val kaomojis = remember {
         listOf(
             "¯\\_(ツ)_/¯", "(•‿•)", "(╯°□°)╯︵ ┻━┻", "┬─┬ノ( º _ ºノ)",
@@ -189,49 +288,113 @@ fun EmojiKaomojiDrawer(
         Spacer(Modifier.height(6.dp))
         when (tab) {
             0 -> {
+                BasicTextField(
+                    value = query,
+                    onValueChange = { query = it; tonePopupEntry = null },
+                    singleLine = true,
+                    textStyle = TextStyle(color = theme.keyText, fontSize = 13.sp),
+                    cursorBrush = SolidColor(theme.accentColor),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(theme.keySurface)
+                        .border(1.dp, theme.borderColor, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    decorationBox = { inner ->
+                        if (query.isEmpty()) {
+                            Text(
+                                text = "Search emoji...",
+                                color = theme.secondaryText,
+                                fontSize = 12.sp
+                            )
+                        }
+                        inner()
+                    }
+                )
+                Spacer(Modifier.height(6.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    categories.forEachIndexed { idx, cat ->
-                        val active = selectedCategoryIdx == idx
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(if (active) theme.accentColor.copy(alpha = 0.25f) else theme.keySurface)
-                                .border(
-                                    1.dp,
-                                    if (active) theme.accentColor else theme.borderColor,
-                                    RoundedCornerShape(6.dp)
-                                )
-                                .clickable { selectedCategoryIdx = idx }
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                    EmojiCategoryChip(
+                        label = "🕘 Recents",
+                        active = selectedCategoryIdx == 0 && query.isBlank(),
+                        theme = theme
+                    ) {
+                        selectedCategoryIdx = 0
+                        query = ""
+                        tonePopupEntry = null
+                    }
+                    groups.forEachIndexed { idx, group ->
+                        EmojiCategoryChip(
+                            label = "${group.icon} ${group.shortLabel}",
+                            active = selectedCategoryIdx == idx + 1 && query.isBlank(),
+                            theme = theme
                         ) {
-                            Text(
-                                text = "${cat.icon} ${cat.id}",
-                                color = theme.keyText,
-                                fontSize = 11.sp
-                            )
+                            selectedCategoryIdx = idx + 1
+                            query = ""
+                            tonePopupEntry = null
                         }
                     }
                 }
                 Spacer(Modifier.height(6.dp))
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(7),
-                    contentPadding = PaddingValues(2.dp),
-                    verticalArrangement = Arrangement.spacedBy(5.dp),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
-                    items(categories[selectedCategoryIdx].emojis) { emoji ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(theme.keySurface)
-                                .clickable { onSelect(emoji) }
-                                .padding(vertical = 7.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(emoji, fontSize = 20.sp)
+                val popupEntry = tonePopupEntry
+                val popupTemplate = popupEntry?.let { toneTemplates[it.emoji] }
+                if (popupEntry != null && popupTemplate != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(theme.modifierSurface)
+                            .border(1.dp, theme.accentColor, RoundedCornerShape(8.dp))
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        EmojiSkinTones.variants(popupEntry.emoji, popupTemplate).forEach { variant ->
+                            EmojiCell(
+                                theme = theme,
+                                emoji = variant,
+                                modifier = Modifier.weight(1f),
+                                onClick = { onToneChosen(popupEntry, variant) }
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
+                when {
+                    data == null -> Box(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(22.dp),
+                            strokeWidth = 2.dp,
+                            color = theme.accentColor
+                        )
+                    }
+                    gridEntries.isEmpty() -> Box(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (query.isNotBlank()) "No emoji found" else "No recent emojis yet",
+                            color = theme.secondaryText,
+                            fontSize = 12.sp
+                        )
+                    }
+                    else -> LazyVerticalGrid(
+                        columns = GridCells.Fixed(7),
+                        contentPadding = PaddingValues(2.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        items(gridEntries, key = { it.emoji }) { entry ->
+                            EmojiCell(
+                                theme = theme,
+                                emoji = entry.emoji,
+                                onClick = { onEmojiTap(entry) },
+                                onLongClick = { onEmojiLongPress(entry) }
+                            )
                         }
                     }
                 }
@@ -275,6 +438,57 @@ fun EmojiKaomojiDrawer(
                 }
             }
         }
+    }
+}
+
+/** Category chip of the emoji drawer — same styling the drawer has always used. */
+@Composable
+private fun EmojiCategoryChip(
+    label: String,
+    active: Boolean,
+    theme: KeyboardThemeSpec,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(if (active) theme.accentColor.copy(alpha = 0.25f) else theme.keySurface)
+            .border(
+                1.dp,
+                if (active) theme.accentColor else theme.borderColor,
+                RoundedCornerShape(6.dp)
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+    ) {
+        Text(
+            text = label,
+            color = theme.keyText,
+            fontSize = 11.sp
+        )
+    }
+}
+
+/** One emoji cell — same styling as the drawer's original grid cells, with
+ *  an optional long-press (skin-tone popup) on top of the plain tap. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun EmojiCell(
+    theme: KeyboardThemeSpec,
+    emoji: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(theme.keySurface)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(vertical = 7.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(emoji, fontSize = 20.sp)
     }
 }
 

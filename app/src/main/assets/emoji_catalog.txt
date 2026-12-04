@@ -1,0 +1,4074 @@
+# Piexlkeys full emoji catalog — generated, do not edit by hand.
+# Source: Unicode 18.0 emoji-test.txt (https://www.unicode.org/Public/emoji/latest/emoji-test.txt)
+# Scope: fully-qualified emoji only (UTS #51). See emoji_catalog_NOTICE.txt and tools/generate_emoji_catalog.py.
+# Format: G<TAB>group | S<TAB>subgroup | E<TAB>groupIdx,subgroupIdx<TAB>emoji<TAB>CLDR short name
+G	Smileys & Emotion
+G	People & Body
+G	Animals & Nature
+G	Food & Drink
+G	Travel & Places
+G	Activities
+G	Objects
+G	Symbols
+G	Flags
+S	face-smiling
+S	face-affection
+S	face-tongue
+S	face-hand
+S	face-neutral-skeptical
+S	face-sleepy
+S	face-unwell
+S	face-hat
+S	face-glasses
+S	face-concerned
+S	face-negative
+S	face-costume
+S	cat-face
+S	monkey-face
+S	heart
+S	emotion
+S	hand-fingers-open
+S	hand-fingers-partial
+S	hand-single-finger
+S	hand-fingers-closed
+S	hands
+S	hand-prop
+S	body-parts
+S	person
+S	person-gesture
+S	person-role
+S	person-fantasy
+S	person-activity
+S	person-sport
+S	person-resting
+S	family
+S	person-symbol
+S	animal-mammal
+S	animal-bird
+S	animal-amphibian
+S	animal-reptile
+S	animal-marine
+S	animal-bug
+S	plant-flower
+S	plant-other
+S	food-fruit
+S	food-vegetable
+S	food-prepared
+S	food-asian
+S	food-sweet
+S	drink
+S	dishware
+S	place-map
+S	place-geographic
+S	place-building
+S	place-religious
+S	place-other
+S	transport-ground
+S	transport-water
+S	transport-air
+S	hotel
+S	time
+S	sky & weather
+S	event
+S	award-medal
+S	sport
+S	game
+S	arts & crafts
+S	clothing
+S	sound
+S	music
+S	musical-instrument
+S	phone
+S	computer
+S	light & video
+S	book-paper
+S	money
+S	mail
+S	writing
+S	office
+S	lock
+S	tool
+S	science
+S	medical
+S	household
+S	other-object
+S	transport-sign
+S	warning
+S	arrow
+S	religion
+S	zodiac
+S	av-symbol
+S	gender
+S	math
+S	punctuation
+S	currency
+S	other-symbol
+S	keycap
+S	alphanum
+S	geometric
+S	flag
+S	country-flag
+S	subdivision-flag
+E	0,0	😀	grinning face
+E	0,0	😃	grinning face with big eyes
+E	0,0	😄	grinning face with smiling eyes
+E	0,0	😁	beaming face with smiling eyes
+E	0,0	😆	grinning squinting face
+E	0,0	😅	grinning face with sweat
+E	0,0	🤣	rolling on the floor laughing
+E	0,0	😂	face with tears of joy
+E	0,0	🙂	slightly smiling face
+E	0,0	🙃	upside-down face
+E	0,0	🫠	melting face
+E	0,0	🫫	cracking face
+E	0,0	😉	winking face
+E	0,0	😊	smiling face with smiling eyes
+E	0,0	😇	smiling face with halo
+E	0,1	🥰	smiling face with hearts
+E	0,1	😍	smiling face with heart-eyes
+E	0,1	🤩	star-struck
+E	0,1	😘	face blowing a kiss
+E	0,1	😗	kissing face
+E	0,1	☺️	smiling face
+E	0,1	😚	kissing face with closed eyes
+E	0,1	😙	kissing face with smiling eyes
+E	0,1	🥲	smiling face with tear
+E	0,2	😋	face savoring food
+E	0,2	😛	face with tongue
+E	0,2	😜	winking face with tongue
+E	0,2	🤪	zany face
+E	0,2	😝	squinting face with tongue
+E	0,2	🤑	money-mouth face
+E	0,3	🤗	smiling face with open hands
+E	0,3	🤭	face with hand over mouth
+E	0,3	🫢	face with open eyes and hand over mouth
+E	0,3	🫣	face with peeking eye
+E	0,3	🤫	shushing face
+E	0,3	🤔	thinking face
+E	0,3	🫡	saluting face
+E	0,4	🤐	zipper-mouth face
+E	0,4	🤨	face with raised eyebrow
+E	0,4	😐	neutral face
+E	0,4	😑	expressionless face
+E	0,4	😶	face without mouth
+E	0,4	🫥	dotted line face
+E	0,4	😶‍🌫️	face in clouds
+E	0,4	😏	smirking face
+E	0,4	😒	unamused face
+E	0,4	🙄	face with rolling eyes
+E	0,4	😬	grimacing face
+E	0,4	😮‍💨	face exhaling
+E	0,4	🤥	lying face
+E	0,4	🫨	shaking face
+E	0,4	🙂‍↔️	head shaking horizontally
+E	0,4	🙂‍↕️	head shaking vertically
+E	0,5	😌	relieved face
+E	0,5	😔	pensive face
+E	0,5	😪	sleepy face
+E	0,5	🤤	drooling face
+E	0,5	😴	sleeping face
+E	0,5	🫩	face with bags under eyes
+E	0,6	😷	face with medical mask
+E	0,6	🤒	face with thermometer
+E	0,6	🤕	face with head-bandage
+E	0,6	🤢	nauseated face
+E	0,6	🤮	face vomiting
+E	0,6	🤧	sneezing face
+E	0,6	🥵	hot face
+E	0,6	🥶	cold face
+E	0,6	🥴	woozy face
+E	0,6	😵	face with crossed-out eyes
+E	0,6	😵‍💫	face with spiral eyes
+E	0,6	🤯	exploding head
+E	0,7	🤠	cowboy hat face
+E	0,7	🥳	partying face
+E	0,7	🥸	disguised face
+E	0,8	😎	smiling face with sunglasses
+E	0,8	🤓	nerd face
+E	0,8	🧐	face with monocle
+E	0,9	😕	confused face
+E	0,9	🫤	face with diagonal mouth
+E	0,9	😟	worried face
+E	0,9	🙁	slightly frowning face
+E	0,9	☹️	frowning face
+E	0,9	😮	face with open mouth
+E	0,9	😯	hushed face
+E	0,9	😲	astonished face
+E	0,9	😳	flushed face
+E	0,9	🫪	distorted face
+E	0,9	🥺	pleading face
+E	0,9	🥹	face holding back tears
+E	0,9	😦	frowning face with open mouth
+E	0,9	😧	anguished face
+E	0,9	😨	fearful face
+E	0,9	😰	anxious face with sweat
+E	0,9	😥	sad but relieved face
+E	0,9	😢	crying face
+E	0,9	😭	loudly crying face
+E	0,9	😱	face screaming in fear
+E	0,9	😖	confounded face
+E	0,9	😣	persevering face
+E	0,9	😞	disappointed face
+E	0,9	😓	downcast face with sweat
+E	0,9	😩	weary face
+E	0,9	😫	tired face
+E	0,9	🥱	yawning face
+E	0,10	😤	face with steam from nose
+E	0,10	😡	enraged face
+E	0,10	😠	angry face
+E	0,10	🤬	face with symbols on mouth
+E	0,10	😈	smiling face with horns
+E	0,10	👿	angry face with horns
+E	0,10	💀	skull
+E	0,10	☠️	skull and crossbones
+E	0,11	💩	pile of poo
+E	0,11	🤡	clown face
+E	0,11	👹	ogre
+E	0,11	👺	goblin
+E	0,11	👻	ghost
+E	0,11	👽	alien
+E	0,11	👾	alien monster
+E	0,11	🤖	robot
+E	0,12	😺	grinning cat
+E	0,12	😸	grinning cat with smiling eyes
+E	0,12	😹	cat with tears of joy
+E	0,12	😻	smiling cat with heart-eyes
+E	0,12	😼	cat with wry smile
+E	0,12	😽	kissing cat
+E	0,12	🙀	weary cat
+E	0,12	😿	crying cat
+E	0,12	😾	pouting cat
+E	0,13	🙈	see-no-evil monkey
+E	0,13	🙉	hear-no-evil monkey
+E	0,13	🙊	speak-no-evil monkey
+E	0,14	💌	love letter
+E	0,14	💘	heart with arrow
+E	0,14	💝	heart with ribbon
+E	0,14	💖	sparkling heart
+E	0,14	💗	growing heart
+E	0,14	💓	beating heart
+E	0,14	💞	revolving hearts
+E	0,14	💕	two hearts
+E	0,14	💟	heart decoration
+E	0,14	❣️	heart exclamation
+E	0,14	💔	broken heart
+E	0,14	❤️‍🔥	heart on fire
+E	0,14	❤️‍🩹	mending heart
+E	0,14	❤️	red heart
+E	0,14	🩷	pink heart
+E	0,14	🧡	orange heart
+E	0,14	💛	yellow heart
+E	0,14	💚	green heart
+E	0,14	💙	blue heart
+E	0,14	🩵	light blue heart
+E	0,14	💜	purple heart
+E	0,14	🤎	brown heart
+E	0,14	🖤	black heart
+E	0,14	🩶	grey heart
+E	0,14	🤍	white heart
+E	0,15	💋	kiss mark
+E	0,15	💯	hundred points
+E	0,15	💢	anger symbol
+E	0,15	🫯	fight cloud
+E	0,15	💥	collision
+E	0,15	💫	dizzy
+E	0,15	💦	sweat droplets
+E	0,15	💨	dashing away
+E	0,15	🕳️	hole
+E	0,15	💬	speech balloon
+E	0,15	👁️‍🗨️	eye in speech bubble
+E	0,15	🗨️	left speech bubble
+E	0,15	🗯️	right anger bubble
+E	0,15	💭	thought balloon
+E	0,15	💤	ZZZ
+E	1,16	👋	waving hand
+E	1,16	👋🏻	waving hand: light skin tone
+E	1,16	👋🏼	waving hand: medium-light skin tone
+E	1,16	👋🏽	waving hand: medium skin tone
+E	1,16	👋🏾	waving hand: medium-dark skin tone
+E	1,16	👋🏿	waving hand: dark skin tone
+E	1,16	🤚	raised back of hand
+E	1,16	🤚🏻	raised back of hand: light skin tone
+E	1,16	🤚🏼	raised back of hand: medium-light skin tone
+E	1,16	🤚🏽	raised back of hand: medium skin tone
+E	1,16	🤚🏾	raised back of hand: medium-dark skin tone
+E	1,16	🤚🏿	raised back of hand: dark skin tone
+E	1,16	🖐️	hand with fingers splayed
+E	1,16	🖐🏻	hand with fingers splayed: light skin tone
+E	1,16	🖐🏼	hand with fingers splayed: medium-light skin tone
+E	1,16	🖐🏽	hand with fingers splayed: medium skin tone
+E	1,16	🖐🏾	hand with fingers splayed: medium-dark skin tone
+E	1,16	🖐🏿	hand with fingers splayed: dark skin tone
+E	1,16	✋	raised hand
+E	1,16	✋🏻	raised hand: light skin tone
+E	1,16	✋🏼	raised hand: medium-light skin tone
+E	1,16	✋🏽	raised hand: medium skin tone
+E	1,16	✋🏾	raised hand: medium-dark skin tone
+E	1,16	✋🏿	raised hand: dark skin tone
+E	1,16	🖖	vulcan salute
+E	1,16	🖖🏻	vulcan salute: light skin tone
+E	1,16	🖖🏼	vulcan salute: medium-light skin tone
+E	1,16	🖖🏽	vulcan salute: medium skin tone
+E	1,16	🖖🏾	vulcan salute: medium-dark skin tone
+E	1,16	🖖🏿	vulcan salute: dark skin tone
+E	1,16	🫱	rightwards hand
+E	1,16	🫱🏻	rightwards hand: light skin tone
+E	1,16	🫱🏼	rightwards hand: medium-light skin tone
+E	1,16	🫱🏽	rightwards hand: medium skin tone
+E	1,16	🫱🏾	rightwards hand: medium-dark skin tone
+E	1,16	🫱🏿	rightwards hand: dark skin tone
+E	1,16	🫲	leftwards hand
+E	1,16	🫲🏻	leftwards hand: light skin tone
+E	1,16	🫲🏼	leftwards hand: medium-light skin tone
+E	1,16	🫲🏽	leftwards hand: medium skin tone
+E	1,16	🫲🏾	leftwards hand: medium-dark skin tone
+E	1,16	🫲🏿	leftwards hand: dark skin tone
+E	1,16	🫳	palm down hand
+E	1,16	🫳🏻	palm down hand: light skin tone
+E	1,16	🫳🏼	palm down hand: medium-light skin tone
+E	1,16	🫳🏽	palm down hand: medium skin tone
+E	1,16	🫳🏾	palm down hand: medium-dark skin tone
+E	1,16	🫳🏿	palm down hand: dark skin tone
+E	1,16	🫴	palm up hand
+E	1,16	🫴🏻	palm up hand: light skin tone
+E	1,16	🫴🏼	palm up hand: medium-light skin tone
+E	1,16	🫴🏽	palm up hand: medium skin tone
+E	1,16	🫴🏾	palm up hand: medium-dark skin tone
+E	1,16	🫴🏿	palm up hand: dark skin tone
+E	1,16	🫷	leftwards pushing hand
+E	1,16	🫷🏻	leftwards pushing hand: light skin tone
+E	1,16	🫷🏼	leftwards pushing hand: medium-light skin tone
+E	1,16	🫷🏽	leftwards pushing hand: medium skin tone
+E	1,16	🫷🏾	leftwards pushing hand: medium-dark skin tone
+E	1,16	🫷🏿	leftwards pushing hand: dark skin tone
+E	1,16	🫸	rightwards pushing hand
+E	1,16	🫸🏻	rightwards pushing hand: light skin tone
+E	1,16	🫸🏼	rightwards pushing hand: medium-light skin tone
+E	1,16	🫸🏽	rightwards pushing hand: medium skin tone
+E	1,16	🫸🏾	rightwards pushing hand: medium-dark skin tone
+E	1,16	🫸🏿	rightwards pushing hand: dark skin tone
+E	1,17	👌	OK hand
+E	1,17	👌🏻	OK hand: light skin tone
+E	1,17	👌🏼	OK hand: medium-light skin tone
+E	1,17	👌🏽	OK hand: medium skin tone
+E	1,17	👌🏾	OK hand: medium-dark skin tone
+E	1,17	👌🏿	OK hand: dark skin tone
+E	1,17	🤌	pinched fingers
+E	1,17	🤌🏻	pinched fingers: light skin tone
+E	1,17	🤌🏼	pinched fingers: medium-light skin tone
+E	1,17	🤌🏽	pinched fingers: medium skin tone
+E	1,17	🤌🏾	pinched fingers: medium-dark skin tone
+E	1,17	🤌🏿	pinched fingers: dark skin tone
+E	1,17	🤏	pinching hand
+E	1,17	🤏🏻	pinching hand: light skin tone
+E	1,17	🤏🏼	pinching hand: medium-light skin tone
+E	1,17	🤏🏽	pinching hand: medium skin tone
+E	1,17	🤏🏾	pinching hand: medium-dark skin tone
+E	1,17	🤏🏿	pinching hand: dark skin tone
+E	1,17	✌️	victory hand
+E	1,17	✌🏻	victory hand: light skin tone
+E	1,17	✌🏼	victory hand: medium-light skin tone
+E	1,17	✌🏽	victory hand: medium skin tone
+E	1,17	✌🏾	victory hand: medium-dark skin tone
+E	1,17	✌🏿	victory hand: dark skin tone
+E	1,17	🤞	crossed fingers
+E	1,17	🤞🏻	crossed fingers: light skin tone
+E	1,17	🤞🏼	crossed fingers: medium-light skin tone
+E	1,17	🤞🏽	crossed fingers: medium skin tone
+E	1,17	🤞🏾	crossed fingers: medium-dark skin tone
+E	1,17	🤞🏿	crossed fingers: dark skin tone
+E	1,17	🫰	hand with index finger and thumb crossed
+E	1,17	🫰🏻	hand with index finger and thumb crossed: light skin tone
+E	1,17	🫰🏼	hand with index finger and thumb crossed: medium-light skin tone
+E	1,17	🫰🏽	hand with index finger and thumb crossed: medium skin tone
+E	1,17	🫰🏾	hand with index finger and thumb crossed: medium-dark skin tone
+E	1,17	🫰🏿	hand with index finger and thumb crossed: dark skin tone
+E	1,17	🤟	love-you gesture
+E	1,17	🤟🏻	love-you gesture: light skin tone
+E	1,17	🤟🏼	love-you gesture: medium-light skin tone
+E	1,17	🤟🏽	love-you gesture: medium skin tone
+E	1,17	🤟🏾	love-you gesture: medium-dark skin tone
+E	1,17	🤟🏿	love-you gesture: dark skin tone
+E	1,17	🤘	sign of the horns
+E	1,17	🤘🏻	sign of the horns: light skin tone
+E	1,17	🤘🏼	sign of the horns: medium-light skin tone
+E	1,17	🤘🏽	sign of the horns: medium skin tone
+E	1,17	🤘🏾	sign of the horns: medium-dark skin tone
+E	1,17	🤘🏿	sign of the horns: dark skin tone
+E	1,17	🤙	call me hand
+E	1,17	🤙🏻	call me hand: light skin tone
+E	1,17	🤙🏼	call me hand: medium-light skin tone
+E	1,17	🤙🏽	call me hand: medium skin tone
+E	1,17	🤙🏾	call me hand: medium-dark skin tone
+E	1,17	🤙🏿	call me hand: dark skin tone
+E	1,18	👈	backhand index pointing left
+E	1,18	👈🏻	backhand index pointing left: light skin tone
+E	1,18	👈🏼	backhand index pointing left: medium-light skin tone
+E	1,18	👈🏽	backhand index pointing left: medium skin tone
+E	1,18	👈🏾	backhand index pointing left: medium-dark skin tone
+E	1,18	👈🏿	backhand index pointing left: dark skin tone
+E	1,18	👉	backhand index pointing right
+E	1,18	👉🏻	backhand index pointing right: light skin tone
+E	1,18	👉🏼	backhand index pointing right: medium-light skin tone
+E	1,18	👉🏽	backhand index pointing right: medium skin tone
+E	1,18	👉🏾	backhand index pointing right: medium-dark skin tone
+E	1,18	👉🏿	backhand index pointing right: dark skin tone
+E	1,18	👆	backhand index pointing up
+E	1,18	👆🏻	backhand index pointing up: light skin tone
+E	1,18	👆🏼	backhand index pointing up: medium-light skin tone
+E	1,18	👆🏽	backhand index pointing up: medium skin tone
+E	1,18	👆🏾	backhand index pointing up: medium-dark skin tone
+E	1,18	👆🏿	backhand index pointing up: dark skin tone
+E	1,18	🖕	middle finger
+E	1,18	🖕🏻	middle finger: light skin tone
+E	1,18	🖕🏼	middle finger: medium-light skin tone
+E	1,18	🖕🏽	middle finger: medium skin tone
+E	1,18	🖕🏾	middle finger: medium-dark skin tone
+E	1,18	🖕🏿	middle finger: dark skin tone
+E	1,18	👇	backhand index pointing down
+E	1,18	👇🏻	backhand index pointing down: light skin tone
+E	1,18	👇🏼	backhand index pointing down: medium-light skin tone
+E	1,18	👇🏽	backhand index pointing down: medium skin tone
+E	1,18	👇🏾	backhand index pointing down: medium-dark skin tone
+E	1,18	👇🏿	backhand index pointing down: dark skin tone
+E	1,18	☝️	index pointing up
+E	1,18	☝🏻	index pointing up: light skin tone
+E	1,18	☝🏼	index pointing up: medium-light skin tone
+E	1,18	☝🏽	index pointing up: medium skin tone
+E	1,18	☝🏾	index pointing up: medium-dark skin tone
+E	1,18	☝🏿	index pointing up: dark skin tone
+E	1,18	🫵	index pointing at the viewer
+E	1,18	🫵🏻	index pointing at the viewer: light skin tone
+E	1,18	🫵🏼	index pointing at the viewer: medium-light skin tone
+E	1,18	🫵🏽	index pointing at the viewer: medium skin tone
+E	1,18	🫵🏾	index pointing at the viewer: medium-dark skin tone
+E	1,18	🫵🏿	index pointing at the viewer: dark skin tone
+E	1,19	👍	thumbs up
+E	1,19	👍🏻	thumbs up: light skin tone
+E	1,19	👍🏼	thumbs up: medium-light skin tone
+E	1,19	👍🏽	thumbs up: medium skin tone
+E	1,19	👍🏾	thumbs up: medium-dark skin tone
+E	1,19	👍🏿	thumbs up: dark skin tone
+E	1,19	👎	thumbs down
+E	1,19	👎🏻	thumbs down: light skin tone
+E	1,19	👎🏼	thumbs down: medium-light skin tone
+E	1,19	👎🏽	thumbs down: medium skin tone
+E	1,19	👎🏾	thumbs down: medium-dark skin tone
+E	1,19	👎🏿	thumbs down: dark skin tone
+E	1,19	🫹	leftwards thumb sign
+E	1,19	🫹🏻	leftwards thumb sign: light skin tone
+E	1,19	🫹🏼	leftwards thumb sign: medium-light skin tone
+E	1,19	🫹🏽	leftwards thumb sign: medium skin tone
+E	1,19	🫹🏾	leftwards thumb sign: medium-dark skin tone
+E	1,19	🫹🏿	leftwards thumb sign: dark skin tone
+E	1,19	🫺	rightwards thumb sign
+E	1,19	🫺🏻	rightwards thumb sign: light skin tone
+E	1,19	🫺🏼	rightwards thumb sign: medium-light skin tone
+E	1,19	🫺🏽	rightwards thumb sign: medium skin tone
+E	1,19	🫺🏾	rightwards thumb sign: medium-dark skin tone
+E	1,19	🫺🏿	rightwards thumb sign: dark skin tone
+E	1,19	✊	raised fist
+E	1,19	✊🏻	raised fist: light skin tone
+E	1,19	✊🏼	raised fist: medium-light skin tone
+E	1,19	✊🏽	raised fist: medium skin tone
+E	1,19	✊🏾	raised fist: medium-dark skin tone
+E	1,19	✊🏿	raised fist: dark skin tone
+E	1,19	👊	oncoming fist
+E	1,19	👊🏻	oncoming fist: light skin tone
+E	1,19	👊🏼	oncoming fist: medium-light skin tone
+E	1,19	👊🏽	oncoming fist: medium skin tone
+E	1,19	👊🏾	oncoming fist: medium-dark skin tone
+E	1,19	👊🏿	oncoming fist: dark skin tone
+E	1,19	🤛	left-facing fist
+E	1,19	🤛🏻	left-facing fist: light skin tone
+E	1,19	🤛🏼	left-facing fist: medium-light skin tone
+E	1,19	🤛🏽	left-facing fist: medium skin tone
+E	1,19	🤛🏾	left-facing fist: medium-dark skin tone
+E	1,19	🤛🏿	left-facing fist: dark skin tone
+E	1,19	🤜	right-facing fist
+E	1,19	🤜🏻	right-facing fist: light skin tone
+E	1,19	🤜🏼	right-facing fist: medium-light skin tone
+E	1,19	🤜🏽	right-facing fist: medium skin tone
+E	1,19	🤜🏾	right-facing fist: medium-dark skin tone
+E	1,19	🤜🏿	right-facing fist: dark skin tone
+E	1,20	👏	clapping hands
+E	1,20	👏🏻	clapping hands: light skin tone
+E	1,20	👏🏼	clapping hands: medium-light skin tone
+E	1,20	👏🏽	clapping hands: medium skin tone
+E	1,20	👏🏾	clapping hands: medium-dark skin tone
+E	1,20	👏🏿	clapping hands: dark skin tone
+E	1,20	🙌	raising hands
+E	1,20	🙌🏻	raising hands: light skin tone
+E	1,20	🙌🏼	raising hands: medium-light skin tone
+E	1,20	🙌🏽	raising hands: medium skin tone
+E	1,20	🙌🏾	raising hands: medium-dark skin tone
+E	1,20	🙌🏿	raising hands: dark skin tone
+E	1,20	🫶	heart hands
+E	1,20	🫶🏻	heart hands: light skin tone
+E	1,20	🫶🏼	heart hands: medium-light skin tone
+E	1,20	🫶🏽	heart hands: medium skin tone
+E	1,20	🫶🏾	heart hands: medium-dark skin tone
+E	1,20	🫶🏿	heart hands: dark skin tone
+E	1,20	👐	open hands
+E	1,20	👐🏻	open hands: light skin tone
+E	1,20	👐🏼	open hands: medium-light skin tone
+E	1,20	👐🏽	open hands: medium skin tone
+E	1,20	👐🏾	open hands: medium-dark skin tone
+E	1,20	👐🏿	open hands: dark skin tone
+E	1,20	🤲	palms up together
+E	1,20	🤲🏻	palms up together: light skin tone
+E	1,20	🤲🏼	palms up together: medium-light skin tone
+E	1,20	🤲🏽	palms up together: medium skin tone
+E	1,20	🤲🏾	palms up together: medium-dark skin tone
+E	1,20	🤲🏿	palms up together: dark skin tone
+E	1,20	🤝	handshake
+E	1,20	🤝🏻	handshake: light skin tone
+E	1,20	🤝🏼	handshake: medium-light skin tone
+E	1,20	🤝🏽	handshake: medium skin tone
+E	1,20	🤝🏾	handshake: medium-dark skin tone
+E	1,20	🤝🏿	handshake: dark skin tone
+E	1,20	🫱🏻‍🫲🏼	handshake: light skin tone, medium-light skin tone
+E	1,20	🫱🏻‍🫲🏽	handshake: light skin tone, medium skin tone
+E	1,20	🫱🏻‍🫲🏾	handshake: light skin tone, medium-dark skin tone
+E	1,20	🫱🏻‍🫲🏿	handshake: light skin tone, dark skin tone
+E	1,20	🫱🏼‍🫲🏻	handshake: medium-light skin tone, light skin tone
+E	1,20	🫱🏼‍🫲🏽	handshake: medium-light skin tone, medium skin tone
+E	1,20	🫱🏼‍🫲🏾	handshake: medium-light skin tone, medium-dark skin tone
+E	1,20	🫱🏼‍🫲🏿	handshake: medium-light skin tone, dark skin tone
+E	1,20	🫱🏽‍🫲🏻	handshake: medium skin tone, light skin tone
+E	1,20	🫱🏽‍🫲🏼	handshake: medium skin tone, medium-light skin tone
+E	1,20	🫱🏽‍🫲🏾	handshake: medium skin tone, medium-dark skin tone
+E	1,20	🫱🏽‍🫲🏿	handshake: medium skin tone, dark skin tone
+E	1,20	🫱🏾‍🫲🏻	handshake: medium-dark skin tone, light skin tone
+E	1,20	🫱🏾‍🫲🏼	handshake: medium-dark skin tone, medium-light skin tone
+E	1,20	🫱🏾‍🫲🏽	handshake: medium-dark skin tone, medium skin tone
+E	1,20	🫱🏾‍🫲🏿	handshake: medium-dark skin tone, dark skin tone
+E	1,20	🫱🏿‍🫲🏻	handshake: dark skin tone, light skin tone
+E	1,20	🫱🏿‍🫲🏼	handshake: dark skin tone, medium-light skin tone
+E	1,20	🫱🏿‍🫲🏽	handshake: dark skin tone, medium skin tone
+E	1,20	🫱🏿‍🫲🏾	handshake: dark skin tone, medium-dark skin tone
+E	1,20	🙏	folded hands
+E	1,20	🙏🏻	folded hands: light skin tone
+E	1,20	🙏🏼	folded hands: medium-light skin tone
+E	1,20	🙏🏽	folded hands: medium skin tone
+E	1,20	🙏🏾	folded hands: medium-dark skin tone
+E	1,20	🙏🏿	folded hands: dark skin tone
+E	1,21	✍️	writing hand
+E	1,21	✍🏻	writing hand: light skin tone
+E	1,21	✍🏼	writing hand: medium-light skin tone
+E	1,21	✍🏽	writing hand: medium skin tone
+E	1,21	✍🏾	writing hand: medium-dark skin tone
+E	1,21	✍🏿	writing hand: dark skin tone
+E	1,21	💅	nail polish
+E	1,21	💅🏻	nail polish: light skin tone
+E	1,21	💅🏼	nail polish: medium-light skin tone
+E	1,21	💅🏽	nail polish: medium skin tone
+E	1,21	💅🏾	nail polish: medium-dark skin tone
+E	1,21	💅🏿	nail polish: dark skin tone
+E	1,21	🤳	selfie
+E	1,21	🤳🏻	selfie: light skin tone
+E	1,21	🤳🏼	selfie: medium-light skin tone
+E	1,21	🤳🏽	selfie: medium skin tone
+E	1,21	🤳🏾	selfie: medium-dark skin tone
+E	1,21	🤳🏿	selfie: dark skin tone
+E	1,22	💪	flexed biceps
+E	1,22	💪🏻	flexed biceps: light skin tone
+E	1,22	💪🏼	flexed biceps: medium-light skin tone
+E	1,22	💪🏽	flexed biceps: medium skin tone
+E	1,22	💪🏾	flexed biceps: medium-dark skin tone
+E	1,22	💪🏿	flexed biceps: dark skin tone
+E	1,22	🦾	mechanical arm
+E	1,22	🦿	mechanical leg
+E	1,22	🦵	leg
+E	1,22	🦵🏻	leg: light skin tone
+E	1,22	🦵🏼	leg: medium-light skin tone
+E	1,22	🦵🏽	leg: medium skin tone
+E	1,22	🦵🏾	leg: medium-dark skin tone
+E	1,22	🦵🏿	leg: dark skin tone
+E	1,22	🦶	foot
+E	1,22	🦶🏻	foot: light skin tone
+E	1,22	🦶🏼	foot: medium-light skin tone
+E	1,22	🦶🏽	foot: medium skin tone
+E	1,22	🦶🏾	foot: medium-dark skin tone
+E	1,22	🦶🏿	foot: dark skin tone
+E	1,22	👂	ear
+E	1,22	👂🏻	ear: light skin tone
+E	1,22	👂🏼	ear: medium-light skin tone
+E	1,22	👂🏽	ear: medium skin tone
+E	1,22	👂🏾	ear: medium-dark skin tone
+E	1,22	👂🏿	ear: dark skin tone
+E	1,22	🦻	ear with hearing aid
+E	1,22	🦻🏻	ear with hearing aid: light skin tone
+E	1,22	🦻🏼	ear with hearing aid: medium-light skin tone
+E	1,22	🦻🏽	ear with hearing aid: medium skin tone
+E	1,22	🦻🏾	ear with hearing aid: medium-dark skin tone
+E	1,22	🦻🏿	ear with hearing aid: dark skin tone
+E	1,22	👃	nose
+E	1,22	👃🏻	nose: light skin tone
+E	1,22	👃🏼	nose: medium-light skin tone
+E	1,22	👃🏽	nose: medium skin tone
+E	1,22	👃🏾	nose: medium-dark skin tone
+E	1,22	👃🏿	nose: dark skin tone
+E	1,22	🧠	brain
+E	1,22	🫀	anatomical heart
+E	1,22	🫁	lungs
+E	1,22	🦷	tooth
+E	1,22	🦴	bone
+E	1,22	👀	eyes
+E	1,22	👁️	eye
+E	1,22	👅	tongue
+E	1,22	👄	mouth
+E	1,22	🫦	biting lip
+E	1,23	👶	baby
+E	1,23	👶🏻	baby: light skin tone
+E	1,23	👶🏼	baby: medium-light skin tone
+E	1,23	👶🏽	baby: medium skin tone
+E	1,23	👶🏾	baby: medium-dark skin tone
+E	1,23	👶🏿	baby: dark skin tone
+E	1,23	🧒	child
+E	1,23	🧒🏻	child: light skin tone
+E	1,23	🧒🏼	child: medium-light skin tone
+E	1,23	🧒🏽	child: medium skin tone
+E	1,23	🧒🏾	child: medium-dark skin tone
+E	1,23	🧒🏿	child: dark skin tone
+E	1,23	👦	boy
+E	1,23	👦🏻	boy: light skin tone
+E	1,23	👦🏼	boy: medium-light skin tone
+E	1,23	👦🏽	boy: medium skin tone
+E	1,23	👦🏾	boy: medium-dark skin tone
+E	1,23	👦🏿	boy: dark skin tone
+E	1,23	👧	girl
+E	1,23	👧🏻	girl: light skin tone
+E	1,23	👧🏼	girl: medium-light skin tone
+E	1,23	👧🏽	girl: medium skin tone
+E	1,23	👧🏾	girl: medium-dark skin tone
+E	1,23	👧🏿	girl: dark skin tone
+E	1,23	🧑	person
+E	1,23	🧑🏻	person: light skin tone
+E	1,23	🧑🏼	person: medium-light skin tone
+E	1,23	🧑🏽	person: medium skin tone
+E	1,23	🧑🏾	person: medium-dark skin tone
+E	1,23	🧑🏿	person: dark skin tone
+E	1,23	👱	person: blond hair
+E	1,23	👱🏻	person: light skin tone, blond hair
+E	1,23	👱🏼	person: medium-light skin tone, blond hair
+E	1,23	👱🏽	person: medium skin tone, blond hair
+E	1,23	👱🏾	person: medium-dark skin tone, blond hair
+E	1,23	👱🏿	person: dark skin tone, blond hair
+E	1,23	👨	man
+E	1,23	👨🏻	man: light skin tone
+E	1,23	👨🏼	man: medium-light skin tone
+E	1,23	👨🏽	man: medium skin tone
+E	1,23	👨🏾	man: medium-dark skin tone
+E	1,23	👨🏿	man: dark skin tone
+E	1,23	🧔	person: beard
+E	1,23	🧔🏻	person: light skin tone, beard
+E	1,23	🧔🏼	person: medium-light skin tone, beard
+E	1,23	🧔🏽	person: medium skin tone, beard
+E	1,23	🧔🏾	person: medium-dark skin tone, beard
+E	1,23	🧔🏿	person: dark skin tone, beard
+E	1,23	🧔‍♂️	man: beard
+E	1,23	🧔🏻‍♂️	man: light skin tone, beard
+E	1,23	🧔🏼‍♂️	man: medium-light skin tone, beard
+E	1,23	🧔🏽‍♂️	man: medium skin tone, beard
+E	1,23	🧔🏾‍♂️	man: medium-dark skin tone, beard
+E	1,23	🧔🏿‍♂️	man: dark skin tone, beard
+E	1,23	🧔‍♀️	woman: beard
+E	1,23	🧔🏻‍♀️	woman: light skin tone, beard
+E	1,23	🧔🏼‍♀️	woman: medium-light skin tone, beard
+E	1,23	🧔🏽‍♀️	woman: medium skin tone, beard
+E	1,23	🧔🏾‍♀️	woman: medium-dark skin tone, beard
+E	1,23	🧔🏿‍♀️	woman: dark skin tone, beard
+E	1,23	👨‍🦰	man: red hair
+E	1,23	👨🏻‍🦰	man: light skin tone, red hair
+E	1,23	👨🏼‍🦰	man: medium-light skin tone, red hair
+E	1,23	👨🏽‍🦰	man: medium skin tone, red hair
+E	1,23	👨🏾‍🦰	man: medium-dark skin tone, red hair
+E	1,23	👨🏿‍🦰	man: dark skin tone, red hair
+E	1,23	👨‍🦱	man: curly hair
+E	1,23	👨🏻‍🦱	man: light skin tone, curly hair
+E	1,23	👨🏼‍🦱	man: medium-light skin tone, curly hair
+E	1,23	👨🏽‍🦱	man: medium skin tone, curly hair
+E	1,23	👨🏾‍🦱	man: medium-dark skin tone, curly hair
+E	1,23	👨🏿‍🦱	man: dark skin tone, curly hair
+E	1,23	👨‍🦳	man: white hair
+E	1,23	👨🏻‍🦳	man: light skin tone, white hair
+E	1,23	👨🏼‍🦳	man: medium-light skin tone, white hair
+E	1,23	👨🏽‍🦳	man: medium skin tone, white hair
+E	1,23	👨🏾‍🦳	man: medium-dark skin tone, white hair
+E	1,23	👨🏿‍🦳	man: dark skin tone, white hair
+E	1,23	👨‍🦲	man: bald
+E	1,23	👨🏻‍🦲	man: light skin tone, bald
+E	1,23	👨🏼‍🦲	man: medium-light skin tone, bald
+E	1,23	👨🏽‍🦲	man: medium skin tone, bald
+E	1,23	👨🏾‍🦲	man: medium-dark skin tone, bald
+E	1,23	👨🏿‍🦲	man: dark skin tone, bald
+E	1,23	👩	woman
+E	1,23	👩🏻	woman: light skin tone
+E	1,23	👩🏼	woman: medium-light skin tone
+E	1,23	👩🏽	woman: medium skin tone
+E	1,23	👩🏾	woman: medium-dark skin tone
+E	1,23	👩🏿	woman: dark skin tone
+E	1,23	👩‍🦰	woman: red hair
+E	1,23	👩🏻‍🦰	woman: light skin tone, red hair
+E	1,23	👩🏼‍🦰	woman: medium-light skin tone, red hair
+E	1,23	👩🏽‍🦰	woman: medium skin tone, red hair
+E	1,23	👩🏾‍🦰	woman: medium-dark skin tone, red hair
+E	1,23	👩🏿‍🦰	woman: dark skin tone, red hair
+E	1,23	🧑‍🦰	person: red hair
+E	1,23	🧑🏻‍🦰	person: light skin tone, red hair
+E	1,23	🧑🏼‍🦰	person: medium-light skin tone, red hair
+E	1,23	🧑🏽‍🦰	person: medium skin tone, red hair
+E	1,23	🧑🏾‍🦰	person: medium-dark skin tone, red hair
+E	1,23	🧑🏿‍🦰	person: dark skin tone, red hair
+E	1,23	👩‍🦱	woman: curly hair
+E	1,23	👩🏻‍🦱	woman: light skin tone, curly hair
+E	1,23	👩🏼‍🦱	woman: medium-light skin tone, curly hair
+E	1,23	👩🏽‍🦱	woman: medium skin tone, curly hair
+E	1,23	👩🏾‍🦱	woman: medium-dark skin tone, curly hair
+E	1,23	👩🏿‍🦱	woman: dark skin tone, curly hair
+E	1,23	🧑‍🦱	person: curly hair
+E	1,23	🧑🏻‍🦱	person: light skin tone, curly hair
+E	1,23	🧑🏼‍🦱	person: medium-light skin tone, curly hair
+E	1,23	🧑🏽‍🦱	person: medium skin tone, curly hair
+E	1,23	🧑🏾‍🦱	person: medium-dark skin tone, curly hair
+E	1,23	🧑🏿‍🦱	person: dark skin tone, curly hair
+E	1,23	👩‍🦳	woman: white hair
+E	1,23	👩🏻‍🦳	woman: light skin tone, white hair
+E	1,23	👩🏼‍🦳	woman: medium-light skin tone, white hair
+E	1,23	👩🏽‍🦳	woman: medium skin tone, white hair
+E	1,23	👩🏾‍🦳	woman: medium-dark skin tone, white hair
+E	1,23	👩🏿‍🦳	woman: dark skin tone, white hair
+E	1,23	🧑‍🦳	person: white hair
+E	1,23	🧑🏻‍🦳	person: light skin tone, white hair
+E	1,23	🧑🏼‍🦳	person: medium-light skin tone, white hair
+E	1,23	🧑🏽‍🦳	person: medium skin tone, white hair
+E	1,23	🧑🏾‍🦳	person: medium-dark skin tone, white hair
+E	1,23	🧑🏿‍🦳	person: dark skin tone, white hair
+E	1,23	👩‍🦲	woman: bald
+E	1,23	👩🏻‍🦲	woman: light skin tone, bald
+E	1,23	👩🏼‍🦲	woman: medium-light skin tone, bald
+E	1,23	👩🏽‍🦲	woman: medium skin tone, bald
+E	1,23	👩🏾‍🦲	woman: medium-dark skin tone, bald
+E	1,23	👩🏿‍🦲	woman: dark skin tone, bald
+E	1,23	🧑‍🦲	person: bald
+E	1,23	🧑🏻‍🦲	person: light skin tone, bald
+E	1,23	🧑🏼‍🦲	person: medium-light skin tone, bald
+E	1,23	🧑🏽‍🦲	person: medium skin tone, bald
+E	1,23	🧑🏾‍🦲	person: medium-dark skin tone, bald
+E	1,23	🧑🏿‍🦲	person: dark skin tone, bald
+E	1,23	👱‍♀️	woman: blond hair
+E	1,23	👱🏻‍♀️	woman: light skin tone, blond hair
+E	1,23	👱🏼‍♀️	woman: medium-light skin tone, blond hair
+E	1,23	👱🏽‍♀️	woman: medium skin tone, blond hair
+E	1,23	👱🏾‍♀️	woman: medium-dark skin tone, blond hair
+E	1,23	👱🏿‍♀️	woman: dark skin tone, blond hair
+E	1,23	👱‍♂️	man: blond hair
+E	1,23	👱🏻‍♂️	man: light skin tone, blond hair
+E	1,23	👱🏼‍♂️	man: medium-light skin tone, blond hair
+E	1,23	👱🏽‍♂️	man: medium skin tone, blond hair
+E	1,23	👱🏾‍♂️	man: medium-dark skin tone, blond hair
+E	1,23	👱🏿‍♂️	man: dark skin tone, blond hair
+E	1,23	🧓	older person
+E	1,23	🧓🏻	older person: light skin tone
+E	1,23	🧓🏼	older person: medium-light skin tone
+E	1,23	🧓🏽	older person: medium skin tone
+E	1,23	🧓🏾	older person: medium-dark skin tone
+E	1,23	🧓🏿	older person: dark skin tone
+E	1,23	👴	old man
+E	1,23	👴🏻	old man: light skin tone
+E	1,23	👴🏼	old man: medium-light skin tone
+E	1,23	👴🏽	old man: medium skin tone
+E	1,23	👴🏾	old man: medium-dark skin tone
+E	1,23	👴🏿	old man: dark skin tone
+E	1,23	👵	old woman
+E	1,23	👵🏻	old woman: light skin tone
+E	1,23	👵🏼	old woman: medium-light skin tone
+E	1,23	👵🏽	old woman: medium skin tone
+E	1,23	👵🏾	old woman: medium-dark skin tone
+E	1,23	👵🏿	old woman: dark skin tone
+E	1,24	🙍	person frowning
+E	1,24	🙍🏻	person frowning: light skin tone
+E	1,24	🙍🏼	person frowning: medium-light skin tone
+E	1,24	🙍🏽	person frowning: medium skin tone
+E	1,24	🙍🏾	person frowning: medium-dark skin tone
+E	1,24	🙍🏿	person frowning: dark skin tone
+E	1,24	🙍‍♂️	man frowning
+E	1,24	🙍🏻‍♂️	man frowning: light skin tone
+E	1,24	🙍🏼‍♂️	man frowning: medium-light skin tone
+E	1,24	🙍🏽‍♂️	man frowning: medium skin tone
+E	1,24	🙍🏾‍♂️	man frowning: medium-dark skin tone
+E	1,24	🙍🏿‍♂️	man frowning: dark skin tone
+E	1,24	🙍‍♀️	woman frowning
+E	1,24	🙍🏻‍♀️	woman frowning: light skin tone
+E	1,24	🙍🏼‍♀️	woman frowning: medium-light skin tone
+E	1,24	🙍🏽‍♀️	woman frowning: medium skin tone
+E	1,24	🙍🏾‍♀️	woman frowning: medium-dark skin tone
+E	1,24	🙍🏿‍♀️	woman frowning: dark skin tone
+E	1,24	🙎	person pouting
+E	1,24	🙎🏻	person pouting: light skin tone
+E	1,24	🙎🏼	person pouting: medium-light skin tone
+E	1,24	🙎🏽	person pouting: medium skin tone
+E	1,24	🙎🏾	person pouting: medium-dark skin tone
+E	1,24	🙎🏿	person pouting: dark skin tone
+E	1,24	🙎‍♂️	man pouting
+E	1,24	🙎🏻‍♂️	man pouting: light skin tone
+E	1,24	🙎🏼‍♂️	man pouting: medium-light skin tone
+E	1,24	🙎🏽‍♂️	man pouting: medium skin tone
+E	1,24	🙎🏾‍♂️	man pouting: medium-dark skin tone
+E	1,24	🙎🏿‍♂️	man pouting: dark skin tone
+E	1,24	🙎‍♀️	woman pouting
+E	1,24	🙎🏻‍♀️	woman pouting: light skin tone
+E	1,24	🙎🏼‍♀️	woman pouting: medium-light skin tone
+E	1,24	🙎🏽‍♀️	woman pouting: medium skin tone
+E	1,24	🙎🏾‍♀️	woman pouting: medium-dark skin tone
+E	1,24	🙎🏿‍♀️	woman pouting: dark skin tone
+E	1,24	🙅	person gesturing NO
+E	1,24	🙅🏻	person gesturing NO: light skin tone
+E	1,24	🙅🏼	person gesturing NO: medium-light skin tone
+E	1,24	🙅🏽	person gesturing NO: medium skin tone
+E	1,24	🙅🏾	person gesturing NO: medium-dark skin tone
+E	1,24	🙅🏿	person gesturing NO: dark skin tone
+E	1,24	🙅‍♂️	man gesturing NO
+E	1,24	🙅🏻‍♂️	man gesturing NO: light skin tone
+E	1,24	🙅🏼‍♂️	man gesturing NO: medium-light skin tone
+E	1,24	🙅🏽‍♂️	man gesturing NO: medium skin tone
+E	1,24	🙅🏾‍♂️	man gesturing NO: medium-dark skin tone
+E	1,24	🙅🏿‍♂️	man gesturing NO: dark skin tone
+E	1,24	🙅‍♀️	woman gesturing NO
+E	1,24	🙅🏻‍♀️	woman gesturing NO: light skin tone
+E	1,24	🙅🏼‍♀️	woman gesturing NO: medium-light skin tone
+E	1,24	🙅🏽‍♀️	woman gesturing NO: medium skin tone
+E	1,24	🙅🏾‍♀️	woman gesturing NO: medium-dark skin tone
+E	1,24	🙅🏿‍♀️	woman gesturing NO: dark skin tone
+E	1,24	🙆	person gesturing OK
+E	1,24	🙆🏻	person gesturing OK: light skin tone
+E	1,24	🙆🏼	person gesturing OK: medium-light skin tone
+E	1,24	🙆🏽	person gesturing OK: medium skin tone
+E	1,24	🙆🏾	person gesturing OK: medium-dark skin tone
+E	1,24	🙆🏿	person gesturing OK: dark skin tone
+E	1,24	🙆‍♂️	man gesturing OK
+E	1,24	🙆🏻‍♂️	man gesturing OK: light skin tone
+E	1,24	🙆🏼‍♂️	man gesturing OK: medium-light skin tone
+E	1,24	🙆🏽‍♂️	man gesturing OK: medium skin tone
+E	1,24	🙆🏾‍♂️	man gesturing OK: medium-dark skin tone
+E	1,24	🙆🏿‍♂️	man gesturing OK: dark skin tone
+E	1,24	🙆‍♀️	woman gesturing OK
+E	1,24	🙆🏻‍♀️	woman gesturing OK: light skin tone
+E	1,24	🙆🏼‍♀️	woman gesturing OK: medium-light skin tone
+E	1,24	🙆🏽‍♀️	woman gesturing OK: medium skin tone
+E	1,24	🙆🏾‍♀️	woman gesturing OK: medium-dark skin tone
+E	1,24	🙆🏿‍♀️	woman gesturing OK: dark skin tone
+E	1,24	💁	person tipping hand
+E	1,24	💁🏻	person tipping hand: light skin tone
+E	1,24	💁🏼	person tipping hand: medium-light skin tone
+E	1,24	💁🏽	person tipping hand: medium skin tone
+E	1,24	💁🏾	person tipping hand: medium-dark skin tone
+E	1,24	💁🏿	person tipping hand: dark skin tone
+E	1,24	💁‍♂️	man tipping hand
+E	1,24	💁🏻‍♂️	man tipping hand: light skin tone
+E	1,24	💁🏼‍♂️	man tipping hand: medium-light skin tone
+E	1,24	💁🏽‍♂️	man tipping hand: medium skin tone
+E	1,24	💁🏾‍♂️	man tipping hand: medium-dark skin tone
+E	1,24	💁🏿‍♂️	man tipping hand: dark skin tone
+E	1,24	💁‍♀️	woman tipping hand
+E	1,24	💁🏻‍♀️	woman tipping hand: light skin tone
+E	1,24	💁🏼‍♀️	woman tipping hand: medium-light skin tone
+E	1,24	💁🏽‍♀️	woman tipping hand: medium skin tone
+E	1,24	💁🏾‍♀️	woman tipping hand: medium-dark skin tone
+E	1,24	💁🏿‍♀️	woman tipping hand: dark skin tone
+E	1,24	🙋	person raising hand
+E	1,24	🙋🏻	person raising hand: light skin tone
+E	1,24	🙋🏼	person raising hand: medium-light skin tone
+E	1,24	🙋🏽	person raising hand: medium skin tone
+E	1,24	🙋🏾	person raising hand: medium-dark skin tone
+E	1,24	🙋🏿	person raising hand: dark skin tone
+E	1,24	🙋‍♂️	man raising hand
+E	1,24	🙋🏻‍♂️	man raising hand: light skin tone
+E	1,24	🙋🏼‍♂️	man raising hand: medium-light skin tone
+E	1,24	🙋🏽‍♂️	man raising hand: medium skin tone
+E	1,24	🙋🏾‍♂️	man raising hand: medium-dark skin tone
+E	1,24	🙋🏿‍♂️	man raising hand: dark skin tone
+E	1,24	🙋‍♀️	woman raising hand
+E	1,24	🙋🏻‍♀️	woman raising hand: light skin tone
+E	1,24	🙋🏼‍♀️	woman raising hand: medium-light skin tone
+E	1,24	🙋🏽‍♀️	woman raising hand: medium skin tone
+E	1,24	🙋🏾‍♀️	woman raising hand: medium-dark skin tone
+E	1,24	🙋🏿‍♀️	woman raising hand: dark skin tone
+E	1,24	🧏	deaf person
+E	1,24	🧏🏻	deaf person: light skin tone
+E	1,24	🧏🏼	deaf person: medium-light skin tone
+E	1,24	🧏🏽	deaf person: medium skin tone
+E	1,24	🧏🏾	deaf person: medium-dark skin tone
+E	1,24	🧏🏿	deaf person: dark skin tone
+E	1,24	🧏‍♂️	deaf man
+E	1,24	🧏🏻‍♂️	deaf man: light skin tone
+E	1,24	🧏🏼‍♂️	deaf man: medium-light skin tone
+E	1,24	🧏🏽‍♂️	deaf man: medium skin tone
+E	1,24	🧏🏾‍♂️	deaf man: medium-dark skin tone
+E	1,24	🧏🏿‍♂️	deaf man: dark skin tone
+E	1,24	🧏‍♀️	deaf woman
+E	1,24	🧏🏻‍♀️	deaf woman: light skin tone
+E	1,24	🧏🏼‍♀️	deaf woman: medium-light skin tone
+E	1,24	🧏🏽‍♀️	deaf woman: medium skin tone
+E	1,24	🧏🏾‍♀️	deaf woman: medium-dark skin tone
+E	1,24	🧏🏿‍♀️	deaf woman: dark skin tone
+E	1,24	🙇	person bowing
+E	1,24	🙇🏻	person bowing: light skin tone
+E	1,24	🙇🏼	person bowing: medium-light skin tone
+E	1,24	🙇🏽	person bowing: medium skin tone
+E	1,24	🙇🏾	person bowing: medium-dark skin tone
+E	1,24	🙇🏿	person bowing: dark skin tone
+E	1,24	🙇‍♂️	man bowing
+E	1,24	🙇🏻‍♂️	man bowing: light skin tone
+E	1,24	🙇🏼‍♂️	man bowing: medium-light skin tone
+E	1,24	🙇🏽‍♂️	man bowing: medium skin tone
+E	1,24	🙇🏾‍♂️	man bowing: medium-dark skin tone
+E	1,24	🙇🏿‍♂️	man bowing: dark skin tone
+E	1,24	🙇‍♀️	woman bowing
+E	1,24	🙇🏻‍♀️	woman bowing: light skin tone
+E	1,24	🙇🏼‍♀️	woman bowing: medium-light skin tone
+E	1,24	🙇🏽‍♀️	woman bowing: medium skin tone
+E	1,24	🙇🏾‍♀️	woman bowing: medium-dark skin tone
+E	1,24	🙇🏿‍♀️	woman bowing: dark skin tone
+E	1,24	🤦	person facepalming
+E	1,24	🤦🏻	person facepalming: light skin tone
+E	1,24	🤦🏼	person facepalming: medium-light skin tone
+E	1,24	🤦🏽	person facepalming: medium skin tone
+E	1,24	🤦🏾	person facepalming: medium-dark skin tone
+E	1,24	🤦🏿	person facepalming: dark skin tone
+E	1,24	🤦‍♂️	man facepalming
+E	1,24	🤦🏻‍♂️	man facepalming: light skin tone
+E	1,24	🤦🏼‍♂️	man facepalming: medium-light skin tone
+E	1,24	🤦🏽‍♂️	man facepalming: medium skin tone
+E	1,24	🤦🏾‍♂️	man facepalming: medium-dark skin tone
+E	1,24	🤦🏿‍♂️	man facepalming: dark skin tone
+E	1,24	🤦‍♀️	woman facepalming
+E	1,24	🤦🏻‍♀️	woman facepalming: light skin tone
+E	1,24	🤦🏼‍♀️	woman facepalming: medium-light skin tone
+E	1,24	🤦🏽‍♀️	woman facepalming: medium skin tone
+E	1,24	🤦🏾‍♀️	woman facepalming: medium-dark skin tone
+E	1,24	🤦🏿‍♀️	woman facepalming: dark skin tone
+E	1,24	🤷	person shrugging
+E	1,24	🤷🏻	person shrugging: light skin tone
+E	1,24	🤷🏼	person shrugging: medium-light skin tone
+E	1,24	🤷🏽	person shrugging: medium skin tone
+E	1,24	🤷🏾	person shrugging: medium-dark skin tone
+E	1,24	🤷🏿	person shrugging: dark skin tone
+E	1,24	🤷‍♂️	man shrugging
+E	1,24	🤷🏻‍♂️	man shrugging: light skin tone
+E	1,24	🤷🏼‍♂️	man shrugging: medium-light skin tone
+E	1,24	🤷🏽‍♂️	man shrugging: medium skin tone
+E	1,24	🤷🏾‍♂️	man shrugging: medium-dark skin tone
+E	1,24	🤷🏿‍♂️	man shrugging: dark skin tone
+E	1,24	🤷‍♀️	woman shrugging
+E	1,24	🤷🏻‍♀️	woman shrugging: light skin tone
+E	1,24	🤷🏼‍♀️	woman shrugging: medium-light skin tone
+E	1,24	🤷🏽‍♀️	woman shrugging: medium skin tone
+E	1,24	🤷🏾‍♀️	woman shrugging: medium-dark skin tone
+E	1,24	🤷🏿‍♀️	woman shrugging: dark skin tone
+E	1,25	🧑‍⚕️	health worker
+E	1,25	🧑🏻‍⚕️	health worker: light skin tone
+E	1,25	🧑🏼‍⚕️	health worker: medium-light skin tone
+E	1,25	🧑🏽‍⚕️	health worker: medium skin tone
+E	1,25	🧑🏾‍⚕️	health worker: medium-dark skin tone
+E	1,25	🧑🏿‍⚕️	health worker: dark skin tone
+E	1,25	👨‍⚕️	man health worker
+E	1,25	👨🏻‍⚕️	man health worker: light skin tone
+E	1,25	👨🏼‍⚕️	man health worker: medium-light skin tone
+E	1,25	👨🏽‍⚕️	man health worker: medium skin tone
+E	1,25	👨🏾‍⚕️	man health worker: medium-dark skin tone
+E	1,25	👨🏿‍⚕️	man health worker: dark skin tone
+E	1,25	👩‍⚕️	woman health worker
+E	1,25	👩🏻‍⚕️	woman health worker: light skin tone
+E	1,25	👩🏼‍⚕️	woman health worker: medium-light skin tone
+E	1,25	👩🏽‍⚕️	woman health worker: medium skin tone
+E	1,25	👩🏾‍⚕️	woman health worker: medium-dark skin tone
+E	1,25	👩🏿‍⚕️	woman health worker: dark skin tone
+E	1,25	🧑‍🎓	student
+E	1,25	🧑🏻‍🎓	student: light skin tone
+E	1,25	🧑🏼‍🎓	student: medium-light skin tone
+E	1,25	🧑🏽‍🎓	student: medium skin tone
+E	1,25	🧑🏾‍🎓	student: medium-dark skin tone
+E	1,25	🧑🏿‍🎓	student: dark skin tone
+E	1,25	👨‍🎓	man student
+E	1,25	👨🏻‍🎓	man student: light skin tone
+E	1,25	👨🏼‍🎓	man student: medium-light skin tone
+E	1,25	👨🏽‍🎓	man student: medium skin tone
+E	1,25	👨🏾‍🎓	man student: medium-dark skin tone
+E	1,25	👨🏿‍🎓	man student: dark skin tone
+E	1,25	👩‍🎓	woman student
+E	1,25	👩🏻‍🎓	woman student: light skin tone
+E	1,25	👩🏼‍🎓	woman student: medium-light skin tone
+E	1,25	👩🏽‍🎓	woman student: medium skin tone
+E	1,25	👩🏾‍🎓	woman student: medium-dark skin tone
+E	1,25	👩🏿‍🎓	woman student: dark skin tone
+E	1,25	🧑‍🏫	teacher
+E	1,25	🧑🏻‍🏫	teacher: light skin tone
+E	1,25	🧑🏼‍🏫	teacher: medium-light skin tone
+E	1,25	🧑🏽‍🏫	teacher: medium skin tone
+E	1,25	🧑🏾‍🏫	teacher: medium-dark skin tone
+E	1,25	🧑🏿‍🏫	teacher: dark skin tone
+E	1,25	👨‍🏫	man teacher
+E	1,25	👨🏻‍🏫	man teacher: light skin tone
+E	1,25	👨🏼‍🏫	man teacher: medium-light skin tone
+E	1,25	👨🏽‍🏫	man teacher: medium skin tone
+E	1,25	👨🏾‍🏫	man teacher: medium-dark skin tone
+E	1,25	👨🏿‍🏫	man teacher: dark skin tone
+E	1,25	👩‍🏫	woman teacher
+E	1,25	👩🏻‍🏫	woman teacher: light skin tone
+E	1,25	👩🏼‍🏫	woman teacher: medium-light skin tone
+E	1,25	👩🏽‍🏫	woman teacher: medium skin tone
+E	1,25	👩🏾‍🏫	woman teacher: medium-dark skin tone
+E	1,25	👩🏿‍🏫	woman teacher: dark skin tone
+E	1,25	🧑‍⚖️	judge
+E	1,25	🧑🏻‍⚖️	judge: light skin tone
+E	1,25	🧑🏼‍⚖️	judge: medium-light skin tone
+E	1,25	🧑🏽‍⚖️	judge: medium skin tone
+E	1,25	🧑🏾‍⚖️	judge: medium-dark skin tone
+E	1,25	🧑🏿‍⚖️	judge: dark skin tone
+E	1,25	👨‍⚖️	man judge
+E	1,25	👨🏻‍⚖️	man judge: light skin tone
+E	1,25	👨🏼‍⚖️	man judge: medium-light skin tone
+E	1,25	👨🏽‍⚖️	man judge: medium skin tone
+E	1,25	👨🏾‍⚖️	man judge: medium-dark skin tone
+E	1,25	👨🏿‍⚖️	man judge: dark skin tone
+E	1,25	👩‍⚖️	woman judge
+E	1,25	👩🏻‍⚖️	woman judge: light skin tone
+E	1,25	👩🏼‍⚖️	woman judge: medium-light skin tone
+E	1,25	👩🏽‍⚖️	woman judge: medium skin tone
+E	1,25	👩🏾‍⚖️	woman judge: medium-dark skin tone
+E	1,25	👩🏿‍⚖️	woman judge: dark skin tone
+E	1,25	🧑‍🌾	farmer
+E	1,25	🧑🏻‍🌾	farmer: light skin tone
+E	1,25	🧑🏼‍🌾	farmer: medium-light skin tone
+E	1,25	🧑🏽‍🌾	farmer: medium skin tone
+E	1,25	🧑🏾‍🌾	farmer: medium-dark skin tone
+E	1,25	🧑🏿‍🌾	farmer: dark skin tone
+E	1,25	👨‍🌾	man farmer
+E	1,25	👨🏻‍🌾	man farmer: light skin tone
+E	1,25	👨🏼‍🌾	man farmer: medium-light skin tone
+E	1,25	👨🏽‍🌾	man farmer: medium skin tone
+E	1,25	👨🏾‍🌾	man farmer: medium-dark skin tone
+E	1,25	👨🏿‍🌾	man farmer: dark skin tone
+E	1,25	👩‍🌾	woman farmer
+E	1,25	👩🏻‍🌾	woman farmer: light skin tone
+E	1,25	👩🏼‍🌾	woman farmer: medium-light skin tone
+E	1,25	👩🏽‍🌾	woman farmer: medium skin tone
+E	1,25	👩🏾‍🌾	woman farmer: medium-dark skin tone
+E	1,25	👩🏿‍🌾	woman farmer: dark skin tone
+E	1,25	🧑‍🍳	cook
+E	1,25	🧑🏻‍🍳	cook: light skin tone
+E	1,25	🧑🏼‍🍳	cook: medium-light skin tone
+E	1,25	🧑🏽‍🍳	cook: medium skin tone
+E	1,25	🧑🏾‍🍳	cook: medium-dark skin tone
+E	1,25	🧑🏿‍🍳	cook: dark skin tone
+E	1,25	👨‍🍳	man cook
+E	1,25	👨🏻‍🍳	man cook: light skin tone
+E	1,25	👨🏼‍🍳	man cook: medium-light skin tone
+E	1,25	👨🏽‍🍳	man cook: medium skin tone
+E	1,25	👨🏾‍🍳	man cook: medium-dark skin tone
+E	1,25	👨🏿‍🍳	man cook: dark skin tone
+E	1,25	👩‍🍳	woman cook
+E	1,25	👩🏻‍🍳	woman cook: light skin tone
+E	1,25	👩🏼‍🍳	woman cook: medium-light skin tone
+E	1,25	👩🏽‍🍳	woman cook: medium skin tone
+E	1,25	👩🏾‍🍳	woman cook: medium-dark skin tone
+E	1,25	👩🏿‍🍳	woman cook: dark skin tone
+E	1,25	🧑‍🔧	mechanic
+E	1,25	🧑🏻‍🔧	mechanic: light skin tone
+E	1,25	🧑🏼‍🔧	mechanic: medium-light skin tone
+E	1,25	🧑🏽‍🔧	mechanic: medium skin tone
+E	1,25	🧑🏾‍🔧	mechanic: medium-dark skin tone
+E	1,25	🧑🏿‍🔧	mechanic: dark skin tone
+E	1,25	👨‍🔧	man mechanic
+E	1,25	👨🏻‍🔧	man mechanic: light skin tone
+E	1,25	👨🏼‍🔧	man mechanic: medium-light skin tone
+E	1,25	👨🏽‍🔧	man mechanic: medium skin tone
+E	1,25	👨🏾‍🔧	man mechanic: medium-dark skin tone
+E	1,25	👨🏿‍🔧	man mechanic: dark skin tone
+E	1,25	👩‍🔧	woman mechanic
+E	1,25	👩🏻‍🔧	woman mechanic: light skin tone
+E	1,25	👩🏼‍🔧	woman mechanic: medium-light skin tone
+E	1,25	👩🏽‍🔧	woman mechanic: medium skin tone
+E	1,25	👩🏾‍🔧	woman mechanic: medium-dark skin tone
+E	1,25	👩🏿‍🔧	woman mechanic: dark skin tone
+E	1,25	🧑‍🏭	factory worker
+E	1,25	🧑🏻‍🏭	factory worker: light skin tone
+E	1,25	🧑🏼‍🏭	factory worker: medium-light skin tone
+E	1,25	🧑🏽‍🏭	factory worker: medium skin tone
+E	1,25	🧑🏾‍🏭	factory worker: medium-dark skin tone
+E	1,25	🧑🏿‍🏭	factory worker: dark skin tone
+E	1,25	👨‍🏭	man factory worker
+E	1,25	👨🏻‍🏭	man factory worker: light skin tone
+E	1,25	👨🏼‍🏭	man factory worker: medium-light skin tone
+E	1,25	👨🏽‍🏭	man factory worker: medium skin tone
+E	1,25	👨🏾‍🏭	man factory worker: medium-dark skin tone
+E	1,25	👨🏿‍🏭	man factory worker: dark skin tone
+E	1,25	👩‍🏭	woman factory worker
+E	1,25	👩🏻‍🏭	woman factory worker: light skin tone
+E	1,25	👩🏼‍🏭	woman factory worker: medium-light skin tone
+E	1,25	👩🏽‍🏭	woman factory worker: medium skin tone
+E	1,25	👩🏾‍🏭	woman factory worker: medium-dark skin tone
+E	1,25	👩🏿‍🏭	woman factory worker: dark skin tone
+E	1,25	🧑‍💼	office worker
+E	1,25	🧑🏻‍💼	office worker: light skin tone
+E	1,25	🧑🏼‍💼	office worker: medium-light skin tone
+E	1,25	🧑🏽‍💼	office worker: medium skin tone
+E	1,25	🧑🏾‍💼	office worker: medium-dark skin tone
+E	1,25	🧑🏿‍💼	office worker: dark skin tone
+E	1,25	👨‍💼	man office worker
+E	1,25	👨🏻‍💼	man office worker: light skin tone
+E	1,25	👨🏼‍💼	man office worker: medium-light skin tone
+E	1,25	👨🏽‍💼	man office worker: medium skin tone
+E	1,25	👨🏾‍💼	man office worker: medium-dark skin tone
+E	1,25	👨🏿‍💼	man office worker: dark skin tone
+E	1,25	👩‍💼	woman office worker
+E	1,25	👩🏻‍💼	woman office worker: light skin tone
+E	1,25	👩🏼‍💼	woman office worker: medium-light skin tone
+E	1,25	👩🏽‍💼	woman office worker: medium skin tone
+E	1,25	👩🏾‍💼	woman office worker: medium-dark skin tone
+E	1,25	👩🏿‍💼	woman office worker: dark skin tone
+E	1,25	🧑‍🔬	scientist
+E	1,25	🧑🏻‍🔬	scientist: light skin tone
+E	1,25	🧑🏼‍🔬	scientist: medium-light skin tone
+E	1,25	🧑🏽‍🔬	scientist: medium skin tone
+E	1,25	🧑🏾‍🔬	scientist: medium-dark skin tone
+E	1,25	🧑🏿‍🔬	scientist: dark skin tone
+E	1,25	👨‍🔬	man scientist
+E	1,25	👨🏻‍🔬	man scientist: light skin tone
+E	1,25	👨🏼‍🔬	man scientist: medium-light skin tone
+E	1,25	👨🏽‍🔬	man scientist: medium skin tone
+E	1,25	👨🏾‍🔬	man scientist: medium-dark skin tone
+E	1,25	👨🏿‍🔬	man scientist: dark skin tone
+E	1,25	👩‍🔬	woman scientist
+E	1,25	👩🏻‍🔬	woman scientist: light skin tone
+E	1,25	👩🏼‍🔬	woman scientist: medium-light skin tone
+E	1,25	👩🏽‍🔬	woman scientist: medium skin tone
+E	1,25	👩🏾‍🔬	woman scientist: medium-dark skin tone
+E	1,25	👩🏿‍🔬	woman scientist: dark skin tone
+E	1,25	🧑‍💻	technologist
+E	1,25	🧑🏻‍💻	technologist: light skin tone
+E	1,25	🧑🏼‍💻	technologist: medium-light skin tone
+E	1,25	🧑🏽‍💻	technologist: medium skin tone
+E	1,25	🧑🏾‍💻	technologist: medium-dark skin tone
+E	1,25	🧑🏿‍💻	technologist: dark skin tone
+E	1,25	👨‍💻	man technologist
+E	1,25	👨🏻‍💻	man technologist: light skin tone
+E	1,25	👨🏼‍💻	man technologist: medium-light skin tone
+E	1,25	👨🏽‍💻	man technologist: medium skin tone
+E	1,25	👨🏾‍💻	man technologist: medium-dark skin tone
+E	1,25	👨🏿‍💻	man technologist: dark skin tone
+E	1,25	👩‍💻	woman technologist
+E	1,25	👩🏻‍💻	woman technologist: light skin tone
+E	1,25	👩🏼‍💻	woman technologist: medium-light skin tone
+E	1,25	👩🏽‍💻	woman technologist: medium skin tone
+E	1,25	👩🏾‍💻	woman technologist: medium-dark skin tone
+E	1,25	👩🏿‍💻	woman technologist: dark skin tone
+E	1,25	🧑‍🎤	singer
+E	1,25	🧑🏻‍🎤	singer: light skin tone
+E	1,25	🧑🏼‍🎤	singer: medium-light skin tone
+E	1,25	🧑🏽‍🎤	singer: medium skin tone
+E	1,25	🧑🏾‍🎤	singer: medium-dark skin tone
+E	1,25	🧑🏿‍🎤	singer: dark skin tone
+E	1,25	👨‍🎤	man singer
+E	1,25	👨🏻‍🎤	man singer: light skin tone
+E	1,25	👨🏼‍🎤	man singer: medium-light skin tone
+E	1,25	👨🏽‍🎤	man singer: medium skin tone
+E	1,25	👨🏾‍🎤	man singer: medium-dark skin tone
+E	1,25	👨🏿‍🎤	man singer: dark skin tone
+E	1,25	👩‍🎤	woman singer
+E	1,25	👩🏻‍🎤	woman singer: light skin tone
+E	1,25	👩🏼‍🎤	woman singer: medium-light skin tone
+E	1,25	👩🏽‍🎤	woman singer: medium skin tone
+E	1,25	👩🏾‍🎤	woman singer: medium-dark skin tone
+E	1,25	👩🏿‍🎤	woman singer: dark skin tone
+E	1,25	🧑‍🎨	artist
+E	1,25	🧑🏻‍🎨	artist: light skin tone
+E	1,25	🧑🏼‍🎨	artist: medium-light skin tone
+E	1,25	🧑🏽‍🎨	artist: medium skin tone
+E	1,25	🧑🏾‍🎨	artist: medium-dark skin tone
+E	1,25	🧑🏿‍🎨	artist: dark skin tone
+E	1,25	👨‍🎨	man artist
+E	1,25	👨🏻‍🎨	man artist: light skin tone
+E	1,25	👨🏼‍🎨	man artist: medium-light skin tone
+E	1,25	👨🏽‍🎨	man artist: medium skin tone
+E	1,25	👨🏾‍🎨	man artist: medium-dark skin tone
+E	1,25	👨🏿‍🎨	man artist: dark skin tone
+E	1,25	👩‍🎨	woman artist
+E	1,25	👩🏻‍🎨	woman artist: light skin tone
+E	1,25	👩🏼‍🎨	woman artist: medium-light skin tone
+E	1,25	👩🏽‍🎨	woman artist: medium skin tone
+E	1,25	👩🏾‍🎨	woman artist: medium-dark skin tone
+E	1,25	👩🏿‍🎨	woman artist: dark skin tone
+E	1,25	🧑‍✈️	pilot
+E	1,25	🧑🏻‍✈️	pilot: light skin tone
+E	1,25	🧑🏼‍✈️	pilot: medium-light skin tone
+E	1,25	🧑🏽‍✈️	pilot: medium skin tone
+E	1,25	🧑🏾‍✈️	pilot: medium-dark skin tone
+E	1,25	🧑🏿‍✈️	pilot: dark skin tone
+E	1,25	👨‍✈️	man pilot
+E	1,25	👨🏻‍✈️	man pilot: light skin tone
+E	1,25	👨🏼‍✈️	man pilot: medium-light skin tone
+E	1,25	👨🏽‍✈️	man pilot: medium skin tone
+E	1,25	👨🏾‍✈️	man pilot: medium-dark skin tone
+E	1,25	👨🏿‍✈️	man pilot: dark skin tone
+E	1,25	👩‍✈️	woman pilot
+E	1,25	👩🏻‍✈️	woman pilot: light skin tone
+E	1,25	👩🏼‍✈️	woman pilot: medium-light skin tone
+E	1,25	👩🏽‍✈️	woman pilot: medium skin tone
+E	1,25	👩🏾‍✈️	woman pilot: medium-dark skin tone
+E	1,25	👩🏿‍✈️	woman pilot: dark skin tone
+E	1,25	🧑‍🚀	astronaut
+E	1,25	🧑🏻‍🚀	astronaut: light skin tone
+E	1,25	🧑🏼‍🚀	astronaut: medium-light skin tone
+E	1,25	🧑🏽‍🚀	astronaut: medium skin tone
+E	1,25	🧑🏾‍🚀	astronaut: medium-dark skin tone
+E	1,25	🧑🏿‍🚀	astronaut: dark skin tone
+E	1,25	👨‍🚀	man astronaut
+E	1,25	👨🏻‍🚀	man astronaut: light skin tone
+E	1,25	👨🏼‍🚀	man astronaut: medium-light skin tone
+E	1,25	👨🏽‍🚀	man astronaut: medium skin tone
+E	1,25	👨🏾‍🚀	man astronaut: medium-dark skin tone
+E	1,25	👨🏿‍🚀	man astronaut: dark skin tone
+E	1,25	👩‍🚀	woman astronaut
+E	1,25	👩🏻‍🚀	woman astronaut: light skin tone
+E	1,25	👩🏼‍🚀	woman astronaut: medium-light skin tone
+E	1,25	👩🏽‍🚀	woman astronaut: medium skin tone
+E	1,25	👩🏾‍🚀	woman astronaut: medium-dark skin tone
+E	1,25	👩🏿‍🚀	woman astronaut: dark skin tone
+E	1,25	🧑‍🚒	firefighter
+E	1,25	🧑🏻‍🚒	firefighter: light skin tone
+E	1,25	🧑🏼‍🚒	firefighter: medium-light skin tone
+E	1,25	🧑🏽‍🚒	firefighter: medium skin tone
+E	1,25	🧑🏾‍🚒	firefighter: medium-dark skin tone
+E	1,25	🧑🏿‍🚒	firefighter: dark skin tone
+E	1,25	👨‍🚒	man firefighter
+E	1,25	👨🏻‍🚒	man firefighter: light skin tone
+E	1,25	👨🏼‍🚒	man firefighter: medium-light skin tone
+E	1,25	👨🏽‍🚒	man firefighter: medium skin tone
+E	1,25	👨🏾‍🚒	man firefighter: medium-dark skin tone
+E	1,25	👨🏿‍🚒	man firefighter: dark skin tone
+E	1,25	👩‍🚒	woman firefighter
+E	1,25	👩🏻‍🚒	woman firefighter: light skin tone
+E	1,25	👩🏼‍🚒	woman firefighter: medium-light skin tone
+E	1,25	👩🏽‍🚒	woman firefighter: medium skin tone
+E	1,25	👩🏾‍🚒	woman firefighter: medium-dark skin tone
+E	1,25	👩🏿‍🚒	woman firefighter: dark skin tone
+E	1,25	👮	police officer
+E	1,25	👮🏻	police officer: light skin tone
+E	1,25	👮🏼	police officer: medium-light skin tone
+E	1,25	👮🏽	police officer: medium skin tone
+E	1,25	👮🏾	police officer: medium-dark skin tone
+E	1,25	👮🏿	police officer: dark skin tone
+E	1,25	👮‍♂️	man police officer
+E	1,25	👮🏻‍♂️	man police officer: light skin tone
+E	1,25	👮🏼‍♂️	man police officer: medium-light skin tone
+E	1,25	👮🏽‍♂️	man police officer: medium skin tone
+E	1,25	👮🏾‍♂️	man police officer: medium-dark skin tone
+E	1,25	👮🏿‍♂️	man police officer: dark skin tone
+E	1,25	👮‍♀️	woman police officer
+E	1,25	👮🏻‍♀️	woman police officer: light skin tone
+E	1,25	👮🏼‍♀️	woman police officer: medium-light skin tone
+E	1,25	👮🏽‍♀️	woman police officer: medium skin tone
+E	1,25	👮🏾‍♀️	woman police officer: medium-dark skin tone
+E	1,25	👮🏿‍♀️	woman police officer: dark skin tone
+E	1,25	🕵️	detective
+E	1,25	🕵🏻	detective: light skin tone
+E	1,25	🕵🏼	detective: medium-light skin tone
+E	1,25	🕵🏽	detective: medium skin tone
+E	1,25	🕵🏾	detective: medium-dark skin tone
+E	1,25	🕵🏿	detective: dark skin tone
+E	1,25	🕵️‍♂️	man detective
+E	1,25	🕵🏻‍♂️	man detective: light skin tone
+E	1,25	🕵🏼‍♂️	man detective: medium-light skin tone
+E	1,25	🕵🏽‍♂️	man detective: medium skin tone
+E	1,25	🕵🏾‍♂️	man detective: medium-dark skin tone
+E	1,25	🕵🏿‍♂️	man detective: dark skin tone
+E	1,25	🕵️‍♀️	woman detective
+E	1,25	🕵🏻‍♀️	woman detective: light skin tone
+E	1,25	🕵🏼‍♀️	woman detective: medium-light skin tone
+E	1,25	🕵🏽‍♀️	woman detective: medium skin tone
+E	1,25	🕵🏾‍♀️	woman detective: medium-dark skin tone
+E	1,25	🕵🏿‍♀️	woman detective: dark skin tone
+E	1,25	💂	guard
+E	1,25	💂🏻	guard: light skin tone
+E	1,25	💂🏼	guard: medium-light skin tone
+E	1,25	💂🏽	guard: medium skin tone
+E	1,25	💂🏾	guard: medium-dark skin tone
+E	1,25	💂🏿	guard: dark skin tone
+E	1,25	💂‍♂️	man guard
+E	1,25	💂🏻‍♂️	man guard: light skin tone
+E	1,25	💂🏼‍♂️	man guard: medium-light skin tone
+E	1,25	💂🏽‍♂️	man guard: medium skin tone
+E	1,25	💂🏾‍♂️	man guard: medium-dark skin tone
+E	1,25	💂🏿‍♂️	man guard: dark skin tone
+E	1,25	💂‍♀️	woman guard
+E	1,25	💂🏻‍♀️	woman guard: light skin tone
+E	1,25	💂🏼‍♀️	woman guard: medium-light skin tone
+E	1,25	💂🏽‍♀️	woman guard: medium skin tone
+E	1,25	💂🏾‍♀️	woman guard: medium-dark skin tone
+E	1,25	💂🏿‍♀️	woman guard: dark skin tone
+E	1,25	🥷	ninja
+E	1,25	🥷🏻	ninja: light skin tone
+E	1,25	🥷🏼	ninja: medium-light skin tone
+E	1,25	🥷🏽	ninja: medium skin tone
+E	1,25	🥷🏾	ninja: medium-dark skin tone
+E	1,25	🥷🏿	ninja: dark skin tone
+E	1,25	👷	construction worker
+E	1,25	👷🏻	construction worker: light skin tone
+E	1,25	👷🏼	construction worker: medium-light skin tone
+E	1,25	👷🏽	construction worker: medium skin tone
+E	1,25	👷🏾	construction worker: medium-dark skin tone
+E	1,25	👷🏿	construction worker: dark skin tone
+E	1,25	👷‍♂️	man construction worker
+E	1,25	👷🏻‍♂️	man construction worker: light skin tone
+E	1,25	👷🏼‍♂️	man construction worker: medium-light skin tone
+E	1,25	👷🏽‍♂️	man construction worker: medium skin tone
+E	1,25	👷🏾‍♂️	man construction worker: medium-dark skin tone
+E	1,25	👷🏿‍♂️	man construction worker: dark skin tone
+E	1,25	👷‍♀️	woman construction worker
+E	1,25	👷🏻‍♀️	woman construction worker: light skin tone
+E	1,25	👷🏼‍♀️	woman construction worker: medium-light skin tone
+E	1,25	👷🏽‍♀️	woman construction worker: medium skin tone
+E	1,25	👷🏾‍♀️	woman construction worker: medium-dark skin tone
+E	1,25	👷🏿‍♀️	woman construction worker: dark skin tone
+E	1,25	🫅	person with crown
+E	1,25	🫅🏻	person with crown: light skin tone
+E	1,25	🫅🏼	person with crown: medium-light skin tone
+E	1,25	🫅🏽	person with crown: medium skin tone
+E	1,25	🫅🏾	person with crown: medium-dark skin tone
+E	1,25	🫅🏿	person with crown: dark skin tone
+E	1,25	🤴	prince
+E	1,25	🤴🏻	prince: light skin tone
+E	1,25	🤴🏼	prince: medium-light skin tone
+E	1,25	🤴🏽	prince: medium skin tone
+E	1,25	🤴🏾	prince: medium-dark skin tone
+E	1,25	🤴🏿	prince: dark skin tone
+E	1,25	👸	princess
+E	1,25	👸🏻	princess: light skin tone
+E	1,25	👸🏼	princess: medium-light skin tone
+E	1,25	👸🏽	princess: medium skin tone
+E	1,25	👸🏾	princess: medium-dark skin tone
+E	1,25	👸🏿	princess: dark skin tone
+E	1,25	👳	person wearing turban
+E	1,25	👳🏻	person wearing turban: light skin tone
+E	1,25	👳🏼	person wearing turban: medium-light skin tone
+E	1,25	👳🏽	person wearing turban: medium skin tone
+E	1,25	👳🏾	person wearing turban: medium-dark skin tone
+E	1,25	👳🏿	person wearing turban: dark skin tone
+E	1,25	👳‍♂️	man wearing turban
+E	1,25	👳🏻‍♂️	man wearing turban: light skin tone
+E	1,25	👳🏼‍♂️	man wearing turban: medium-light skin tone
+E	1,25	👳🏽‍♂️	man wearing turban: medium skin tone
+E	1,25	👳🏾‍♂️	man wearing turban: medium-dark skin tone
+E	1,25	👳🏿‍♂️	man wearing turban: dark skin tone
+E	1,25	👳‍♀️	woman wearing turban
+E	1,25	👳🏻‍♀️	woman wearing turban: light skin tone
+E	1,25	👳🏼‍♀️	woman wearing turban: medium-light skin tone
+E	1,25	👳🏽‍♀️	woman wearing turban: medium skin tone
+E	1,25	👳🏾‍♀️	woman wearing turban: medium-dark skin tone
+E	1,25	👳🏿‍♀️	woman wearing turban: dark skin tone
+E	1,25	👲	person with skullcap
+E	1,25	👲🏻	person with skullcap: light skin tone
+E	1,25	👲🏼	person with skullcap: medium-light skin tone
+E	1,25	👲🏽	person with skullcap: medium skin tone
+E	1,25	👲🏾	person with skullcap: medium-dark skin tone
+E	1,25	👲🏿	person with skullcap: dark skin tone
+E	1,25	🧕	woman with headscarf
+E	1,25	🧕🏻	woman with headscarf: light skin tone
+E	1,25	🧕🏼	woman with headscarf: medium-light skin tone
+E	1,25	🧕🏽	woman with headscarf: medium skin tone
+E	1,25	🧕🏾	woman with headscarf: medium-dark skin tone
+E	1,25	🧕🏿	woman with headscarf: dark skin tone
+E	1,25	🤵	person in tuxedo
+E	1,25	🤵🏻	person in tuxedo: light skin tone
+E	1,25	🤵🏼	person in tuxedo: medium-light skin tone
+E	1,25	🤵🏽	person in tuxedo: medium skin tone
+E	1,25	🤵🏾	person in tuxedo: medium-dark skin tone
+E	1,25	🤵🏿	person in tuxedo: dark skin tone
+E	1,25	🤵‍♂️	man in tuxedo
+E	1,25	🤵🏻‍♂️	man in tuxedo: light skin tone
+E	1,25	🤵🏼‍♂️	man in tuxedo: medium-light skin tone
+E	1,25	🤵🏽‍♂️	man in tuxedo: medium skin tone
+E	1,25	🤵🏾‍♂️	man in tuxedo: medium-dark skin tone
+E	1,25	🤵🏿‍♂️	man in tuxedo: dark skin tone
+E	1,25	🤵‍♀️	woman in tuxedo
+E	1,25	🤵🏻‍♀️	woman in tuxedo: light skin tone
+E	1,25	🤵🏼‍♀️	woman in tuxedo: medium-light skin tone
+E	1,25	🤵🏽‍♀️	woman in tuxedo: medium skin tone
+E	1,25	🤵🏾‍♀️	woman in tuxedo: medium-dark skin tone
+E	1,25	🤵🏿‍♀️	woman in tuxedo: dark skin tone
+E	1,25	👰	person with veil
+E	1,25	👰🏻	person with veil: light skin tone
+E	1,25	👰🏼	person with veil: medium-light skin tone
+E	1,25	👰🏽	person with veil: medium skin tone
+E	1,25	👰🏾	person with veil: medium-dark skin tone
+E	1,25	👰🏿	person with veil: dark skin tone
+E	1,25	👰‍♂️	man with veil
+E	1,25	👰🏻‍♂️	man with veil: light skin tone
+E	1,25	👰🏼‍♂️	man with veil: medium-light skin tone
+E	1,25	👰🏽‍♂️	man with veil: medium skin tone
+E	1,25	👰🏾‍♂️	man with veil: medium-dark skin tone
+E	1,25	👰🏿‍♂️	man with veil: dark skin tone
+E	1,25	👰‍♀️	woman with veil
+E	1,25	👰🏻‍♀️	woman with veil: light skin tone
+E	1,25	👰🏼‍♀️	woman with veil: medium-light skin tone
+E	1,25	👰🏽‍♀️	woman with veil: medium skin tone
+E	1,25	👰🏾‍♀️	woman with veil: medium-dark skin tone
+E	1,25	👰🏿‍♀️	woman with veil: dark skin tone
+E	1,25	🤰	pregnant woman
+E	1,25	🤰🏻	pregnant woman: light skin tone
+E	1,25	🤰🏼	pregnant woman: medium-light skin tone
+E	1,25	🤰🏽	pregnant woman: medium skin tone
+E	1,25	🤰🏾	pregnant woman: medium-dark skin tone
+E	1,25	🤰🏿	pregnant woman: dark skin tone
+E	1,25	🫃	pregnant man
+E	1,25	🫃🏻	pregnant man: light skin tone
+E	1,25	🫃🏼	pregnant man: medium-light skin tone
+E	1,25	🫃🏽	pregnant man: medium skin tone
+E	1,25	🫃🏾	pregnant man: medium-dark skin tone
+E	1,25	🫃🏿	pregnant man: dark skin tone
+E	1,25	🫄	pregnant person
+E	1,25	🫄🏻	pregnant person: light skin tone
+E	1,25	🫄🏼	pregnant person: medium-light skin tone
+E	1,25	🫄🏽	pregnant person: medium skin tone
+E	1,25	🫄🏾	pregnant person: medium-dark skin tone
+E	1,25	🫄🏿	pregnant person: dark skin tone
+E	1,25	🤱	breast-feeding
+E	1,25	🤱🏻	breast-feeding: light skin tone
+E	1,25	🤱🏼	breast-feeding: medium-light skin tone
+E	1,25	🤱🏽	breast-feeding: medium skin tone
+E	1,25	🤱🏾	breast-feeding: medium-dark skin tone
+E	1,25	🤱🏿	breast-feeding: dark skin tone
+E	1,25	👩‍🍼	woman feeding baby
+E	1,25	👩🏻‍🍼	woman feeding baby: light skin tone
+E	1,25	👩🏼‍🍼	woman feeding baby: medium-light skin tone
+E	1,25	👩🏽‍🍼	woman feeding baby: medium skin tone
+E	1,25	👩🏾‍🍼	woman feeding baby: medium-dark skin tone
+E	1,25	👩🏿‍🍼	woman feeding baby: dark skin tone
+E	1,25	👨‍🍼	man feeding baby
+E	1,25	👨🏻‍🍼	man feeding baby: light skin tone
+E	1,25	👨🏼‍🍼	man feeding baby: medium-light skin tone
+E	1,25	👨🏽‍🍼	man feeding baby: medium skin tone
+E	1,25	👨🏾‍🍼	man feeding baby: medium-dark skin tone
+E	1,25	👨🏿‍🍼	man feeding baby: dark skin tone
+E	1,25	🧑‍🍼	person feeding baby
+E	1,25	🧑🏻‍🍼	person feeding baby: light skin tone
+E	1,25	🧑🏼‍🍼	person feeding baby: medium-light skin tone
+E	1,25	🧑🏽‍🍼	person feeding baby: medium skin tone
+E	1,25	🧑🏾‍🍼	person feeding baby: medium-dark skin tone
+E	1,25	🧑🏿‍🍼	person feeding baby: dark skin tone
+E	1,26	👼	baby angel
+E	1,26	👼🏻	baby angel: light skin tone
+E	1,26	👼🏼	baby angel: medium-light skin tone
+E	1,26	👼🏽	baby angel: medium skin tone
+E	1,26	👼🏾	baby angel: medium-dark skin tone
+E	1,26	👼🏿	baby angel: dark skin tone
+E	1,26	🎅	Santa Claus
+E	1,26	🎅🏻	Santa Claus: light skin tone
+E	1,26	🎅🏼	Santa Claus: medium-light skin tone
+E	1,26	🎅🏽	Santa Claus: medium skin tone
+E	1,26	🎅🏾	Santa Claus: medium-dark skin tone
+E	1,26	🎅🏿	Santa Claus: dark skin tone
+E	1,26	🤶	Mrs. Claus
+E	1,26	🤶🏻	Mrs. Claus: light skin tone
+E	1,26	🤶🏼	Mrs. Claus: medium-light skin tone
+E	1,26	🤶🏽	Mrs. Claus: medium skin tone
+E	1,26	🤶🏾	Mrs. Claus: medium-dark skin tone
+E	1,26	🤶🏿	Mrs. Claus: dark skin tone
+E	1,26	🧑‍🎄	Mx Claus
+E	1,26	🧑🏻‍🎄	Mx Claus: light skin tone
+E	1,26	🧑🏼‍🎄	Mx Claus: medium-light skin tone
+E	1,26	🧑🏽‍🎄	Mx Claus: medium skin tone
+E	1,26	🧑🏾‍🎄	Mx Claus: medium-dark skin tone
+E	1,26	🧑🏿‍🎄	Mx Claus: dark skin tone
+E	1,26	🦸	superhero
+E	1,26	🦸🏻	superhero: light skin tone
+E	1,26	🦸🏼	superhero: medium-light skin tone
+E	1,26	🦸🏽	superhero: medium skin tone
+E	1,26	🦸🏾	superhero: medium-dark skin tone
+E	1,26	🦸🏿	superhero: dark skin tone
+E	1,26	🦸‍♂️	man superhero
+E	1,26	🦸🏻‍♂️	man superhero: light skin tone
+E	1,26	🦸🏼‍♂️	man superhero: medium-light skin tone
+E	1,26	🦸🏽‍♂️	man superhero: medium skin tone
+E	1,26	🦸🏾‍♂️	man superhero: medium-dark skin tone
+E	1,26	🦸🏿‍♂️	man superhero: dark skin tone
+E	1,26	🦸‍♀️	woman superhero
+E	1,26	🦸🏻‍♀️	woman superhero: light skin tone
+E	1,26	🦸🏼‍♀️	woman superhero: medium-light skin tone
+E	1,26	🦸🏽‍♀️	woman superhero: medium skin tone
+E	1,26	🦸🏾‍♀️	woman superhero: medium-dark skin tone
+E	1,26	🦸🏿‍♀️	woman superhero: dark skin tone
+E	1,26	🦹	supervillain
+E	1,26	🦹🏻	supervillain: light skin tone
+E	1,26	🦹🏼	supervillain: medium-light skin tone
+E	1,26	🦹🏽	supervillain: medium skin tone
+E	1,26	🦹🏾	supervillain: medium-dark skin tone
+E	1,26	🦹🏿	supervillain: dark skin tone
+E	1,26	🦹‍♂️	man supervillain
+E	1,26	🦹🏻‍♂️	man supervillain: light skin tone
+E	1,26	🦹🏼‍♂️	man supervillain: medium-light skin tone
+E	1,26	🦹🏽‍♂️	man supervillain: medium skin tone
+E	1,26	🦹🏾‍♂️	man supervillain: medium-dark skin tone
+E	1,26	🦹🏿‍♂️	man supervillain: dark skin tone
+E	1,26	🦹‍♀️	woman supervillain
+E	1,26	🦹🏻‍♀️	woman supervillain: light skin tone
+E	1,26	🦹🏼‍♀️	woman supervillain: medium-light skin tone
+E	1,26	🦹🏽‍♀️	woman supervillain: medium skin tone
+E	1,26	🦹🏾‍♀️	woman supervillain: medium-dark skin tone
+E	1,26	🦹🏿‍♀️	woman supervillain: dark skin tone
+E	1,26	🧙	mage
+E	1,26	🧙🏻	mage: light skin tone
+E	1,26	🧙🏼	mage: medium-light skin tone
+E	1,26	🧙🏽	mage: medium skin tone
+E	1,26	🧙🏾	mage: medium-dark skin tone
+E	1,26	🧙🏿	mage: dark skin tone
+E	1,26	🧙‍♂️	man mage
+E	1,26	🧙🏻‍♂️	man mage: light skin tone
+E	1,26	🧙🏼‍♂️	man mage: medium-light skin tone
+E	1,26	🧙🏽‍♂️	man mage: medium skin tone
+E	1,26	🧙🏾‍♂️	man mage: medium-dark skin tone
+E	1,26	🧙🏿‍♂️	man mage: dark skin tone
+E	1,26	🧙‍♀️	woman mage
+E	1,26	🧙🏻‍♀️	woman mage: light skin tone
+E	1,26	🧙🏼‍♀️	woman mage: medium-light skin tone
+E	1,26	🧙🏽‍♀️	woman mage: medium skin tone
+E	1,26	🧙🏾‍♀️	woman mage: medium-dark skin tone
+E	1,26	🧙🏿‍♀️	woman mage: dark skin tone
+E	1,26	🧚	fairy
+E	1,26	🧚🏻	fairy: light skin tone
+E	1,26	🧚🏼	fairy: medium-light skin tone
+E	1,26	🧚🏽	fairy: medium skin tone
+E	1,26	🧚🏾	fairy: medium-dark skin tone
+E	1,26	🧚🏿	fairy: dark skin tone
+E	1,26	🧚‍♂️	man fairy
+E	1,26	🧚🏻‍♂️	man fairy: light skin tone
+E	1,26	🧚🏼‍♂️	man fairy: medium-light skin tone
+E	1,26	🧚🏽‍♂️	man fairy: medium skin tone
+E	1,26	🧚🏾‍♂️	man fairy: medium-dark skin tone
+E	1,26	🧚🏿‍♂️	man fairy: dark skin tone
+E	1,26	🧚‍♀️	woman fairy
+E	1,26	🧚🏻‍♀️	woman fairy: light skin tone
+E	1,26	🧚🏼‍♀️	woman fairy: medium-light skin tone
+E	1,26	🧚🏽‍♀️	woman fairy: medium skin tone
+E	1,26	🧚🏾‍♀️	woman fairy: medium-dark skin tone
+E	1,26	🧚🏿‍♀️	woman fairy: dark skin tone
+E	1,26	🧛	vampire
+E	1,26	🧛🏻	vampire: light skin tone
+E	1,26	🧛🏼	vampire: medium-light skin tone
+E	1,26	🧛🏽	vampire: medium skin tone
+E	1,26	🧛🏾	vampire: medium-dark skin tone
+E	1,26	🧛🏿	vampire: dark skin tone
+E	1,26	🧛‍♂️	man vampire
+E	1,26	🧛🏻‍♂️	man vampire: light skin tone
+E	1,26	🧛🏼‍♂️	man vampire: medium-light skin tone
+E	1,26	🧛🏽‍♂️	man vampire: medium skin tone
+E	1,26	🧛🏾‍♂️	man vampire: medium-dark skin tone
+E	1,26	🧛🏿‍♂️	man vampire: dark skin tone
+E	1,26	🧛‍♀️	woman vampire
+E	1,26	🧛🏻‍♀️	woman vampire: light skin tone
+E	1,26	🧛🏼‍♀️	woman vampire: medium-light skin tone
+E	1,26	🧛🏽‍♀️	woman vampire: medium skin tone
+E	1,26	🧛🏾‍♀️	woman vampire: medium-dark skin tone
+E	1,26	🧛🏿‍♀️	woman vampire: dark skin tone
+E	1,26	🧜	merperson
+E	1,26	🧜🏻	merperson: light skin tone
+E	1,26	🧜🏼	merperson: medium-light skin tone
+E	1,26	🧜🏽	merperson: medium skin tone
+E	1,26	🧜🏾	merperson: medium-dark skin tone
+E	1,26	🧜🏿	merperson: dark skin tone
+E	1,26	🧜‍♂️	merman
+E	1,26	🧜🏻‍♂️	merman: light skin tone
+E	1,26	🧜🏼‍♂️	merman: medium-light skin tone
+E	1,26	🧜🏽‍♂️	merman: medium skin tone
+E	1,26	🧜🏾‍♂️	merman: medium-dark skin tone
+E	1,26	🧜🏿‍♂️	merman: dark skin tone
+E	1,26	🧜‍♀️	mermaid
+E	1,26	🧜🏻‍♀️	mermaid: light skin tone
+E	1,26	🧜🏼‍♀️	mermaid: medium-light skin tone
+E	1,26	🧜🏽‍♀️	mermaid: medium skin tone
+E	1,26	🧜🏾‍♀️	mermaid: medium-dark skin tone
+E	1,26	🧜🏿‍♀️	mermaid: dark skin tone
+E	1,26	🧝	elf
+E	1,26	🧝🏻	elf: light skin tone
+E	1,26	🧝🏼	elf: medium-light skin tone
+E	1,26	🧝🏽	elf: medium skin tone
+E	1,26	🧝🏾	elf: medium-dark skin tone
+E	1,26	🧝🏿	elf: dark skin tone
+E	1,26	🧝‍♂️	man elf
+E	1,26	🧝🏻‍♂️	man elf: light skin tone
+E	1,26	🧝🏼‍♂️	man elf: medium-light skin tone
+E	1,26	🧝🏽‍♂️	man elf: medium skin tone
+E	1,26	🧝🏾‍♂️	man elf: medium-dark skin tone
+E	1,26	🧝🏿‍♂️	man elf: dark skin tone
+E	1,26	🧝‍♀️	woman elf
+E	1,26	🧝🏻‍♀️	woman elf: light skin tone
+E	1,26	🧝🏼‍♀️	woman elf: medium-light skin tone
+E	1,26	🧝🏽‍♀️	woman elf: medium skin tone
+E	1,26	🧝🏾‍♀️	woman elf: medium-dark skin tone
+E	1,26	🧝🏿‍♀️	woman elf: dark skin tone
+E	1,26	🧞	genie
+E	1,26	🧞‍♂️	man genie
+E	1,26	🧞‍♀️	woman genie
+E	1,26	🧟	zombie
+E	1,26	🧟‍♂️	man zombie
+E	1,26	🧟‍♀️	woman zombie
+E	1,26	🧌	troll
+E	1,26	🫈	hairy creature
+E	1,27	💆	person getting massage
+E	1,27	💆🏻	person getting massage: light skin tone
+E	1,27	💆🏼	person getting massage: medium-light skin tone
+E	1,27	💆🏽	person getting massage: medium skin tone
+E	1,27	💆🏾	person getting massage: medium-dark skin tone
+E	1,27	💆🏿	person getting massage: dark skin tone
+E	1,27	💆‍♂️	man getting massage
+E	1,27	💆🏻‍♂️	man getting massage: light skin tone
+E	1,27	💆🏼‍♂️	man getting massage: medium-light skin tone
+E	1,27	💆🏽‍♂️	man getting massage: medium skin tone
+E	1,27	💆🏾‍♂️	man getting massage: medium-dark skin tone
+E	1,27	💆🏿‍♂️	man getting massage: dark skin tone
+E	1,27	💆‍♀️	woman getting massage
+E	1,27	💆🏻‍♀️	woman getting massage: light skin tone
+E	1,27	💆🏼‍♀️	woman getting massage: medium-light skin tone
+E	1,27	💆🏽‍♀️	woman getting massage: medium skin tone
+E	1,27	💆🏾‍♀️	woman getting massage: medium-dark skin tone
+E	1,27	💆🏿‍♀️	woman getting massage: dark skin tone
+E	1,27	💇	person getting haircut
+E	1,27	💇🏻	person getting haircut: light skin tone
+E	1,27	💇🏼	person getting haircut: medium-light skin tone
+E	1,27	💇🏽	person getting haircut: medium skin tone
+E	1,27	💇🏾	person getting haircut: medium-dark skin tone
+E	1,27	💇🏿	person getting haircut: dark skin tone
+E	1,27	💇‍♂️	man getting haircut
+E	1,27	💇🏻‍♂️	man getting haircut: light skin tone
+E	1,27	💇🏼‍♂️	man getting haircut: medium-light skin tone
+E	1,27	💇🏽‍♂️	man getting haircut: medium skin tone
+E	1,27	💇🏾‍♂️	man getting haircut: medium-dark skin tone
+E	1,27	💇🏿‍♂️	man getting haircut: dark skin tone
+E	1,27	💇‍♀️	woman getting haircut
+E	1,27	💇🏻‍♀️	woman getting haircut: light skin tone
+E	1,27	💇🏼‍♀️	woman getting haircut: medium-light skin tone
+E	1,27	💇🏽‍♀️	woman getting haircut: medium skin tone
+E	1,27	💇🏾‍♀️	woman getting haircut: medium-dark skin tone
+E	1,27	💇🏿‍♀️	woman getting haircut: dark skin tone
+E	1,27	🚶	person walking
+E	1,27	🚶🏻	person walking: light skin tone
+E	1,27	🚶🏼	person walking: medium-light skin tone
+E	1,27	🚶🏽	person walking: medium skin tone
+E	1,27	🚶🏾	person walking: medium-dark skin tone
+E	1,27	🚶🏿	person walking: dark skin tone
+E	1,27	🚶‍♂️	man walking
+E	1,27	🚶🏻‍♂️	man walking: light skin tone
+E	1,27	🚶🏼‍♂️	man walking: medium-light skin tone
+E	1,27	🚶🏽‍♂️	man walking: medium skin tone
+E	1,27	🚶🏾‍♂️	man walking: medium-dark skin tone
+E	1,27	🚶🏿‍♂️	man walking: dark skin tone
+E	1,27	🚶‍♀️	woman walking
+E	1,27	🚶🏻‍♀️	woman walking: light skin tone
+E	1,27	🚶🏼‍♀️	woman walking: medium-light skin tone
+E	1,27	🚶🏽‍♀️	woman walking: medium skin tone
+E	1,27	🚶🏾‍♀️	woman walking: medium-dark skin tone
+E	1,27	🚶🏿‍♀️	woman walking: dark skin tone
+E	1,27	🚶‍➡️	person walking facing right
+E	1,27	🚶🏻‍➡️	person walking facing right: light skin tone
+E	1,27	🚶🏼‍➡️	person walking facing right: medium-light skin tone
+E	1,27	🚶🏽‍➡️	person walking facing right: medium skin tone
+E	1,27	🚶🏾‍➡️	person walking facing right: medium-dark skin tone
+E	1,27	🚶🏿‍➡️	person walking facing right: dark skin tone
+E	1,27	🚶‍♀️‍➡️	woman walking facing right
+E	1,27	🚶🏻‍♀️‍➡️	woman walking facing right: light skin tone
+E	1,27	🚶🏼‍♀️‍➡️	woman walking facing right: medium-light skin tone
+E	1,27	🚶🏽‍♀️‍➡️	woman walking facing right: medium skin tone
+E	1,27	🚶🏾‍♀️‍➡️	woman walking facing right: medium-dark skin tone
+E	1,27	🚶🏿‍♀️‍➡️	woman walking facing right: dark skin tone
+E	1,27	🚶‍♂️‍➡️	man walking facing right
+E	1,27	🚶🏻‍♂️‍➡️	man walking facing right: light skin tone
+E	1,27	🚶🏼‍♂️‍➡️	man walking facing right: medium-light skin tone
+E	1,27	🚶🏽‍♂️‍➡️	man walking facing right: medium skin tone
+E	1,27	🚶🏾‍♂️‍➡️	man walking facing right: medium-dark skin tone
+E	1,27	🚶🏿‍♂️‍➡️	man walking facing right: dark skin tone
+E	1,27	🧍	person standing
+E	1,27	🧍🏻	person standing: light skin tone
+E	1,27	🧍🏼	person standing: medium-light skin tone
+E	1,27	🧍🏽	person standing: medium skin tone
+E	1,27	🧍🏾	person standing: medium-dark skin tone
+E	1,27	🧍🏿	person standing: dark skin tone
+E	1,27	🧍‍♂️	man standing
+E	1,27	🧍🏻‍♂️	man standing: light skin tone
+E	1,27	🧍🏼‍♂️	man standing: medium-light skin tone
+E	1,27	🧍🏽‍♂️	man standing: medium skin tone
+E	1,27	🧍🏾‍♂️	man standing: medium-dark skin tone
+E	1,27	🧍🏿‍♂️	man standing: dark skin tone
+E	1,27	🧍‍♀️	woman standing
+E	1,27	🧍🏻‍♀️	woman standing: light skin tone
+E	1,27	🧍🏼‍♀️	woman standing: medium-light skin tone
+E	1,27	🧍🏽‍♀️	woman standing: medium skin tone
+E	1,27	🧍🏾‍♀️	woman standing: medium-dark skin tone
+E	1,27	🧍🏿‍♀️	woman standing: dark skin tone
+E	1,27	🧎	person kneeling
+E	1,27	🧎🏻	person kneeling: light skin tone
+E	1,27	🧎🏼	person kneeling: medium-light skin tone
+E	1,27	🧎🏽	person kneeling: medium skin tone
+E	1,27	🧎🏾	person kneeling: medium-dark skin tone
+E	1,27	🧎🏿	person kneeling: dark skin tone
+E	1,27	🧎‍♂️	man kneeling
+E	1,27	🧎🏻‍♂️	man kneeling: light skin tone
+E	1,27	🧎🏼‍♂️	man kneeling: medium-light skin tone
+E	1,27	🧎🏽‍♂️	man kneeling: medium skin tone
+E	1,27	🧎🏾‍♂️	man kneeling: medium-dark skin tone
+E	1,27	🧎🏿‍♂️	man kneeling: dark skin tone
+E	1,27	🧎‍♀️	woman kneeling
+E	1,27	🧎🏻‍♀️	woman kneeling: light skin tone
+E	1,27	🧎🏼‍♀️	woman kneeling: medium-light skin tone
+E	1,27	🧎🏽‍♀️	woman kneeling: medium skin tone
+E	1,27	🧎🏾‍♀️	woman kneeling: medium-dark skin tone
+E	1,27	🧎🏿‍♀️	woman kneeling: dark skin tone
+E	1,27	🧎‍➡️	person kneeling facing right
+E	1,27	🧎🏻‍➡️	person kneeling facing right: light skin tone
+E	1,27	🧎🏼‍➡️	person kneeling facing right: medium-light skin tone
+E	1,27	🧎🏽‍➡️	person kneeling facing right: medium skin tone
+E	1,27	🧎🏾‍➡️	person kneeling facing right: medium-dark skin tone
+E	1,27	🧎🏿‍➡️	person kneeling facing right: dark skin tone
+E	1,27	🧎‍♀️‍➡️	woman kneeling facing right
+E	1,27	🧎🏻‍♀️‍➡️	woman kneeling facing right: light skin tone
+E	1,27	🧎🏼‍♀️‍➡️	woman kneeling facing right: medium-light skin tone
+E	1,27	🧎🏽‍♀️‍➡️	woman kneeling facing right: medium skin tone
+E	1,27	🧎🏾‍♀️‍➡️	woman kneeling facing right: medium-dark skin tone
+E	1,27	🧎🏿‍♀️‍➡️	woman kneeling facing right: dark skin tone
+E	1,27	🧎‍♂️‍➡️	man kneeling facing right
+E	1,27	🧎🏻‍♂️‍➡️	man kneeling facing right: light skin tone
+E	1,27	🧎🏼‍♂️‍➡️	man kneeling facing right: medium-light skin tone
+E	1,27	🧎🏽‍♂️‍➡️	man kneeling facing right: medium skin tone
+E	1,27	🧎🏾‍♂️‍➡️	man kneeling facing right: medium-dark skin tone
+E	1,27	🧎🏿‍♂️‍➡️	man kneeling facing right: dark skin tone
+E	1,27	🧑‍🦯	person with white cane
+E	1,27	🧑🏻‍🦯	person with white cane: light skin tone
+E	1,27	🧑🏼‍🦯	person with white cane: medium-light skin tone
+E	1,27	🧑🏽‍🦯	person with white cane: medium skin tone
+E	1,27	🧑🏾‍🦯	person with white cane: medium-dark skin tone
+E	1,27	🧑🏿‍🦯	person with white cane: dark skin tone
+E	1,27	🧑‍🦯‍➡️	person with white cane facing right
+E	1,27	🧑🏻‍🦯‍➡️	person with white cane facing right: light skin tone
+E	1,27	🧑🏼‍🦯‍➡️	person with white cane facing right: medium-light skin tone
+E	1,27	🧑🏽‍🦯‍➡️	person with white cane facing right: medium skin tone
+E	1,27	🧑🏾‍🦯‍➡️	person with white cane facing right: medium-dark skin tone
+E	1,27	🧑🏿‍🦯‍➡️	person with white cane facing right: dark skin tone
+E	1,27	👨‍🦯	man with white cane
+E	1,27	👨🏻‍🦯	man with white cane: light skin tone
+E	1,27	👨🏼‍🦯	man with white cane: medium-light skin tone
+E	1,27	👨🏽‍🦯	man with white cane: medium skin tone
+E	1,27	👨🏾‍🦯	man with white cane: medium-dark skin tone
+E	1,27	👨🏿‍🦯	man with white cane: dark skin tone
+E	1,27	👨‍🦯‍➡️	man with white cane facing right
+E	1,27	👨🏻‍🦯‍➡️	man with white cane facing right: light skin tone
+E	1,27	👨🏼‍🦯‍➡️	man with white cane facing right: medium-light skin tone
+E	1,27	👨🏽‍🦯‍➡️	man with white cane facing right: medium skin tone
+E	1,27	👨🏾‍🦯‍➡️	man with white cane facing right: medium-dark skin tone
+E	1,27	👨🏿‍🦯‍➡️	man with white cane facing right: dark skin tone
+E	1,27	👩‍🦯	woman with white cane
+E	1,27	👩🏻‍🦯	woman with white cane: light skin tone
+E	1,27	👩🏼‍🦯	woman with white cane: medium-light skin tone
+E	1,27	👩🏽‍🦯	woman with white cane: medium skin tone
+E	1,27	👩🏾‍🦯	woman with white cane: medium-dark skin tone
+E	1,27	👩🏿‍🦯	woman with white cane: dark skin tone
+E	1,27	👩‍🦯‍➡️	woman with white cane facing right
+E	1,27	👩🏻‍🦯‍➡️	woman with white cane facing right: light skin tone
+E	1,27	👩🏼‍🦯‍➡️	woman with white cane facing right: medium-light skin tone
+E	1,27	👩🏽‍🦯‍➡️	woman with white cane facing right: medium skin tone
+E	1,27	👩🏾‍🦯‍➡️	woman with white cane facing right: medium-dark skin tone
+E	1,27	👩🏿‍🦯‍➡️	woman with white cane facing right: dark skin tone
+E	1,27	🧑‍🦼	person in motorized wheelchair
+E	1,27	🧑🏻‍🦼	person in motorized wheelchair: light skin tone
+E	1,27	🧑🏼‍🦼	person in motorized wheelchair: medium-light skin tone
+E	1,27	🧑🏽‍🦼	person in motorized wheelchair: medium skin tone
+E	1,27	🧑🏾‍🦼	person in motorized wheelchair: medium-dark skin tone
+E	1,27	🧑🏿‍🦼	person in motorized wheelchair: dark skin tone
+E	1,27	🧑‍🦼‍➡️	person in motorized wheelchair facing right
+E	1,27	🧑🏻‍🦼‍➡️	person in motorized wheelchair facing right: light skin tone
+E	1,27	🧑🏼‍🦼‍➡️	person in motorized wheelchair facing right: medium-light skin tone
+E	1,27	🧑🏽‍🦼‍➡️	person in motorized wheelchair facing right: medium skin tone
+E	1,27	🧑🏾‍🦼‍➡️	person in motorized wheelchair facing right: medium-dark skin tone
+E	1,27	🧑🏿‍🦼‍➡️	person in motorized wheelchair facing right: dark skin tone
+E	1,27	👨‍🦼	man in motorized wheelchair
+E	1,27	👨🏻‍🦼	man in motorized wheelchair: light skin tone
+E	1,27	👨🏼‍🦼	man in motorized wheelchair: medium-light skin tone
+E	1,27	👨🏽‍🦼	man in motorized wheelchair: medium skin tone
+E	1,27	👨🏾‍🦼	man in motorized wheelchair: medium-dark skin tone
+E	1,27	👨🏿‍🦼	man in motorized wheelchair: dark skin tone
+E	1,27	👨‍🦼‍➡️	man in motorized wheelchair facing right
+E	1,27	👨🏻‍🦼‍➡️	man in motorized wheelchair facing right: light skin tone
+E	1,27	👨🏼‍🦼‍➡️	man in motorized wheelchair facing right: medium-light skin tone
+E	1,27	👨🏽‍🦼‍➡️	man in motorized wheelchair facing right: medium skin tone
+E	1,27	👨🏾‍🦼‍➡️	man in motorized wheelchair facing right: medium-dark skin tone
+E	1,27	👨🏿‍🦼‍➡️	man in motorized wheelchair facing right: dark skin tone
+E	1,27	👩‍🦼	woman in motorized wheelchair
+E	1,27	👩🏻‍🦼	woman in motorized wheelchair: light skin tone
+E	1,27	👩🏼‍🦼	woman in motorized wheelchair: medium-light skin tone
+E	1,27	👩🏽‍🦼	woman in motorized wheelchair: medium skin tone
+E	1,27	👩🏾‍🦼	woman in motorized wheelchair: medium-dark skin tone
+E	1,27	👩🏿‍🦼	woman in motorized wheelchair: dark skin tone
+E	1,27	👩‍🦼‍➡️	woman in motorized wheelchair facing right
+E	1,27	👩🏻‍🦼‍➡️	woman in motorized wheelchair facing right: light skin tone
+E	1,27	👩🏼‍🦼‍➡️	woman in motorized wheelchair facing right: medium-light skin tone
+E	1,27	👩🏽‍🦼‍➡️	woman in motorized wheelchair facing right: medium skin tone
+E	1,27	👩🏾‍🦼‍➡️	woman in motorized wheelchair facing right: medium-dark skin tone
+E	1,27	👩🏿‍🦼‍➡️	woman in motorized wheelchair facing right: dark skin tone
+E	1,27	🧑‍🦽	person in manual wheelchair
+E	1,27	🧑🏻‍🦽	person in manual wheelchair: light skin tone
+E	1,27	🧑🏼‍🦽	person in manual wheelchair: medium-light skin tone
+E	1,27	🧑🏽‍🦽	person in manual wheelchair: medium skin tone
+E	1,27	🧑🏾‍🦽	person in manual wheelchair: medium-dark skin tone
+E	1,27	🧑🏿‍🦽	person in manual wheelchair: dark skin tone
+E	1,27	🧑‍🦽‍➡️	person in manual wheelchair facing right
+E	1,27	🧑🏻‍🦽‍➡️	person in manual wheelchair facing right: light skin tone
+E	1,27	🧑🏼‍🦽‍➡️	person in manual wheelchair facing right: medium-light skin tone
+E	1,27	🧑🏽‍🦽‍➡️	person in manual wheelchair facing right: medium skin tone
+E	1,27	🧑🏾‍🦽‍➡️	person in manual wheelchair facing right: medium-dark skin tone
+E	1,27	🧑🏿‍🦽‍➡️	person in manual wheelchair facing right: dark skin tone
+E	1,27	👨‍🦽	man in manual wheelchair
+E	1,27	👨🏻‍🦽	man in manual wheelchair: light skin tone
+E	1,27	👨🏼‍🦽	man in manual wheelchair: medium-light skin tone
+E	1,27	👨🏽‍🦽	man in manual wheelchair: medium skin tone
+E	1,27	👨🏾‍🦽	man in manual wheelchair: medium-dark skin tone
+E	1,27	👨🏿‍🦽	man in manual wheelchair: dark skin tone
+E	1,27	👨‍🦽‍➡️	man in manual wheelchair facing right
+E	1,27	👨🏻‍🦽‍➡️	man in manual wheelchair facing right: light skin tone
+E	1,27	👨🏼‍🦽‍➡️	man in manual wheelchair facing right: medium-light skin tone
+E	1,27	👨🏽‍🦽‍➡️	man in manual wheelchair facing right: medium skin tone
+E	1,27	👨🏾‍🦽‍➡️	man in manual wheelchair facing right: medium-dark skin tone
+E	1,27	👨🏿‍🦽‍➡️	man in manual wheelchair facing right: dark skin tone
+E	1,27	👩‍🦽	woman in manual wheelchair
+E	1,27	👩🏻‍🦽	woman in manual wheelchair: light skin tone
+E	1,27	👩🏼‍🦽	woman in manual wheelchair: medium-light skin tone
+E	1,27	👩🏽‍🦽	woman in manual wheelchair: medium skin tone
+E	1,27	👩🏾‍🦽	woman in manual wheelchair: medium-dark skin tone
+E	1,27	👩🏿‍🦽	woman in manual wheelchair: dark skin tone
+E	1,27	👩‍🦽‍➡️	woman in manual wheelchair facing right
+E	1,27	👩🏻‍🦽‍➡️	woman in manual wheelchair facing right: light skin tone
+E	1,27	👩🏼‍🦽‍➡️	woman in manual wheelchair facing right: medium-light skin tone
+E	1,27	👩🏽‍🦽‍➡️	woman in manual wheelchair facing right: medium skin tone
+E	1,27	👩🏾‍🦽‍➡️	woman in manual wheelchair facing right: medium-dark skin tone
+E	1,27	👩🏿‍🦽‍➡️	woman in manual wheelchair facing right: dark skin tone
+E	1,27	🏃	person running
+E	1,27	🏃🏻	person running: light skin tone
+E	1,27	🏃🏼	person running: medium-light skin tone
+E	1,27	🏃🏽	person running: medium skin tone
+E	1,27	🏃🏾	person running: medium-dark skin tone
+E	1,27	🏃🏿	person running: dark skin tone
+E	1,27	🏃‍♂️	man running
+E	1,27	🏃🏻‍♂️	man running: light skin tone
+E	1,27	🏃🏼‍♂️	man running: medium-light skin tone
+E	1,27	🏃🏽‍♂️	man running: medium skin tone
+E	1,27	🏃🏾‍♂️	man running: medium-dark skin tone
+E	1,27	🏃🏿‍♂️	man running: dark skin tone
+E	1,27	🏃‍♀️	woman running
+E	1,27	🏃🏻‍♀️	woman running: light skin tone
+E	1,27	🏃🏼‍♀️	woman running: medium-light skin tone
+E	1,27	🏃🏽‍♀️	woman running: medium skin tone
+E	1,27	🏃🏾‍♀️	woman running: medium-dark skin tone
+E	1,27	🏃🏿‍♀️	woman running: dark skin tone
+E	1,27	🏃‍➡️	person running facing right
+E	1,27	🏃🏻‍➡️	person running facing right: light skin tone
+E	1,27	🏃🏼‍➡️	person running facing right: medium-light skin tone
+E	1,27	🏃🏽‍➡️	person running facing right: medium skin tone
+E	1,27	🏃🏾‍➡️	person running facing right: medium-dark skin tone
+E	1,27	🏃🏿‍➡️	person running facing right: dark skin tone
+E	1,27	🏃‍♀️‍➡️	woman running facing right
+E	1,27	🏃🏻‍♀️‍➡️	woman running facing right: light skin tone
+E	1,27	🏃🏼‍♀️‍➡️	woman running facing right: medium-light skin tone
+E	1,27	🏃🏽‍♀️‍➡️	woman running facing right: medium skin tone
+E	1,27	🏃🏾‍♀️‍➡️	woman running facing right: medium-dark skin tone
+E	1,27	🏃🏿‍♀️‍➡️	woman running facing right: dark skin tone
+E	1,27	🏃‍♂️‍➡️	man running facing right
+E	1,27	🏃🏻‍♂️‍➡️	man running facing right: light skin tone
+E	1,27	🏃🏼‍♂️‍➡️	man running facing right: medium-light skin tone
+E	1,27	🏃🏽‍♂️‍➡️	man running facing right: medium skin tone
+E	1,27	🏃🏾‍♂️‍➡️	man running facing right: medium-dark skin tone
+E	1,27	🏃🏿‍♂️‍➡️	man running facing right: dark skin tone
+E	1,27	🧑‍🩰	ballet dancer
+E	1,27	🧑🏻‍🩰	ballet dancer: light skin tone
+E	1,27	🧑🏼‍🩰	ballet dancer: medium-light skin tone
+E	1,27	🧑🏽‍🩰	ballet dancer: medium skin tone
+E	1,27	🧑🏾‍🩰	ballet dancer: medium-dark skin tone
+E	1,27	🧑🏿‍🩰	ballet dancer: dark skin tone
+E	1,27	💃	woman dancing
+E	1,27	💃🏻	woman dancing: light skin tone
+E	1,27	💃🏼	woman dancing: medium-light skin tone
+E	1,27	💃🏽	woman dancing: medium skin tone
+E	1,27	💃🏾	woman dancing: medium-dark skin tone
+E	1,27	💃🏿	woman dancing: dark skin tone
+E	1,27	🕺	man dancing
+E	1,27	🕺🏻	man dancing: light skin tone
+E	1,27	🕺🏼	man dancing: medium-light skin tone
+E	1,27	🕺🏽	man dancing: medium skin tone
+E	1,27	🕺🏾	man dancing: medium-dark skin tone
+E	1,27	🕺🏿	man dancing: dark skin tone
+E	1,27	🕴️	person in suit levitating
+E	1,27	🕴🏻	person in suit levitating: light skin tone
+E	1,27	🕴🏼	person in suit levitating: medium-light skin tone
+E	1,27	🕴🏽	person in suit levitating: medium skin tone
+E	1,27	🕴🏾	person in suit levitating: medium-dark skin tone
+E	1,27	🕴🏿	person in suit levitating: dark skin tone
+E	1,27	👯	people with bunny ears
+E	1,27	👯🏻	people with bunny ears: light skin tone
+E	1,27	👯🏼	people with bunny ears: medium-light skin tone
+E	1,27	👯🏽	people with bunny ears: medium skin tone
+E	1,27	👯🏾	people with bunny ears: medium-dark skin tone
+E	1,27	👯🏿	people with bunny ears: dark skin tone
+E	1,27	👯‍♂️	men with bunny ears
+E	1,27	👯🏻‍♂️	men with bunny ears: light skin tone
+E	1,27	👯🏼‍♂️	men with bunny ears: medium-light skin tone
+E	1,27	👯🏽‍♂️	men with bunny ears: medium skin tone
+E	1,27	👯🏾‍♂️	men with bunny ears: medium-dark skin tone
+E	1,27	👯🏿‍♂️	men with bunny ears: dark skin tone
+E	1,27	👯‍♀️	women with bunny ears
+E	1,27	👯🏻‍♀️	women with bunny ears: light skin tone
+E	1,27	👯🏼‍♀️	women with bunny ears: medium-light skin tone
+E	1,27	👯🏽‍♀️	women with bunny ears: medium skin tone
+E	1,27	👯🏾‍♀️	women with bunny ears: medium-dark skin tone
+E	1,27	👯🏿‍♀️	women with bunny ears: dark skin tone
+E	1,27	🧑🏻‍🐰‍🧑🏼	people with bunny ears: light skin tone, medium-light skin tone
+E	1,27	🧑🏻‍🐰‍🧑🏽	people with bunny ears: light skin tone, medium skin tone
+E	1,27	🧑🏻‍🐰‍🧑🏾	people with bunny ears: light skin tone, medium-dark skin tone
+E	1,27	🧑🏻‍🐰‍🧑🏿	people with bunny ears: light skin tone, dark skin tone
+E	1,27	🧑🏼‍🐰‍🧑🏻	people with bunny ears: medium-light skin tone, light skin tone
+E	1,27	🧑🏼‍🐰‍🧑🏽	people with bunny ears: medium-light skin tone, medium skin tone
+E	1,27	🧑🏼‍🐰‍🧑🏾	people with bunny ears: medium-light skin tone, medium-dark skin tone
+E	1,27	🧑🏼‍🐰‍🧑🏿	people with bunny ears: medium-light skin tone, dark skin tone
+E	1,27	🧑🏽‍🐰‍🧑🏻	people with bunny ears: medium skin tone, light skin tone
+E	1,27	🧑🏽‍🐰‍🧑🏼	people with bunny ears: medium skin tone, medium-light skin tone
+E	1,27	🧑🏽‍🐰‍🧑🏾	people with bunny ears: medium skin tone, medium-dark skin tone
+E	1,27	🧑🏽‍🐰‍🧑🏿	people with bunny ears: medium skin tone, dark skin tone
+E	1,27	🧑🏾‍🐰‍🧑🏻	people with bunny ears: medium-dark skin tone, light skin tone
+E	1,27	🧑🏾‍🐰‍🧑🏼	people with bunny ears: medium-dark skin tone, medium-light skin tone
+E	1,27	🧑🏾‍🐰‍🧑🏽	people with bunny ears: medium-dark skin tone, medium skin tone
+E	1,27	🧑🏾‍🐰‍🧑🏿	people with bunny ears: medium-dark skin tone, dark skin tone
+E	1,27	🧑🏿‍🐰‍🧑🏻	people with bunny ears: dark skin tone, light skin tone
+E	1,27	🧑🏿‍🐰‍🧑🏼	people with bunny ears: dark skin tone, medium-light skin tone
+E	1,27	🧑🏿‍🐰‍🧑🏽	people with bunny ears: dark skin tone, medium skin tone
+E	1,27	🧑🏿‍🐰‍🧑🏾	people with bunny ears: dark skin tone, medium-dark skin tone
+E	1,27	👨🏻‍🐰‍👨🏼	men with bunny ears: light skin tone, medium-light skin tone
+E	1,27	👨🏻‍🐰‍👨🏽	men with bunny ears: light skin tone, medium skin tone
+E	1,27	👨🏻‍🐰‍👨🏾	men with bunny ears: light skin tone, medium-dark skin tone
+E	1,27	👨🏻‍🐰‍👨🏿	men with bunny ears: light skin tone, dark skin tone
+E	1,27	👨🏼‍🐰‍👨🏻	men with bunny ears: medium-light skin tone, light skin tone
+E	1,27	👨🏼‍🐰‍👨🏽	men with bunny ears: medium-light skin tone, medium skin tone
+E	1,27	👨🏼‍🐰‍👨🏾	men with bunny ears: medium-light skin tone, medium-dark skin tone
+E	1,27	👨🏼‍🐰‍👨🏿	men with bunny ears: medium-light skin tone, dark skin tone
+E	1,27	👨🏽‍🐰‍👨🏻	men with bunny ears: medium skin tone, light skin tone
+E	1,27	👨🏽‍🐰‍👨🏼	men with bunny ears: medium skin tone, medium-light skin tone
+E	1,27	👨🏽‍🐰‍👨🏾	men with bunny ears: medium skin tone, medium-dark skin tone
+E	1,27	👨🏽‍🐰‍👨🏿	men with bunny ears: medium skin tone, dark skin tone
+E	1,27	👨🏾‍🐰‍👨🏻	men with bunny ears: medium-dark skin tone, light skin tone
+E	1,27	👨🏾‍🐰‍👨🏼	men with bunny ears: medium-dark skin tone, medium-light skin tone
+E	1,27	👨🏾‍🐰‍👨🏽	men with bunny ears: medium-dark skin tone, medium skin tone
+E	1,27	👨🏾‍🐰‍👨🏿	men with bunny ears: medium-dark skin tone, dark skin tone
+E	1,27	👨🏿‍🐰‍👨🏻	men with bunny ears: dark skin tone, light skin tone
+E	1,27	👨🏿‍🐰‍👨🏼	men with bunny ears: dark skin tone, medium-light skin tone
+E	1,27	👨🏿‍🐰‍👨🏽	men with bunny ears: dark skin tone, medium skin tone
+E	1,27	👨🏿‍🐰‍👨🏾	men with bunny ears: dark skin tone, medium-dark skin tone
+E	1,27	👩🏻‍🐰‍👩🏼	women with bunny ears: light skin tone, medium-light skin tone
+E	1,27	👩🏻‍🐰‍👩🏽	women with bunny ears: light skin tone, medium skin tone
+E	1,27	👩🏻‍🐰‍👩🏾	women with bunny ears: light skin tone, medium-dark skin tone
+E	1,27	👩🏻‍🐰‍👩🏿	women with bunny ears: light skin tone, dark skin tone
+E	1,27	👩🏼‍🐰‍👩🏻	women with bunny ears: medium-light skin tone, light skin tone
+E	1,27	👩🏼‍🐰‍👩🏽	women with bunny ears: medium-light skin tone, medium skin tone
+E	1,27	👩🏼‍🐰‍👩🏾	women with bunny ears: medium-light skin tone, medium-dark skin tone
+E	1,27	👩🏼‍🐰‍👩🏿	women with bunny ears: medium-light skin tone, dark skin tone
+E	1,27	👩🏽‍🐰‍👩🏻	women with bunny ears: medium skin tone, light skin tone
+E	1,27	👩🏽‍🐰‍👩🏼	women with bunny ears: medium skin tone, medium-light skin tone
+E	1,27	👩🏽‍🐰‍👩🏾	women with bunny ears: medium skin tone, medium-dark skin tone
+E	1,27	👩🏽‍🐰‍👩🏿	women with bunny ears: medium skin tone, dark skin tone
+E	1,27	👩🏾‍🐰‍👩🏻	women with bunny ears: medium-dark skin tone, light skin tone
+E	1,27	👩🏾‍🐰‍👩🏼	women with bunny ears: medium-dark skin tone, medium-light skin tone
+E	1,27	👩🏾‍🐰‍👩🏽	women with bunny ears: medium-dark skin tone, medium skin tone
+E	1,27	👩🏾‍🐰‍👩🏿	women with bunny ears: medium-dark skin tone, dark skin tone
+E	1,27	👩🏿‍🐰‍👩🏻	women with bunny ears: dark skin tone, light skin tone
+E	1,27	👩🏿‍🐰‍👩🏼	women with bunny ears: dark skin tone, medium-light skin tone
+E	1,27	👩🏿‍🐰‍👩🏽	women with bunny ears: dark skin tone, medium skin tone
+E	1,27	👩🏿‍🐰‍👩🏾	women with bunny ears: dark skin tone, medium-dark skin tone
+E	1,27	🧖	person in steamy room
+E	1,27	🧖🏻	person in steamy room: light skin tone
+E	1,27	🧖🏼	person in steamy room: medium-light skin tone
+E	1,27	🧖🏽	person in steamy room: medium skin tone
+E	1,27	🧖🏾	person in steamy room: medium-dark skin tone
+E	1,27	🧖🏿	person in steamy room: dark skin tone
+E	1,27	🧖‍♂️	man in steamy room
+E	1,27	🧖🏻‍♂️	man in steamy room: light skin tone
+E	1,27	🧖🏼‍♂️	man in steamy room: medium-light skin tone
+E	1,27	🧖🏽‍♂️	man in steamy room: medium skin tone
+E	1,27	🧖🏾‍♂️	man in steamy room: medium-dark skin tone
+E	1,27	🧖🏿‍♂️	man in steamy room: dark skin tone
+E	1,27	🧖‍♀️	woman in steamy room
+E	1,27	🧖🏻‍♀️	woman in steamy room: light skin tone
+E	1,27	🧖🏼‍♀️	woman in steamy room: medium-light skin tone
+E	1,27	🧖🏽‍♀️	woman in steamy room: medium skin tone
+E	1,27	🧖🏾‍♀️	woman in steamy room: medium-dark skin tone
+E	1,27	🧖🏿‍♀️	woman in steamy room: dark skin tone
+E	1,27	🧗	person climbing
+E	1,27	🧗🏻	person climbing: light skin tone
+E	1,27	🧗🏼	person climbing: medium-light skin tone
+E	1,27	🧗🏽	person climbing: medium skin tone
+E	1,27	🧗🏾	person climbing: medium-dark skin tone
+E	1,27	🧗🏿	person climbing: dark skin tone
+E	1,27	🧗‍♂️	man climbing
+E	1,27	🧗🏻‍♂️	man climbing: light skin tone
+E	1,27	🧗🏼‍♂️	man climbing: medium-light skin tone
+E	1,27	🧗🏽‍♂️	man climbing: medium skin tone
+E	1,27	🧗🏾‍♂️	man climbing: medium-dark skin tone
+E	1,27	🧗🏿‍♂️	man climbing: dark skin tone
+E	1,27	🧗‍♀️	woman climbing
+E	1,27	🧗🏻‍♀️	woman climbing: light skin tone
+E	1,27	🧗🏼‍♀️	woman climbing: medium-light skin tone
+E	1,27	🧗🏽‍♀️	woman climbing: medium skin tone
+E	1,27	🧗🏾‍♀️	woman climbing: medium-dark skin tone
+E	1,27	🧗🏿‍♀️	woman climbing: dark skin tone
+E	1,28	🤺	person fencing
+E	1,28	🏇	horse racing
+E	1,28	🏇🏻	horse racing: light skin tone
+E	1,28	🏇🏼	horse racing: medium-light skin tone
+E	1,28	🏇🏽	horse racing: medium skin tone
+E	1,28	🏇🏾	horse racing: medium-dark skin tone
+E	1,28	🏇🏿	horse racing: dark skin tone
+E	1,28	⛷️	skier
+E	1,28	🏂	snowboarder
+E	1,28	🏂🏻	snowboarder: light skin tone
+E	1,28	🏂🏼	snowboarder: medium-light skin tone
+E	1,28	🏂🏽	snowboarder: medium skin tone
+E	1,28	🏂🏾	snowboarder: medium-dark skin tone
+E	1,28	🏂🏿	snowboarder: dark skin tone
+E	1,28	🏌️	person golfing
+E	1,28	🏌🏻	person golfing: light skin tone
+E	1,28	🏌🏼	person golfing: medium-light skin tone
+E	1,28	🏌🏽	person golfing: medium skin tone
+E	1,28	🏌🏾	person golfing: medium-dark skin tone
+E	1,28	🏌🏿	person golfing: dark skin tone
+E	1,28	🏌️‍♂️	man golfing
+E	1,28	🏌🏻‍♂️	man golfing: light skin tone
+E	1,28	🏌🏼‍♂️	man golfing: medium-light skin tone
+E	1,28	🏌🏽‍♂️	man golfing: medium skin tone
+E	1,28	🏌🏾‍♂️	man golfing: medium-dark skin tone
+E	1,28	🏌🏿‍♂️	man golfing: dark skin tone
+E	1,28	🏌️‍♀️	woman golfing
+E	1,28	🏌🏻‍♀️	woman golfing: light skin tone
+E	1,28	🏌🏼‍♀️	woman golfing: medium-light skin tone
+E	1,28	🏌🏽‍♀️	woman golfing: medium skin tone
+E	1,28	🏌🏾‍♀️	woman golfing: medium-dark skin tone
+E	1,28	🏌🏿‍♀️	woman golfing: dark skin tone
+E	1,28	🏄	person surfing
+E	1,28	🏄🏻	person surfing: light skin tone
+E	1,28	🏄🏼	person surfing: medium-light skin tone
+E	1,28	🏄🏽	person surfing: medium skin tone
+E	1,28	🏄🏾	person surfing: medium-dark skin tone
+E	1,28	🏄🏿	person surfing: dark skin tone
+E	1,28	🏄‍♂️	man surfing
+E	1,28	🏄🏻‍♂️	man surfing: light skin tone
+E	1,28	🏄🏼‍♂️	man surfing: medium-light skin tone
+E	1,28	🏄🏽‍♂️	man surfing: medium skin tone
+E	1,28	🏄🏾‍♂️	man surfing: medium-dark skin tone
+E	1,28	🏄🏿‍♂️	man surfing: dark skin tone
+E	1,28	🏄‍♀️	woman surfing
+E	1,28	🏄🏻‍♀️	woman surfing: light skin tone
+E	1,28	🏄🏼‍♀️	woman surfing: medium-light skin tone
+E	1,28	🏄🏽‍♀️	woman surfing: medium skin tone
+E	1,28	🏄🏾‍♀️	woman surfing: medium-dark skin tone
+E	1,28	🏄🏿‍♀️	woman surfing: dark skin tone
+E	1,28	🚣	person rowing boat
+E	1,28	🚣🏻	person rowing boat: light skin tone
+E	1,28	🚣🏼	person rowing boat: medium-light skin tone
+E	1,28	🚣🏽	person rowing boat: medium skin tone
+E	1,28	🚣🏾	person rowing boat: medium-dark skin tone
+E	1,28	🚣🏿	person rowing boat: dark skin tone
+E	1,28	🚣‍♂️	man rowing boat
+E	1,28	🚣🏻‍♂️	man rowing boat: light skin tone
+E	1,28	🚣🏼‍♂️	man rowing boat: medium-light skin tone
+E	1,28	🚣🏽‍♂️	man rowing boat: medium skin tone
+E	1,28	🚣🏾‍♂️	man rowing boat: medium-dark skin tone
+E	1,28	🚣🏿‍♂️	man rowing boat: dark skin tone
+E	1,28	🚣‍♀️	woman rowing boat
+E	1,28	🚣🏻‍♀️	woman rowing boat: light skin tone
+E	1,28	🚣🏼‍♀️	woman rowing boat: medium-light skin tone
+E	1,28	🚣🏽‍♀️	woman rowing boat: medium skin tone
+E	1,28	🚣🏾‍♀️	woman rowing boat: medium-dark skin tone
+E	1,28	🚣🏿‍♀️	woman rowing boat: dark skin tone
+E	1,28	🏊	person swimming
+E	1,28	🏊🏻	person swimming: light skin tone
+E	1,28	🏊🏼	person swimming: medium-light skin tone
+E	1,28	🏊🏽	person swimming: medium skin tone
+E	1,28	🏊🏾	person swimming: medium-dark skin tone
+E	1,28	🏊🏿	person swimming: dark skin tone
+E	1,28	🏊‍♂️	man swimming
+E	1,28	🏊🏻‍♂️	man swimming: light skin tone
+E	1,28	🏊🏼‍♂️	man swimming: medium-light skin tone
+E	1,28	🏊🏽‍♂️	man swimming: medium skin tone
+E	1,28	🏊🏾‍♂️	man swimming: medium-dark skin tone
+E	1,28	🏊🏿‍♂️	man swimming: dark skin tone
+E	1,28	🏊‍♀️	woman swimming
+E	1,28	🏊🏻‍♀️	woman swimming: light skin tone
+E	1,28	🏊🏼‍♀️	woman swimming: medium-light skin tone
+E	1,28	🏊🏽‍♀️	woman swimming: medium skin tone
+E	1,28	🏊🏾‍♀️	woman swimming: medium-dark skin tone
+E	1,28	🏊🏿‍♀️	woman swimming: dark skin tone
+E	1,28	⛹️	person bouncing ball
+E	1,28	⛹🏻	person bouncing ball: light skin tone
+E	1,28	⛹🏼	person bouncing ball: medium-light skin tone
+E	1,28	⛹🏽	person bouncing ball: medium skin tone
+E	1,28	⛹🏾	person bouncing ball: medium-dark skin tone
+E	1,28	⛹🏿	person bouncing ball: dark skin tone
+E	1,28	⛹️‍♂️	man bouncing ball
+E	1,28	⛹🏻‍♂️	man bouncing ball: light skin tone
+E	1,28	⛹🏼‍♂️	man bouncing ball: medium-light skin tone
+E	1,28	⛹🏽‍♂️	man bouncing ball: medium skin tone
+E	1,28	⛹🏾‍♂️	man bouncing ball: medium-dark skin tone
+E	1,28	⛹🏿‍♂️	man bouncing ball: dark skin tone
+E	1,28	⛹️‍♀️	woman bouncing ball
+E	1,28	⛹🏻‍♀️	woman bouncing ball: light skin tone
+E	1,28	⛹🏼‍♀️	woman bouncing ball: medium-light skin tone
+E	1,28	⛹🏽‍♀️	woman bouncing ball: medium skin tone
+E	1,28	⛹🏾‍♀️	woman bouncing ball: medium-dark skin tone
+E	1,28	⛹🏿‍♀️	woman bouncing ball: dark skin tone
+E	1,28	🏋️	person lifting weights
+E	1,28	🏋🏻	person lifting weights: light skin tone
+E	1,28	🏋🏼	person lifting weights: medium-light skin tone
+E	1,28	🏋🏽	person lifting weights: medium skin tone
+E	1,28	🏋🏾	person lifting weights: medium-dark skin tone
+E	1,28	🏋🏿	person lifting weights: dark skin tone
+E	1,28	🏋️‍♂️	man lifting weights
+E	1,28	🏋🏻‍♂️	man lifting weights: light skin tone
+E	1,28	🏋🏼‍♂️	man lifting weights: medium-light skin tone
+E	1,28	🏋🏽‍♂️	man lifting weights: medium skin tone
+E	1,28	🏋🏾‍♂️	man lifting weights: medium-dark skin tone
+E	1,28	🏋🏿‍♂️	man lifting weights: dark skin tone
+E	1,28	🏋️‍♀️	woman lifting weights
+E	1,28	🏋🏻‍♀️	woman lifting weights: light skin tone
+E	1,28	🏋🏼‍♀️	woman lifting weights: medium-light skin tone
+E	1,28	🏋🏽‍♀️	woman lifting weights: medium skin tone
+E	1,28	🏋🏾‍♀️	woman lifting weights: medium-dark skin tone
+E	1,28	🏋🏿‍♀️	woman lifting weights: dark skin tone
+E	1,28	🚴	person biking
+E	1,28	🚴🏻	person biking: light skin tone
+E	1,28	🚴🏼	person biking: medium-light skin tone
+E	1,28	🚴🏽	person biking: medium skin tone
+E	1,28	🚴🏾	person biking: medium-dark skin tone
+E	1,28	🚴🏿	person biking: dark skin tone
+E	1,28	🚴‍♂️	man biking
+E	1,28	🚴🏻‍♂️	man biking: light skin tone
+E	1,28	🚴🏼‍♂️	man biking: medium-light skin tone
+E	1,28	🚴🏽‍♂️	man biking: medium skin tone
+E	1,28	🚴🏾‍♂️	man biking: medium-dark skin tone
+E	1,28	🚴🏿‍♂️	man biking: dark skin tone
+E	1,28	🚴‍♀️	woman biking
+E	1,28	🚴🏻‍♀️	woman biking: light skin tone
+E	1,28	🚴🏼‍♀️	woman biking: medium-light skin tone
+E	1,28	🚴🏽‍♀️	woman biking: medium skin tone
+E	1,28	🚴🏾‍♀️	woman biking: medium-dark skin tone
+E	1,28	🚴🏿‍♀️	woman biking: dark skin tone
+E	1,28	🚵	person mountain biking
+E	1,28	🚵🏻	person mountain biking: light skin tone
+E	1,28	🚵🏼	person mountain biking: medium-light skin tone
+E	1,28	🚵🏽	person mountain biking: medium skin tone
+E	1,28	🚵🏾	person mountain biking: medium-dark skin tone
+E	1,28	🚵🏿	person mountain biking: dark skin tone
+E	1,28	🚵‍♂️	man mountain biking
+E	1,28	🚵🏻‍♂️	man mountain biking: light skin tone
+E	1,28	🚵🏼‍♂️	man mountain biking: medium-light skin tone
+E	1,28	🚵🏽‍♂️	man mountain biking: medium skin tone
+E	1,28	🚵🏾‍♂️	man mountain biking: medium-dark skin tone
+E	1,28	🚵🏿‍♂️	man mountain biking: dark skin tone
+E	1,28	🚵‍♀️	woman mountain biking
+E	1,28	🚵🏻‍♀️	woman mountain biking: light skin tone
+E	1,28	🚵🏼‍♀️	woman mountain biking: medium-light skin tone
+E	1,28	🚵🏽‍♀️	woman mountain biking: medium skin tone
+E	1,28	🚵🏾‍♀️	woman mountain biking: medium-dark skin tone
+E	1,28	🚵🏿‍♀️	woman mountain biking: dark skin tone
+E	1,28	🤸	person cartwheeling
+E	1,28	🤸🏻	person cartwheeling: light skin tone
+E	1,28	🤸🏼	person cartwheeling: medium-light skin tone
+E	1,28	🤸🏽	person cartwheeling: medium skin tone
+E	1,28	🤸🏾	person cartwheeling: medium-dark skin tone
+E	1,28	🤸🏿	person cartwheeling: dark skin tone
+E	1,28	🤸‍♂️	man cartwheeling
+E	1,28	🤸🏻‍♂️	man cartwheeling: light skin tone
+E	1,28	🤸🏼‍♂️	man cartwheeling: medium-light skin tone
+E	1,28	🤸🏽‍♂️	man cartwheeling: medium skin tone
+E	1,28	🤸🏾‍♂️	man cartwheeling: medium-dark skin tone
+E	1,28	🤸🏿‍♂️	man cartwheeling: dark skin tone
+E	1,28	🤸‍♀️	woman cartwheeling
+E	1,28	🤸🏻‍♀️	woman cartwheeling: light skin tone
+E	1,28	🤸🏼‍♀️	woman cartwheeling: medium-light skin tone
+E	1,28	🤸🏽‍♀️	woman cartwheeling: medium skin tone
+E	1,28	🤸🏾‍♀️	woman cartwheeling: medium-dark skin tone
+E	1,28	🤸🏿‍♀️	woman cartwheeling: dark skin tone
+E	1,28	🤼	people wrestling
+E	1,28	🤼🏻	people wrestling: light skin tone
+E	1,28	🤼🏼	people wrestling: medium-light skin tone
+E	1,28	🤼🏽	people wrestling: medium skin tone
+E	1,28	🤼🏾	people wrestling: medium-dark skin tone
+E	1,28	🤼🏿	people wrestling: dark skin tone
+E	1,28	🤼‍♂️	men wrestling
+E	1,28	🤼🏻‍♂️	men wrestling: light skin tone
+E	1,28	🤼🏼‍♂️	men wrestling: medium-light skin tone
+E	1,28	🤼🏽‍♂️	men wrestling: medium skin tone
+E	1,28	🤼🏾‍♂️	men wrestling: medium-dark skin tone
+E	1,28	🤼🏿‍♂️	men wrestling: dark skin tone
+E	1,28	🤼‍♀️	women wrestling
+E	1,28	🤼🏻‍♀️	women wrestling: light skin tone
+E	1,28	🤼🏼‍♀️	women wrestling: medium-light skin tone
+E	1,28	🤼🏽‍♀️	women wrestling: medium skin tone
+E	1,28	🤼🏾‍♀️	women wrestling: medium-dark skin tone
+E	1,28	🤼🏿‍♀️	women wrestling: dark skin tone
+E	1,28	🧑🏻‍🫯‍🧑🏼	people wrestling: light skin tone, medium-light skin tone
+E	1,28	🧑🏻‍🫯‍🧑🏽	people wrestling: light skin tone, medium skin tone
+E	1,28	🧑🏻‍🫯‍🧑🏾	people wrestling: light skin tone, medium-dark skin tone
+E	1,28	🧑🏻‍🫯‍🧑🏿	people wrestling: light skin tone, dark skin tone
+E	1,28	🧑🏼‍🫯‍🧑🏻	people wrestling: medium-light skin tone, light skin tone
+E	1,28	🧑🏼‍🫯‍🧑🏽	people wrestling: medium-light skin tone, medium skin tone
+E	1,28	🧑🏼‍🫯‍🧑🏾	people wrestling: medium-light skin tone, medium-dark skin tone
+E	1,28	🧑🏼‍🫯‍🧑🏿	people wrestling: medium-light skin tone, dark skin tone
+E	1,28	🧑🏽‍🫯‍🧑🏻	people wrestling: medium skin tone, light skin tone
+E	1,28	🧑🏽‍🫯‍🧑🏼	people wrestling: medium skin tone, medium-light skin tone
+E	1,28	🧑🏽‍🫯‍🧑🏾	people wrestling: medium skin tone, medium-dark skin tone
+E	1,28	🧑🏽‍🫯‍🧑🏿	people wrestling: medium skin tone, dark skin tone
+E	1,28	🧑🏾‍🫯‍🧑🏻	people wrestling: medium-dark skin tone, light skin tone
+E	1,28	🧑🏾‍🫯‍🧑🏼	people wrestling: medium-dark skin tone, medium-light skin tone
+E	1,28	🧑🏾‍🫯‍🧑🏽	people wrestling: medium-dark skin tone, medium skin tone
+E	1,28	🧑🏾‍🫯‍🧑🏿	people wrestling: medium-dark skin tone, dark skin tone
+E	1,28	🧑🏿‍🫯‍🧑🏻	people wrestling: dark skin tone, light skin tone
+E	1,28	🧑🏿‍🫯‍🧑🏼	people wrestling: dark skin tone, medium-light skin tone
+E	1,28	🧑🏿‍🫯‍🧑🏽	people wrestling: dark skin tone, medium skin tone
+E	1,28	🧑🏿‍🫯‍🧑🏾	people wrestling: dark skin tone, medium-dark skin tone
+E	1,28	👨🏻‍🫯‍👨🏼	men wrestling: light skin tone, medium-light skin tone
+E	1,28	👨🏻‍🫯‍👨🏽	men wrestling: light skin tone, medium skin tone
+E	1,28	👨🏻‍🫯‍👨🏾	men wrestling: light skin tone, medium-dark skin tone
+E	1,28	👨🏻‍🫯‍👨🏿	men wrestling: light skin tone, dark skin tone
+E	1,28	👨🏼‍🫯‍👨🏻	men wrestling: medium-light skin tone, light skin tone
+E	1,28	👨🏼‍🫯‍👨🏽	men wrestling: medium-light skin tone, medium skin tone
+E	1,28	👨🏼‍🫯‍👨🏾	men wrestling: medium-light skin tone, medium-dark skin tone
+E	1,28	👨🏼‍🫯‍👨🏿	men wrestling: medium-light skin tone, dark skin tone
+E	1,28	👨🏽‍🫯‍👨🏻	men wrestling: medium skin tone, light skin tone
+E	1,28	👨🏽‍🫯‍👨🏼	men wrestling: medium skin tone, medium-light skin tone
+E	1,28	👨🏽‍🫯‍👨🏾	men wrestling: medium skin tone, medium-dark skin tone
+E	1,28	👨🏽‍🫯‍👨🏿	men wrestling: medium skin tone, dark skin tone
+E	1,28	👨🏾‍🫯‍👨🏻	men wrestling: medium-dark skin tone, light skin tone
+E	1,28	👨🏾‍🫯‍👨🏼	men wrestling: medium-dark skin tone, medium-light skin tone
+E	1,28	👨🏾‍🫯‍👨🏽	men wrestling: medium-dark skin tone, medium skin tone
+E	1,28	👨🏾‍🫯‍👨🏿	men wrestling: medium-dark skin tone, dark skin tone
+E	1,28	👨🏿‍🫯‍👨🏻	men wrestling: dark skin tone, light skin tone
+E	1,28	👨🏿‍🫯‍👨🏼	men wrestling: dark skin tone, medium-light skin tone
+E	1,28	👨🏿‍🫯‍👨🏽	men wrestling: dark skin tone, medium skin tone
+E	1,28	👨🏿‍🫯‍👨🏾	men wrestling: dark skin tone, medium-dark skin tone
+E	1,28	👩🏻‍🫯‍👩🏼	women wrestling: light skin tone, medium-light skin tone
+E	1,28	👩🏻‍🫯‍👩🏽	women wrestling: light skin tone, medium skin tone
+E	1,28	👩🏻‍🫯‍👩🏾	women wrestling: light skin tone, medium-dark skin tone
+E	1,28	👩🏻‍🫯‍👩🏿	women wrestling: light skin tone, dark skin tone
+E	1,28	👩🏼‍🫯‍👩🏻	women wrestling: medium-light skin tone, light skin tone
+E	1,28	👩🏼‍🫯‍👩🏽	women wrestling: medium-light skin tone, medium skin tone
+E	1,28	👩🏼‍🫯‍👩🏾	women wrestling: medium-light skin tone, medium-dark skin tone
+E	1,28	👩🏼‍🫯‍👩🏿	women wrestling: medium-light skin tone, dark skin tone
+E	1,28	👩🏽‍🫯‍👩🏻	women wrestling: medium skin tone, light skin tone
+E	1,28	👩🏽‍🫯‍👩🏼	women wrestling: medium skin tone, medium-light skin tone
+E	1,28	👩🏽‍🫯‍👩🏾	women wrestling: medium skin tone, medium-dark skin tone
+E	1,28	👩🏽‍🫯‍👩🏿	women wrestling: medium skin tone, dark skin tone
+E	1,28	👩🏾‍🫯‍👩🏻	women wrestling: medium-dark skin tone, light skin tone
+E	1,28	👩🏾‍🫯‍👩🏼	women wrestling: medium-dark skin tone, medium-light skin tone
+E	1,28	👩🏾‍🫯‍👩🏽	women wrestling: medium-dark skin tone, medium skin tone
+E	1,28	👩🏾‍🫯‍👩🏿	women wrestling: medium-dark skin tone, dark skin tone
+E	1,28	👩🏿‍🫯‍👩🏻	women wrestling: dark skin tone, light skin tone
+E	1,28	👩🏿‍🫯‍👩🏼	women wrestling: dark skin tone, medium-light skin tone
+E	1,28	👩🏿‍🫯‍👩🏽	women wrestling: dark skin tone, medium skin tone
+E	1,28	👩🏿‍🫯‍👩🏾	women wrestling: dark skin tone, medium-dark skin tone
+E	1,28	🤽	person playing water polo
+E	1,28	🤽🏻	person playing water polo: light skin tone
+E	1,28	🤽🏼	person playing water polo: medium-light skin tone
+E	1,28	🤽🏽	person playing water polo: medium skin tone
+E	1,28	🤽🏾	person playing water polo: medium-dark skin tone
+E	1,28	🤽🏿	person playing water polo: dark skin tone
+E	1,28	🤽‍♂️	man playing water polo
+E	1,28	🤽🏻‍♂️	man playing water polo: light skin tone
+E	1,28	🤽🏼‍♂️	man playing water polo: medium-light skin tone
+E	1,28	🤽🏽‍♂️	man playing water polo: medium skin tone
+E	1,28	🤽🏾‍♂️	man playing water polo: medium-dark skin tone
+E	1,28	🤽🏿‍♂️	man playing water polo: dark skin tone
+E	1,28	🤽‍♀️	woman playing water polo
+E	1,28	🤽🏻‍♀️	woman playing water polo: light skin tone
+E	1,28	🤽🏼‍♀️	woman playing water polo: medium-light skin tone
+E	1,28	🤽🏽‍♀️	woman playing water polo: medium skin tone
+E	1,28	🤽🏾‍♀️	woman playing water polo: medium-dark skin tone
+E	1,28	🤽🏿‍♀️	woman playing water polo: dark skin tone
+E	1,28	🤾	person playing handball
+E	1,28	🤾🏻	person playing handball: light skin tone
+E	1,28	🤾🏼	person playing handball: medium-light skin tone
+E	1,28	🤾🏽	person playing handball: medium skin tone
+E	1,28	🤾🏾	person playing handball: medium-dark skin tone
+E	1,28	🤾🏿	person playing handball: dark skin tone
+E	1,28	🤾‍♂️	man playing handball
+E	1,28	🤾🏻‍♂️	man playing handball: light skin tone
+E	1,28	🤾🏼‍♂️	man playing handball: medium-light skin tone
+E	1,28	🤾🏽‍♂️	man playing handball: medium skin tone
+E	1,28	🤾🏾‍♂️	man playing handball: medium-dark skin tone
+E	1,28	🤾🏿‍♂️	man playing handball: dark skin tone
+E	1,28	🤾‍♀️	woman playing handball
+E	1,28	🤾🏻‍♀️	woman playing handball: light skin tone
+E	1,28	🤾🏼‍♀️	woman playing handball: medium-light skin tone
+E	1,28	🤾🏽‍♀️	woman playing handball: medium skin tone
+E	1,28	🤾🏾‍♀️	woman playing handball: medium-dark skin tone
+E	1,28	🤾🏿‍♀️	woman playing handball: dark skin tone
+E	1,28	🤹	person juggling
+E	1,28	🤹🏻	person juggling: light skin tone
+E	1,28	🤹🏼	person juggling: medium-light skin tone
+E	1,28	🤹🏽	person juggling: medium skin tone
+E	1,28	🤹🏾	person juggling: medium-dark skin tone
+E	1,28	🤹🏿	person juggling: dark skin tone
+E	1,28	🤹‍♂️	man juggling
+E	1,28	🤹🏻‍♂️	man juggling: light skin tone
+E	1,28	🤹🏼‍♂️	man juggling: medium-light skin tone
+E	1,28	🤹🏽‍♂️	man juggling: medium skin tone
+E	1,28	🤹🏾‍♂️	man juggling: medium-dark skin tone
+E	1,28	🤹🏿‍♂️	man juggling: dark skin tone
+E	1,28	🤹‍♀️	woman juggling
+E	1,28	🤹🏻‍♀️	woman juggling: light skin tone
+E	1,28	🤹🏼‍♀️	woman juggling: medium-light skin tone
+E	1,28	🤹🏽‍♀️	woman juggling: medium skin tone
+E	1,28	🤹🏾‍♀️	woman juggling: medium-dark skin tone
+E	1,28	🤹🏿‍♀️	woman juggling: dark skin tone
+E	1,29	🧘	person in lotus position
+E	1,29	🧘🏻	person in lotus position: light skin tone
+E	1,29	🧘🏼	person in lotus position: medium-light skin tone
+E	1,29	🧘🏽	person in lotus position: medium skin tone
+E	1,29	🧘🏾	person in lotus position: medium-dark skin tone
+E	1,29	🧘🏿	person in lotus position: dark skin tone
+E	1,29	🧘‍♂️	man in lotus position
+E	1,29	🧘🏻‍♂️	man in lotus position: light skin tone
+E	1,29	🧘🏼‍♂️	man in lotus position: medium-light skin tone
+E	1,29	🧘🏽‍♂️	man in lotus position: medium skin tone
+E	1,29	🧘🏾‍♂️	man in lotus position: medium-dark skin tone
+E	1,29	🧘🏿‍♂️	man in lotus position: dark skin tone
+E	1,29	🧘‍♀️	woman in lotus position
+E	1,29	🧘🏻‍♀️	woman in lotus position: light skin tone
+E	1,29	🧘🏼‍♀️	woman in lotus position: medium-light skin tone
+E	1,29	🧘🏽‍♀️	woman in lotus position: medium skin tone
+E	1,29	🧘🏾‍♀️	woman in lotus position: medium-dark skin tone
+E	1,29	🧘🏿‍♀️	woman in lotus position: dark skin tone
+E	1,29	🛀	person taking bath
+E	1,29	🛀🏻	person taking bath: light skin tone
+E	1,29	🛀🏼	person taking bath: medium-light skin tone
+E	1,29	🛀🏽	person taking bath: medium skin tone
+E	1,29	🛀🏾	person taking bath: medium-dark skin tone
+E	1,29	🛀🏿	person taking bath: dark skin tone
+E	1,29	🛌	person in bed
+E	1,29	🛌🏻	person in bed: light skin tone
+E	1,29	🛌🏼	person in bed: medium-light skin tone
+E	1,29	🛌🏽	person in bed: medium skin tone
+E	1,29	🛌🏾	person in bed: medium-dark skin tone
+E	1,29	🛌🏿	person in bed: dark skin tone
+E	1,30	🧑‍🤝‍🧑	people holding hands
+E	1,30	🧑🏻‍🤝‍🧑🏻	people holding hands: light skin tone
+E	1,30	🧑🏻‍🤝‍🧑🏼	people holding hands: light skin tone, medium-light skin tone
+E	1,30	🧑🏻‍🤝‍🧑🏽	people holding hands: light skin tone, medium skin tone
+E	1,30	🧑🏻‍🤝‍🧑🏾	people holding hands: light skin tone, medium-dark skin tone
+E	1,30	🧑🏻‍🤝‍🧑🏿	people holding hands: light skin tone, dark skin tone
+E	1,30	🧑🏼‍🤝‍🧑🏻	people holding hands: medium-light skin tone, light skin tone
+E	1,30	🧑🏼‍🤝‍🧑🏼	people holding hands: medium-light skin tone
+E	1,30	🧑🏼‍🤝‍🧑🏽	people holding hands: medium-light skin tone, medium skin tone
+E	1,30	🧑🏼‍🤝‍🧑🏾	people holding hands: medium-light skin tone, medium-dark skin tone
+E	1,30	🧑🏼‍🤝‍🧑🏿	people holding hands: medium-light skin tone, dark skin tone
+E	1,30	🧑🏽‍🤝‍🧑🏻	people holding hands: medium skin tone, light skin tone
+E	1,30	🧑🏽‍🤝‍🧑🏼	people holding hands: medium skin tone, medium-light skin tone
+E	1,30	🧑🏽‍🤝‍🧑🏽	people holding hands: medium skin tone
+E	1,30	🧑🏽‍🤝‍🧑🏾	people holding hands: medium skin tone, medium-dark skin tone
+E	1,30	🧑🏽‍🤝‍🧑🏿	people holding hands: medium skin tone, dark skin tone
+E	1,30	🧑🏾‍🤝‍🧑🏻	people holding hands: medium-dark skin tone, light skin tone
+E	1,30	🧑🏾‍🤝‍🧑🏼	people holding hands: medium-dark skin tone, medium-light skin tone
+E	1,30	🧑🏾‍🤝‍🧑🏽	people holding hands: medium-dark skin tone, medium skin tone
+E	1,30	🧑🏾‍🤝‍🧑🏾	people holding hands: medium-dark skin tone
+E	1,30	🧑🏾‍🤝‍🧑🏿	people holding hands: medium-dark skin tone, dark skin tone
+E	1,30	🧑🏿‍🤝‍🧑🏻	people holding hands: dark skin tone, light skin tone
+E	1,30	🧑🏿‍🤝‍🧑🏼	people holding hands: dark skin tone, medium-light skin tone
+E	1,30	🧑🏿‍🤝‍🧑🏽	people holding hands: dark skin tone, medium skin tone
+E	1,30	🧑🏿‍🤝‍🧑🏾	people holding hands: dark skin tone, medium-dark skin tone
+E	1,30	🧑🏿‍🤝‍🧑🏿	people holding hands: dark skin tone
+E	1,30	👭	women holding hands
+E	1,30	👭🏻	women holding hands: light skin tone
+E	1,30	👩🏻‍🤝‍👩🏼	women holding hands: light skin tone, medium-light skin tone
+E	1,30	👩🏻‍🤝‍👩🏽	women holding hands: light skin tone, medium skin tone
+E	1,30	👩🏻‍🤝‍👩🏾	women holding hands: light skin tone, medium-dark skin tone
+E	1,30	👩🏻‍🤝‍👩🏿	women holding hands: light skin tone, dark skin tone
+E	1,30	👩🏼‍🤝‍👩🏻	women holding hands: medium-light skin tone, light skin tone
+E	1,30	👭🏼	women holding hands: medium-light skin tone
+E	1,30	👩🏼‍🤝‍👩🏽	women holding hands: medium-light skin tone, medium skin tone
+E	1,30	👩🏼‍🤝‍👩🏾	women holding hands: medium-light skin tone, medium-dark skin tone
+E	1,30	👩🏼‍🤝‍👩🏿	women holding hands: medium-light skin tone, dark skin tone
+E	1,30	👩🏽‍🤝‍👩🏻	women holding hands: medium skin tone, light skin tone
+E	1,30	👩🏽‍🤝‍👩🏼	women holding hands: medium skin tone, medium-light skin tone
+E	1,30	👭🏽	women holding hands: medium skin tone
+E	1,30	👩🏽‍🤝‍👩🏾	women holding hands: medium skin tone, medium-dark skin tone
+E	1,30	👩🏽‍🤝‍👩🏿	women holding hands: medium skin tone, dark skin tone
+E	1,30	👩🏾‍🤝‍👩🏻	women holding hands: medium-dark skin tone, light skin tone
+E	1,30	👩🏾‍🤝‍👩🏼	women holding hands: medium-dark skin tone, medium-light skin tone
+E	1,30	👩🏾‍🤝‍👩🏽	women holding hands: medium-dark skin tone, medium skin tone
+E	1,30	👭🏾	women holding hands: medium-dark skin tone
+E	1,30	👩🏾‍🤝‍👩🏿	women holding hands: medium-dark skin tone, dark skin tone
+E	1,30	👩🏿‍🤝‍👩🏻	women holding hands: dark skin tone, light skin tone
+E	1,30	👩🏿‍🤝‍👩🏼	women holding hands: dark skin tone, medium-light skin tone
+E	1,30	👩🏿‍🤝‍👩🏽	women holding hands: dark skin tone, medium skin tone
+E	1,30	👩🏿‍🤝‍👩🏾	women holding hands: dark skin tone, medium-dark skin tone
+E	1,30	👭🏿	women holding hands: dark skin tone
+E	1,30	👫	woman and man holding hands
+E	1,30	👫🏻	woman and man holding hands: light skin tone
+E	1,30	👩🏻‍🤝‍👨🏼	woman and man holding hands: light skin tone, medium-light skin tone
+E	1,30	👩🏻‍🤝‍👨🏽	woman and man holding hands: light skin tone, medium skin tone
+E	1,30	👩🏻‍🤝‍👨🏾	woman and man holding hands: light skin tone, medium-dark skin tone
+E	1,30	👩🏻‍🤝‍👨🏿	woman and man holding hands: light skin tone, dark skin tone
+E	1,30	👩🏼‍🤝‍👨🏻	woman and man holding hands: medium-light skin tone, light skin tone
+E	1,30	👫🏼	woman and man holding hands: medium-light skin tone
+E	1,30	👩🏼‍🤝‍👨🏽	woman and man holding hands: medium-light skin tone, medium skin tone
+E	1,30	👩🏼‍🤝‍👨🏾	woman and man holding hands: medium-light skin tone, medium-dark skin tone
+E	1,30	👩🏼‍🤝‍👨🏿	woman and man holding hands: medium-light skin tone, dark skin tone
+E	1,30	👩🏽‍🤝‍👨🏻	woman and man holding hands: medium skin tone, light skin tone
+E	1,30	👩🏽‍🤝‍👨🏼	woman and man holding hands: medium skin tone, medium-light skin tone
+E	1,30	👫🏽	woman and man holding hands: medium skin tone
+E	1,30	👩🏽‍🤝‍👨🏾	woman and man holding hands: medium skin tone, medium-dark skin tone
+E	1,30	👩🏽‍🤝‍👨🏿	woman and man holding hands: medium skin tone, dark skin tone
+E	1,30	👩🏾‍🤝‍👨🏻	woman and man holding hands: medium-dark skin tone, light skin tone
+E	1,30	👩🏾‍🤝‍👨🏼	woman and man holding hands: medium-dark skin tone, medium-light skin tone
+E	1,30	👩🏾‍🤝‍👨🏽	woman and man holding hands: medium-dark skin tone, medium skin tone
+E	1,30	👫🏾	woman and man holding hands: medium-dark skin tone
+E	1,30	👩🏾‍🤝‍👨🏿	woman and man holding hands: medium-dark skin tone, dark skin tone
+E	1,30	👩🏿‍🤝‍👨🏻	woman and man holding hands: dark skin tone, light skin tone
+E	1,30	👩🏿‍🤝‍👨🏼	woman and man holding hands: dark skin tone, medium-light skin tone
+E	1,30	👩🏿‍🤝‍👨🏽	woman and man holding hands: dark skin tone, medium skin tone
+E	1,30	👩🏿‍🤝‍👨🏾	woman and man holding hands: dark skin tone, medium-dark skin tone
+E	1,30	👫🏿	woman and man holding hands: dark skin tone
+E	1,30	👬	men holding hands
+E	1,30	👬🏻	men holding hands: light skin tone
+E	1,30	👨🏻‍🤝‍👨🏼	men holding hands: light skin tone, medium-light skin tone
+E	1,30	👨🏻‍🤝‍👨🏽	men holding hands: light skin tone, medium skin tone
+E	1,30	👨🏻‍🤝‍👨🏾	men holding hands: light skin tone, medium-dark skin tone
+E	1,30	👨🏻‍🤝‍👨🏿	men holding hands: light skin tone, dark skin tone
+E	1,30	👨🏼‍🤝‍👨🏻	men holding hands: medium-light skin tone, light skin tone
+E	1,30	👬🏼	men holding hands: medium-light skin tone
+E	1,30	👨🏼‍🤝‍👨🏽	men holding hands: medium-light skin tone, medium skin tone
+E	1,30	👨🏼‍🤝‍👨🏾	men holding hands: medium-light skin tone, medium-dark skin tone
+E	1,30	👨🏼‍🤝‍👨🏿	men holding hands: medium-light skin tone, dark skin tone
+E	1,30	👨🏽‍🤝‍👨🏻	men holding hands: medium skin tone, light skin tone
+E	1,30	👨🏽‍🤝‍👨🏼	men holding hands: medium skin tone, medium-light skin tone
+E	1,30	👬🏽	men holding hands: medium skin tone
+E	1,30	👨🏽‍🤝‍👨🏾	men holding hands: medium skin tone, medium-dark skin tone
+E	1,30	👨🏽‍🤝‍👨🏿	men holding hands: medium skin tone, dark skin tone
+E	1,30	👨🏾‍🤝‍👨🏻	men holding hands: medium-dark skin tone, light skin tone
+E	1,30	👨🏾‍🤝‍👨🏼	men holding hands: medium-dark skin tone, medium-light skin tone
+E	1,30	👨🏾‍🤝‍👨🏽	men holding hands: medium-dark skin tone, medium skin tone
+E	1,30	👬🏾	men holding hands: medium-dark skin tone
+E	1,30	👨🏾‍🤝‍👨🏿	men holding hands: medium-dark skin tone, dark skin tone
+E	1,30	👨🏿‍🤝‍👨🏻	men holding hands: dark skin tone, light skin tone
+E	1,30	👨🏿‍🤝‍👨🏼	men holding hands: dark skin tone, medium-light skin tone
+E	1,30	👨🏿‍🤝‍👨🏽	men holding hands: dark skin tone, medium skin tone
+E	1,30	👨🏿‍🤝‍👨🏾	men holding hands: dark skin tone, medium-dark skin tone
+E	1,30	👬🏿	men holding hands: dark skin tone
+E	1,30	💏	kiss
+E	1,30	💏🏻	kiss: light skin tone
+E	1,30	💏🏼	kiss: medium-light skin tone
+E	1,30	💏🏽	kiss: medium skin tone
+E	1,30	💏🏾	kiss: medium-dark skin tone
+E	1,30	💏🏿	kiss: dark skin tone
+E	1,30	🧑🏻‍❤️‍💋‍🧑🏼	kiss: person, person, light skin tone, medium-light skin tone
+E	1,30	🧑🏻‍❤️‍💋‍🧑🏽	kiss: person, person, light skin tone, medium skin tone
+E	1,30	🧑🏻‍❤️‍💋‍🧑🏾	kiss: person, person, light skin tone, medium-dark skin tone
+E	1,30	🧑🏻‍❤️‍💋‍🧑🏿	kiss: person, person, light skin tone, dark skin tone
+E	1,30	🧑🏼‍❤️‍💋‍🧑🏻	kiss: person, person, medium-light skin tone, light skin tone
+E	1,30	🧑🏼‍❤️‍💋‍🧑🏽	kiss: person, person, medium-light skin tone, medium skin tone
+E	1,30	🧑🏼‍❤️‍💋‍🧑🏾	kiss: person, person, medium-light skin tone, medium-dark skin tone
+E	1,30	🧑🏼‍❤️‍💋‍🧑🏿	kiss: person, person, medium-light skin tone, dark skin tone
+E	1,30	🧑🏽‍❤️‍💋‍🧑🏻	kiss: person, person, medium skin tone, light skin tone
+E	1,30	🧑🏽‍❤️‍💋‍🧑🏼	kiss: person, person, medium skin tone, medium-light skin tone
+E	1,30	🧑🏽‍❤️‍💋‍🧑🏾	kiss: person, person, medium skin tone, medium-dark skin tone
+E	1,30	🧑🏽‍❤️‍💋‍🧑🏿	kiss: person, person, medium skin tone, dark skin tone
+E	1,30	🧑🏾‍❤️‍💋‍🧑🏻	kiss: person, person, medium-dark skin tone, light skin tone
+E	1,30	🧑🏾‍❤️‍💋‍🧑🏼	kiss: person, person, medium-dark skin tone, medium-light skin tone
+E	1,30	🧑🏾‍❤️‍💋‍🧑🏽	kiss: person, person, medium-dark skin tone, medium skin tone
+E	1,30	🧑🏾‍❤️‍💋‍🧑🏿	kiss: person, person, medium-dark skin tone, dark skin tone
+E	1,30	🧑🏿‍❤️‍💋‍🧑🏻	kiss: person, person, dark skin tone, light skin tone
+E	1,30	🧑🏿‍❤️‍💋‍🧑🏼	kiss: person, person, dark skin tone, medium-light skin tone
+E	1,30	🧑🏿‍❤️‍💋‍🧑🏽	kiss: person, person, dark skin tone, medium skin tone
+E	1,30	🧑🏿‍❤️‍💋‍🧑🏾	kiss: person, person, dark skin tone, medium-dark skin tone
+E	1,30	👩‍❤️‍💋‍👨	kiss: woman, man
+E	1,30	👩🏻‍❤️‍💋‍👨🏻	kiss: woman, man, light skin tone
+E	1,30	👩🏻‍❤️‍💋‍👨🏼	kiss: woman, man, light skin tone, medium-light skin tone
+E	1,30	👩🏻‍❤️‍💋‍👨🏽	kiss: woman, man, light skin tone, medium skin tone
+E	1,30	👩🏻‍❤️‍💋‍👨🏾	kiss: woman, man, light skin tone, medium-dark skin tone
+E	1,30	👩🏻‍❤️‍💋‍👨🏿	kiss: woman, man, light skin tone, dark skin tone
+E	1,30	👩🏼‍❤️‍💋‍👨🏻	kiss: woman, man, medium-light skin tone, light skin tone
+E	1,30	👩🏼‍❤️‍💋‍👨🏼	kiss: woman, man, medium-light skin tone
+E	1,30	👩🏼‍❤️‍💋‍👨🏽	kiss: woman, man, medium-light skin tone, medium skin tone
+E	1,30	👩🏼‍❤️‍💋‍👨🏾	kiss: woman, man, medium-light skin tone, medium-dark skin tone
+E	1,30	👩🏼‍❤️‍💋‍👨🏿	kiss: woman, man, medium-light skin tone, dark skin tone
+E	1,30	👩🏽‍❤️‍💋‍👨🏻	kiss: woman, man, medium skin tone, light skin tone
+E	1,30	👩🏽‍❤️‍💋‍👨🏼	kiss: woman, man, medium skin tone, medium-light skin tone
+E	1,30	👩🏽‍❤️‍💋‍👨🏽	kiss: woman, man, medium skin tone
+E	1,30	👩🏽‍❤️‍💋‍👨🏾	kiss: woman, man, medium skin tone, medium-dark skin tone
+E	1,30	👩🏽‍❤️‍💋‍👨🏿	kiss: woman, man, medium skin tone, dark skin tone
+E	1,30	👩🏾‍❤️‍💋‍👨🏻	kiss: woman, man, medium-dark skin tone, light skin tone
+E	1,30	👩🏾‍❤️‍💋‍👨🏼	kiss: woman, man, medium-dark skin tone, medium-light skin tone
+E	1,30	👩🏾‍❤️‍💋‍👨🏽	kiss: woman, man, medium-dark skin tone, medium skin tone
+E	1,30	👩🏾‍❤️‍💋‍👨🏾	kiss: woman, man, medium-dark skin tone
+E	1,30	👩🏾‍❤️‍💋‍👨🏿	kiss: woman, man, medium-dark skin tone, dark skin tone
+E	1,30	👩🏿‍❤️‍💋‍👨🏻	kiss: woman, man, dark skin tone, light skin tone
+E	1,30	👩🏿‍❤️‍💋‍👨🏼	kiss: woman, man, dark skin tone, medium-light skin tone
+E	1,30	👩🏿‍❤️‍💋‍👨🏽	kiss: woman, man, dark skin tone, medium skin tone
+E	1,30	👩🏿‍❤️‍💋‍👨🏾	kiss: woman, man, dark skin tone, medium-dark skin tone
+E	1,30	👩🏿‍❤️‍💋‍👨🏿	kiss: woman, man, dark skin tone
+E	1,30	👨‍❤️‍💋‍👨	kiss: man, man
+E	1,30	👨🏻‍❤️‍💋‍👨🏻	kiss: man, man, light skin tone
+E	1,30	👨🏻‍❤️‍💋‍👨🏼	kiss: man, man, light skin tone, medium-light skin tone
+E	1,30	👨🏻‍❤️‍💋‍👨🏽	kiss: man, man, light skin tone, medium skin tone
+E	1,30	👨🏻‍❤️‍💋‍👨🏾	kiss: man, man, light skin tone, medium-dark skin tone
+E	1,30	👨🏻‍❤️‍💋‍👨🏿	kiss: man, man, light skin tone, dark skin tone
+E	1,30	👨🏼‍❤️‍💋‍👨🏻	kiss: man, man, medium-light skin tone, light skin tone
+E	1,30	👨🏼‍❤️‍💋‍👨🏼	kiss: man, man, medium-light skin tone
+E	1,30	👨🏼‍❤️‍💋‍👨🏽	kiss: man, man, medium-light skin tone, medium skin tone
+E	1,30	👨🏼‍❤️‍💋‍👨🏾	kiss: man, man, medium-light skin tone, medium-dark skin tone
+E	1,30	👨🏼‍❤️‍💋‍👨🏿	kiss: man, man, medium-light skin tone, dark skin tone
+E	1,30	👨🏽‍❤️‍💋‍👨🏻	kiss: man, man, medium skin tone, light skin tone
+E	1,30	👨🏽‍❤️‍💋‍👨🏼	kiss: man, man, medium skin tone, medium-light skin tone
+E	1,30	👨🏽‍❤️‍💋‍👨🏽	kiss: man, man, medium skin tone
+E	1,30	👨🏽‍❤️‍💋‍👨🏾	kiss: man, man, medium skin tone, medium-dark skin tone
+E	1,30	👨🏽‍❤️‍💋‍👨🏿	kiss: man, man, medium skin tone, dark skin tone
+E	1,30	👨🏾‍❤️‍💋‍👨🏻	kiss: man, man, medium-dark skin tone, light skin tone
+E	1,30	👨🏾‍❤️‍💋‍👨🏼	kiss: man, man, medium-dark skin tone, medium-light skin tone
+E	1,30	👨🏾‍❤️‍💋‍👨🏽	kiss: man, man, medium-dark skin tone, medium skin tone
+E	1,30	👨🏾‍❤️‍💋‍👨🏾	kiss: man, man, medium-dark skin tone
+E	1,30	👨🏾‍❤️‍💋‍👨🏿	kiss: man, man, medium-dark skin tone, dark skin tone
+E	1,30	👨🏿‍❤️‍💋‍👨🏻	kiss: man, man, dark skin tone, light skin tone
+E	1,30	👨🏿‍❤️‍💋‍👨🏼	kiss: man, man, dark skin tone, medium-light skin tone
+E	1,30	👨🏿‍❤️‍💋‍👨🏽	kiss: man, man, dark skin tone, medium skin tone
+E	1,30	👨🏿‍❤️‍💋‍👨🏾	kiss: man, man, dark skin tone, medium-dark skin tone
+E	1,30	👨🏿‍❤️‍💋‍👨🏿	kiss: man, man, dark skin tone
+E	1,30	👩‍❤️‍💋‍👩	kiss: woman, woman
+E	1,30	👩🏻‍❤️‍💋‍👩🏻	kiss: woman, woman, light skin tone
+E	1,30	👩🏻‍❤️‍💋‍👩🏼	kiss: woman, woman, light skin tone, medium-light skin tone
+E	1,30	👩🏻‍❤️‍💋‍👩🏽	kiss: woman, woman, light skin tone, medium skin tone
+E	1,30	👩🏻‍❤️‍💋‍👩🏾	kiss: woman, woman, light skin tone, medium-dark skin tone
+E	1,30	👩🏻‍❤️‍💋‍👩🏿	kiss: woman, woman, light skin tone, dark skin tone
+E	1,30	👩🏼‍❤️‍💋‍👩🏻	kiss: woman, woman, medium-light skin tone, light skin tone
+E	1,30	👩🏼‍❤️‍💋‍👩🏼	kiss: woman, woman, medium-light skin tone
+E	1,30	👩🏼‍❤️‍💋‍👩🏽	kiss: woman, woman, medium-light skin tone, medium skin tone
+E	1,30	👩🏼‍❤️‍💋‍👩🏾	kiss: woman, woman, medium-light skin tone, medium-dark skin tone
+E	1,30	👩🏼‍❤️‍💋‍👩🏿	kiss: woman, woman, medium-light skin tone, dark skin tone
+E	1,30	👩🏽‍❤️‍💋‍👩🏻	kiss: woman, woman, medium skin tone, light skin tone
+E	1,30	👩🏽‍❤️‍💋‍👩🏼	kiss: woman, woman, medium skin tone, medium-light skin tone
+E	1,30	👩🏽‍❤️‍💋‍👩🏽	kiss: woman, woman, medium skin tone
+E	1,30	👩🏽‍❤️‍💋‍👩🏾	kiss: woman, woman, medium skin tone, medium-dark skin tone
+E	1,30	👩🏽‍❤️‍💋‍👩🏿	kiss: woman, woman, medium skin tone, dark skin tone
+E	1,30	👩🏾‍❤️‍💋‍👩🏻	kiss: woman, woman, medium-dark skin tone, light skin tone
+E	1,30	👩🏾‍❤️‍💋‍👩🏼	kiss: woman, woman, medium-dark skin tone, medium-light skin tone
+E	1,30	👩🏾‍❤️‍💋‍👩🏽	kiss: woman, woman, medium-dark skin tone, medium skin tone
+E	1,30	👩🏾‍❤️‍💋‍👩🏾	kiss: woman, woman, medium-dark skin tone
+E	1,30	👩🏾‍❤️‍💋‍👩🏿	kiss: woman, woman, medium-dark skin tone, dark skin tone
+E	1,30	👩🏿‍❤️‍💋‍👩🏻	kiss: woman, woman, dark skin tone, light skin tone
+E	1,30	👩🏿‍❤️‍💋‍👩🏼	kiss: woman, woman, dark skin tone, medium-light skin tone
+E	1,30	👩🏿‍❤️‍💋‍👩🏽	kiss: woman, woman, dark skin tone, medium skin tone
+E	1,30	👩🏿‍❤️‍💋‍👩🏾	kiss: woman, woman, dark skin tone, medium-dark skin tone
+E	1,30	👩🏿‍❤️‍💋‍👩🏿	kiss: woman, woman, dark skin tone
+E	1,30	💑	couple with heart
+E	1,30	💑🏻	couple with heart: light skin tone
+E	1,30	💑🏼	couple with heart: medium-light skin tone
+E	1,30	💑🏽	couple with heart: medium skin tone
+E	1,30	💑🏾	couple with heart: medium-dark skin tone
+E	1,30	💑🏿	couple with heart: dark skin tone
+E	1,30	🧑🏻‍❤️‍🧑🏼	couple with heart: person, person, light skin tone, medium-light skin tone
+E	1,30	🧑🏻‍❤️‍🧑🏽	couple with heart: person, person, light skin tone, medium skin tone
+E	1,30	🧑🏻‍❤️‍🧑🏾	couple with heart: person, person, light skin tone, medium-dark skin tone
+E	1,30	🧑🏻‍❤️‍🧑🏿	couple with heart: person, person, light skin tone, dark skin tone
+E	1,30	🧑🏼‍❤️‍🧑🏻	couple with heart: person, person, medium-light skin tone, light skin tone
+E	1,30	🧑🏼‍❤️‍🧑🏽	couple with heart: person, person, medium-light skin tone, medium skin tone
+E	1,30	🧑🏼‍❤️‍🧑🏾	couple with heart: person, person, medium-light skin tone, medium-dark skin tone
+E	1,30	🧑🏼‍❤️‍🧑🏿	couple with heart: person, person, medium-light skin tone, dark skin tone
+E	1,30	🧑🏽‍❤️‍🧑🏻	couple with heart: person, person, medium skin tone, light skin tone
+E	1,30	🧑🏽‍❤️‍🧑🏼	couple with heart: person, person, medium skin tone, medium-light skin tone
+E	1,30	🧑🏽‍❤️‍🧑🏾	couple with heart: person, person, medium skin tone, medium-dark skin tone
+E	1,30	🧑🏽‍❤️‍🧑🏿	couple with heart: person, person, medium skin tone, dark skin tone
+E	1,30	🧑🏾‍❤️‍🧑🏻	couple with heart: person, person, medium-dark skin tone, light skin tone
+E	1,30	🧑🏾‍❤️‍🧑🏼	couple with heart: person, person, medium-dark skin tone, medium-light skin tone
+E	1,30	🧑🏾‍❤️‍🧑🏽	couple with heart: person, person, medium-dark skin tone, medium skin tone
+E	1,30	🧑🏾‍❤️‍🧑🏿	couple with heart: person, person, medium-dark skin tone, dark skin tone
+E	1,30	🧑🏿‍❤️‍🧑🏻	couple with heart: person, person, dark skin tone, light skin tone
+E	1,30	🧑🏿‍❤️‍🧑🏼	couple with heart: person, person, dark skin tone, medium-light skin tone
+E	1,30	🧑🏿‍❤️‍🧑🏽	couple with heart: person, person, dark skin tone, medium skin tone
+E	1,30	🧑🏿‍❤️‍🧑🏾	couple with heart: person, person, dark skin tone, medium-dark skin tone
+E	1,30	👩‍❤️‍👨	couple with heart: woman, man
+E	1,30	👩🏻‍❤️‍👨🏻	couple with heart: woman, man, light skin tone
+E	1,30	👩🏻‍❤️‍👨🏼	couple with heart: woman, man, light skin tone, medium-light skin tone
+E	1,30	👩🏻‍❤️‍👨🏽	couple with heart: woman, man, light skin tone, medium skin tone
+E	1,30	👩🏻‍❤️‍👨🏾	couple with heart: woman, man, light skin tone, medium-dark skin tone
+E	1,30	👩🏻‍❤️‍👨🏿	couple with heart: woman, man, light skin tone, dark skin tone
+E	1,30	👩🏼‍❤️‍👨🏻	couple with heart: woman, man, medium-light skin tone, light skin tone
+E	1,30	👩🏼‍❤️‍👨🏼	couple with heart: woman, man, medium-light skin tone
+E	1,30	👩🏼‍❤️‍👨🏽	couple with heart: woman, man, medium-light skin tone, medium skin tone
+E	1,30	👩🏼‍❤️‍👨🏾	couple with heart: woman, man, medium-light skin tone, medium-dark skin tone
+E	1,30	👩🏼‍❤️‍👨🏿	couple with heart: woman, man, medium-light skin tone, dark skin tone
+E	1,30	👩🏽‍❤️‍👨🏻	couple with heart: woman, man, medium skin tone, light skin tone
+E	1,30	👩🏽‍❤️‍👨🏼	couple with heart: woman, man, medium skin tone, medium-light skin tone
+E	1,30	👩🏽‍❤️‍👨🏽	couple with heart: woman, man, medium skin tone
+E	1,30	👩🏽‍❤️‍👨🏾	couple with heart: woman, man, medium skin tone, medium-dark skin tone
+E	1,30	👩🏽‍❤️‍👨🏿	couple with heart: woman, man, medium skin tone, dark skin tone
+E	1,30	👩🏾‍❤️‍👨🏻	couple with heart: woman, man, medium-dark skin tone, light skin tone
+E	1,30	👩🏾‍❤️‍👨🏼	couple with heart: woman, man, medium-dark skin tone, medium-light skin tone
+E	1,30	👩🏾‍❤️‍👨🏽	couple with heart: woman, man, medium-dark skin tone, medium skin tone
+E	1,30	👩🏾‍❤️‍👨🏾	couple with heart: woman, man, medium-dark skin tone
+E	1,30	👩🏾‍❤️‍👨🏿	couple with heart: woman, man, medium-dark skin tone, dark skin tone
+E	1,30	👩🏿‍❤️‍👨🏻	couple with heart: woman, man, dark skin tone, light skin tone
+E	1,30	👩🏿‍❤️‍👨🏼	couple with heart: woman, man, dark skin tone, medium-light skin tone
+E	1,30	👩🏿‍❤️‍👨🏽	couple with heart: woman, man, dark skin tone, medium skin tone
+E	1,30	👩🏿‍❤️‍👨🏾	couple with heart: woman, man, dark skin tone, medium-dark skin tone
+E	1,30	👩🏿‍❤️‍👨🏿	couple with heart: woman, man, dark skin tone
+E	1,30	👨‍❤️‍👨	couple with heart: man, man
+E	1,30	👨🏻‍❤️‍👨🏻	couple with heart: man, man, light skin tone
+E	1,30	👨🏻‍❤️‍👨🏼	couple with heart: man, man, light skin tone, medium-light skin tone
+E	1,30	👨🏻‍❤️‍👨🏽	couple with heart: man, man, light skin tone, medium skin tone
+E	1,30	👨🏻‍❤️‍👨🏾	couple with heart: man, man, light skin tone, medium-dark skin tone
+E	1,30	👨🏻‍❤️‍👨🏿	couple with heart: man, man, light skin tone, dark skin tone
+E	1,30	👨🏼‍❤️‍👨🏻	couple with heart: man, man, medium-light skin tone, light skin tone
+E	1,30	👨🏼‍❤️‍👨🏼	couple with heart: man, man, medium-light skin tone
+E	1,30	👨🏼‍❤️‍👨🏽	couple with heart: man, man, medium-light skin tone, medium skin tone
+E	1,30	👨🏼‍❤️‍👨🏾	couple with heart: man, man, medium-light skin tone, medium-dark skin tone
+E	1,30	👨🏼‍❤️‍👨🏿	couple with heart: man, man, medium-light skin tone, dark skin tone
+E	1,30	👨🏽‍❤️‍👨🏻	couple with heart: man, man, medium skin tone, light skin tone
+E	1,30	👨🏽‍❤️‍👨🏼	couple with heart: man, man, medium skin tone, medium-light skin tone
+E	1,30	👨🏽‍❤️‍👨🏽	couple with heart: man, man, medium skin tone
+E	1,30	👨🏽‍❤️‍👨🏾	couple with heart: man, man, medium skin tone, medium-dark skin tone
+E	1,30	👨🏽‍❤️‍👨🏿	couple with heart: man, man, medium skin tone, dark skin tone
+E	1,30	👨🏾‍❤️‍👨🏻	couple with heart: man, man, medium-dark skin tone, light skin tone
+E	1,30	👨🏾‍❤️‍👨🏼	couple with heart: man, man, medium-dark skin tone, medium-light skin tone
+E	1,30	👨🏾‍❤️‍👨🏽	couple with heart: man, man, medium-dark skin tone, medium skin tone
+E	1,30	👨🏾‍❤️‍👨🏾	couple with heart: man, man, medium-dark skin tone
+E	1,30	👨🏾‍❤️‍👨🏿	couple with heart: man, man, medium-dark skin tone, dark skin tone
+E	1,30	👨🏿‍❤️‍👨🏻	couple with heart: man, man, dark skin tone, light skin tone
+E	1,30	👨🏿‍❤️‍👨🏼	couple with heart: man, man, dark skin tone, medium-light skin tone
+E	1,30	👨🏿‍❤️‍👨🏽	couple with heart: man, man, dark skin tone, medium skin tone
+E	1,30	👨🏿‍❤️‍👨🏾	couple with heart: man, man, dark skin tone, medium-dark skin tone
+E	1,30	👨🏿‍❤️‍👨🏿	couple with heart: man, man, dark skin tone
+E	1,30	👩‍❤️‍👩	couple with heart: woman, woman
+E	1,30	👩🏻‍❤️‍👩🏻	couple with heart: woman, woman, light skin tone
+E	1,30	👩🏻‍❤️‍👩🏼	couple with heart: woman, woman, light skin tone, medium-light skin tone
+E	1,30	👩🏻‍❤️‍👩🏽	couple with heart: woman, woman, light skin tone, medium skin tone
+E	1,30	👩🏻‍❤️‍👩🏾	couple with heart: woman, woman, light skin tone, medium-dark skin tone
+E	1,30	👩🏻‍❤️‍👩🏿	couple with heart: woman, woman, light skin tone, dark skin tone
+E	1,30	👩🏼‍❤️‍👩🏻	couple with heart: woman, woman, medium-light skin tone, light skin tone
+E	1,30	👩🏼‍❤️‍👩🏼	couple with heart: woman, woman, medium-light skin tone
+E	1,30	👩🏼‍❤️‍👩🏽	couple with heart: woman, woman, medium-light skin tone, medium skin tone
+E	1,30	👩🏼‍❤️‍👩🏾	couple with heart: woman, woman, medium-light skin tone, medium-dark skin tone
+E	1,30	👩🏼‍❤️‍👩🏿	couple with heart: woman, woman, medium-light skin tone, dark skin tone
+E	1,30	👩🏽‍❤️‍👩🏻	couple with heart: woman, woman, medium skin tone, light skin tone
+E	1,30	👩🏽‍❤️‍👩🏼	couple with heart: woman, woman, medium skin tone, medium-light skin tone
+E	1,30	👩🏽‍❤️‍👩🏽	couple with heart: woman, woman, medium skin tone
+E	1,30	👩🏽‍❤️‍👩🏾	couple with heart: woman, woman, medium skin tone, medium-dark skin tone
+E	1,30	👩🏽‍❤️‍👩🏿	couple with heart: woman, woman, medium skin tone, dark skin tone
+E	1,30	👩🏾‍❤️‍👩🏻	couple with heart: woman, woman, medium-dark skin tone, light skin tone
+E	1,30	👩🏾‍❤️‍👩🏼	couple with heart: woman, woman, medium-dark skin tone, medium-light skin tone
+E	1,30	👩🏾‍❤️‍👩🏽	couple with heart: woman, woman, medium-dark skin tone, medium skin tone
+E	1,30	👩🏾‍❤️‍👩🏾	couple with heart: woman, woman, medium-dark skin tone
+E	1,30	👩🏾‍❤️‍👩🏿	couple with heart: woman, woman, medium-dark skin tone, dark skin tone
+E	1,30	👩🏿‍❤️‍👩🏻	couple with heart: woman, woman, dark skin tone, light skin tone
+E	1,30	👩🏿‍❤️‍👩🏼	couple with heart: woman, woman, dark skin tone, medium-light skin tone
+E	1,30	👩🏿‍❤️‍👩🏽	couple with heart: woman, woman, dark skin tone, medium skin tone
+E	1,30	👩🏿‍❤️‍👩🏾	couple with heart: woman, woman, dark skin tone, medium-dark skin tone
+E	1,30	👩🏿‍❤️‍👩🏿	couple with heart: woman, woman, dark skin tone
+E	1,30	👨‍👩‍👦	family: man, woman, boy
+E	1,30	👨‍👩‍👧	family: man, woman, girl
+E	1,30	👨‍👩‍👧‍👦	family: man, woman, girl, boy
+E	1,30	👨‍👩‍👦‍👦	family: man, woman, boy, boy
+E	1,30	👨‍👩‍👧‍👧	family: man, woman, girl, girl
+E	1,30	👨‍👨‍👦	family: man, man, boy
+E	1,30	👨‍👨‍👧	family: man, man, girl
+E	1,30	👨‍👨‍👧‍👦	family: man, man, girl, boy
+E	1,30	👨‍👨‍👦‍👦	family: man, man, boy, boy
+E	1,30	👨‍👨‍👧‍👧	family: man, man, girl, girl
+E	1,30	👩‍👩‍👦	family: woman, woman, boy
+E	1,30	👩‍👩‍👧	family: woman, woman, girl
+E	1,30	👩‍👩‍👧‍👦	family: woman, woman, girl, boy
+E	1,30	👩‍👩‍👦‍👦	family: woman, woman, boy, boy
+E	1,30	👩‍👩‍👧‍👧	family: woman, woman, girl, girl
+E	1,30	👨‍👦	family: man, boy
+E	1,30	👨‍👦‍👦	family: man, boy, boy
+E	1,30	👨‍👧	family: man, girl
+E	1,30	👨‍👧‍👦	family: man, girl, boy
+E	1,30	👨‍👧‍👧	family: man, girl, girl
+E	1,30	👩‍👦	family: woman, boy
+E	1,30	👩‍👦‍👦	family: woman, boy, boy
+E	1,30	👩‍👧	family: woman, girl
+E	1,30	👩‍👧‍👦	family: woman, girl, boy
+E	1,30	👩‍👧‍👧	family: woman, girl, girl
+E	1,31	🗣️	speaking head
+E	1,31	👤	bust in silhouette
+E	1,31	👥	busts in silhouette
+E	1,31	🫂	people hugging
+E	1,31	👪	family
+E	1,31	🧑‍🧑‍🧒	family: adult, adult, child
+E	1,31	🧑‍🧑‍🧒‍🧒	family: adult, adult, child, child
+E	1,31	🧑‍🧒	family: adult, child
+E	1,31	🧑‍🧒‍🧒	family: adult, child, child
+E	1,31	👣	footprints
+E	1,31	🫆	fingerprint
+E	2,32	🐵	monkey face
+E	2,32	🐒	monkey
+E	2,32	🦍	gorilla
+E	2,32	🦧	orangutan
+E	2,32	🐶	dog face
+E	2,32	🐕	dog
+E	2,32	🦮	guide dog
+E	2,32	🐕‍🦺	service dog
+E	2,32	🐩	poodle
+E	2,32	🐺	wolf
+E	2,32	🦊	fox
+E	2,32	🦝	raccoon
+E	2,32	🐱	cat face
+E	2,32	🐈	cat
+E	2,32	🐈‍⬛	black cat
+E	2,32	🦁	lion
+E	2,32	🐯	tiger face
+E	2,32	🐅	tiger
+E	2,32	🐆	leopard
+E	2,32	🐴	horse face
+E	2,32	🫎	moose
+E	2,32	🫏	donkey
+E	2,32	🐎	horse
+E	2,32	🦄	unicorn
+E	2,32	🦓	zebra
+E	2,32	🦌	deer
+E	2,32	🦬	bison
+E	2,32	🐮	cow face
+E	2,32	🐂	ox
+E	2,32	🐃	water buffalo
+E	2,32	🐄	cow
+E	2,32	🐷	pig face
+E	2,32	🐖	pig
+E	2,32	🐗	boar
+E	2,32	🐽	pig nose
+E	2,32	🐏	ram
+E	2,32	🐑	ewe
+E	2,32	🐐	goat
+E	2,32	🐪	camel
+E	2,32	🐫	two-hump camel
+E	2,32	🦙	llama
+E	2,32	🦒	giraffe
+E	2,32	🐘	elephant
+E	2,32	🦣	mammoth
+E	2,32	🦏	rhinoceros
+E	2,32	🦛	hippopotamus
+E	2,32	🐭	mouse face
+E	2,32	🐁	mouse
+E	2,32	🐀	rat
+E	2,32	🐹	hamster
+E	2,32	🐰	rabbit face
+E	2,32	🐇	rabbit
+E	2,32	🐿️	chipmunk
+E	2,32	🦫	beaver
+E	2,32	🦔	hedgehog
+E	2,32	🦇	bat
+E	2,32	🐻	bear
+E	2,32	🐻‍❄️	polar bear
+E	2,32	🐨	koala
+E	2,32	🐼	panda
+E	2,32	🦥	sloth
+E	2,32	🦦	otter
+E	2,32	🦨	skunk
+E	2,32	🦘	kangaroo
+E	2,32	🦡	badger
+E	2,32	🐾	paw prints
+E	2,33	🦃	turkey
+E	2,33	🐔	chicken
+E	2,33	🐓	rooster
+E	2,33	🐣	hatching chick
+E	2,33	🐤	baby chick
+E	2,33	🐥	front-facing baby chick
+E	2,33	🐦	bird
+E	2,33	🐧	penguin
+E	2,33	🕊️	dove
+E	2,33	🦅	eagle
+E	2,33	🦆	duck
+E	2,33	🦢	swan
+E	2,33	🦉	owl
+E	2,33	🦤	dodo
+E	2,33	🪶	feather
+E	2,33	🦩	flamingo
+E	2,33	🦚	peacock
+E	2,33	🦜	parrot
+E	2,33	🪽	wing
+E	2,33	🐦‍⬛	black bird
+E	2,33	🪿	goose
+E	2,33	🐦‍🔥	phoenix
+E	2,34	🐸	frog
+E	2,35	🐊	crocodile
+E	2,35	🐢	turtle
+E	2,35	🦎	lizard
+E	2,35	🐍	snake
+E	2,35	🐲	dragon face
+E	2,35	🐉	dragon
+E	2,35	🦕	sauropod
+E	2,35	🦖	T-Rex
+E	2,36	🐳	spouting whale
+E	2,36	🐋	whale
+E	2,36	🐬	dolphin
+E	2,36	🫍	orca
+E	2,36	🦭	seal
+E	2,36	🐟	fish
+E	2,36	🐠	tropical fish
+E	2,36	🐡	blowfish
+E	2,36	🦈	shark
+E	2,36	🐙	octopus
+E	2,36	🐚	spiral shell
+E	2,36	🪸	coral
+E	2,36	🪼	jellyfish
+E	2,36	🦀	crab
+E	2,36	🦞	lobster
+E	2,36	🦐	shrimp
+E	2,36	🦑	squid
+E	2,36	🦪	oyster
+E	2,37	🐌	snail
+E	2,37	🦋	butterfly
+E	2,37	🫌	monarch butterfly
+E	2,37	🐛	bug
+E	2,37	🐜	ant
+E	2,37	🐝	honeybee
+E	2,37	🪲	beetle
+E	2,37	🐞	lady beetle
+E	2,37	🦗	cricket
+E	2,37	🪳	cockroach
+E	2,37	🕷️	spider
+E	2,37	🕸️	spider web
+E	2,37	🦂	scorpion
+E	2,37	🦟	mosquito
+E	2,37	🪰	fly
+E	2,37	🪱	worm
+E	2,37	🦠	microbe
+E	2,38	💐	bouquet
+E	2,38	🌸	cherry blossom
+E	2,38	💮	white flower
+E	2,38	🪷	lotus
+E	2,38	🏵️	rosette
+E	2,38	🌹	rose
+E	2,38	🥀	wilted flower
+E	2,38	🌺	hibiscus
+E	2,38	🌻	sunflower
+E	2,38	🌼	blossom
+E	2,38	🌷	tulip
+E	2,38	🪻	hyacinth
+E	2,39	🌱	seedling
+E	2,39	🪴	potted plant
+E	2,39	🌲	evergreen tree
+E	2,39	🌳	deciduous tree
+E	2,39	🌴	palm tree
+E	2,39	🌵	cactus
+E	2,39	🌾	sheaf of rice
+E	2,39	🌿	herb
+E	2,39	☘️	shamrock
+E	2,39	🍀	four leaf clover
+E	2,39	🍁	maple leaf
+E	2,39	🍂	fallen leaf
+E	2,39	🍃	leaf fluttering in wind
+E	2,39	🪹	empty nest
+E	2,39	🪺	nest with eggs
+E	2,39	🍄	mushroom
+E	2,39	🪾	leafless tree
+E	3,40	🍇	grapes
+E	3,40	🍈	melon
+E	3,40	🍉	watermelon
+E	3,40	🍊	tangerine
+E	3,40	🍋	lemon
+E	3,40	🍋‍🟩	lime
+E	3,40	🍌	banana
+E	3,40	🍍	pineapple
+E	3,40	🥭	mango
+E	3,40	🍎	red apple
+E	3,40	🍏	green apple
+E	3,40	🍐	pear
+E	3,40	🍑	peach
+E	3,40	🍒	cherries
+E	3,40	🍓	strawberry
+E	3,40	🫐	blueberries
+E	3,40	🥝	kiwi fruit
+E	3,40	🍅	tomato
+E	3,40	🫒	olive
+E	3,40	🥥	coconut
+E	3,41	🥑	avocado
+E	3,41	🍆	eggplant
+E	3,41	🥔	potato
+E	3,41	🥕	carrot
+E	3,41	🌽	ear of corn
+E	3,41	🌶️	hot pepper
+E	3,41	🫑	bell pepper
+E	3,41	🥒	cucumber
+E	3,41	🫝	pickle
+E	3,41	🥬	leafy green
+E	3,41	🥦	broccoli
+E	3,41	🧄	garlic
+E	3,41	🧅	onion
+E	3,41	🥜	peanuts
+E	3,41	🫘	beans
+E	3,41	🌰	chestnut
+E	3,41	🫚	ginger root
+E	3,41	🫛	pea pod
+E	3,41	🍄‍🟫	brown mushroom
+E	3,41	🫜	root vegetable
+E	3,42	🍞	bread
+E	3,42	🥐	croissant
+E	3,42	🥖	baguette bread
+E	3,42	🫓	flatbread
+E	3,42	🥨	pretzel
+E	3,42	🥯	bagel
+E	3,42	🥞	pancakes
+E	3,42	🧇	waffle
+E	3,42	🧀	cheese wedge
+E	3,42	🍖	meat on bone
+E	3,42	🍗	poultry leg
+E	3,42	🥩	cut of meat
+E	3,42	🥓	bacon
+E	3,42	🍔	hamburger
+E	3,42	🍟	french fries
+E	3,42	🍕	pizza
+E	3,42	🌭	hot dog
+E	3,42	🥪	sandwich
+E	3,42	🌮	taco
+E	3,42	🌯	burrito
+E	3,42	🫔	tamale
+E	3,42	🥙	stuffed flatbread
+E	3,42	🧆	falafel
+E	3,42	🥚	egg
+E	3,42	🍳	cooking
+E	3,42	🥘	shallow pan of food
+E	3,42	🍲	pot of food
+E	3,42	🫕	fondue
+E	3,42	🥣	bowl with spoon
+E	3,42	🥗	green salad
+E	3,42	🍿	popcorn
+E	3,42	🧈	butter
+E	3,42	🧂	salt
+E	3,42	🥫	canned food
+E	3,43	🍱	bento box
+E	3,43	🍘	rice cracker
+E	3,43	🍙	rice ball
+E	3,43	🍚	cooked rice
+E	3,43	🍛	curry rice
+E	3,43	🍜	steaming bowl
+E	3,43	🍝	spaghetti
+E	3,43	🍠	roasted sweet potato
+E	3,43	🍢	oden
+E	3,43	🍣	sushi
+E	3,43	🍤	fried shrimp
+E	3,43	🍥	fish cake with swirl
+E	3,43	🥮	moon cake
+E	3,43	🍡	dango
+E	3,43	🥟	dumpling
+E	3,43	🥠	fortune cookie
+E	3,43	🥡	takeout box
+E	3,44	🍦	soft ice cream
+E	3,44	🍧	shaved ice
+E	3,44	🍨	ice cream
+E	3,44	🍩	doughnut
+E	3,44	🍪	cookie
+E	3,44	🎂	birthday cake
+E	3,44	🍰	shortcake
+E	3,44	🧁	cupcake
+E	3,44	🥧	pie
+E	3,44	🍫	chocolate bar
+E	3,44	🍬	candy
+E	3,44	🍭	lollipop
+E	3,44	🍮	custard
+E	3,44	🍯	honey pot
+E	3,45	🍼	baby bottle
+E	3,45	🥛	glass of milk
+E	3,45	☕	hot beverage
+E	3,45	🫖	teapot
+E	3,45	🍵	teacup without handle
+E	3,45	🍶	sake
+E	3,45	🍾	bottle with popping cork
+E	3,45	🍷	wine glass
+E	3,45	🍸	cocktail glass
+E	3,45	🍹	tropical drink
+E	3,45	🍺	beer mug
+E	3,45	🍻	clinking beer mugs
+E	3,45	🥂	clinking glasses
+E	3,45	🥃	tumbler glass
+E	3,45	🫗	pouring liquid
+E	3,45	🥤	cup with straw
+E	3,45	🧋	bubble tea
+E	3,45	🧃	beverage box
+E	3,45	🧉	mate
+E	3,45	🧊	ice
+E	3,46	🥢	chopsticks
+E	3,46	🍽️	fork and knife with plate
+E	3,46	🍴	fork and knife
+E	3,46	🥄	spoon
+E	3,46	🔪	kitchen knife
+E	3,46	🫙	jar
+E	3,46	🏺	amphora
+E	4,47	🌍	globe showing Europe-Africa
+E	4,47	🌎	globe showing Americas
+E	4,47	🌏	globe showing Asia-Australia
+E	4,47	🌐	globe with meridians
+E	4,47	🗺️	world map
+E	4,47	🗾	map of Japan
+E	4,47	🧭	compass
+E	4,48	🏔️	snow-capped mountain
+E	4,48	⛰️	mountain
+E	4,48	🛘	landslide
+E	4,48	🌋	volcano
+E	4,48	🗻	mount fuji
+E	4,48	🏕️	camping
+E	4,48	🏖️	beach with umbrella
+E	4,48	🏜️	desert
+E	4,48	🏝️	desert island
+E	4,48	🏞️	national park
+E	4,49	🏟️	stadium
+E	4,49	🏛️	classical building
+E	4,49	🏗️	building construction
+E	4,49	🧱	brick
+E	4,49	🪨	rock
+E	4,49	🪵	wood
+E	4,49	🛖	hut
+E	4,49	🏘️	houses
+E	4,49	🏚️	derelict house
+E	4,49	🏠	house
+E	4,49	🏡	house with garden
+E	4,49	🏢	office building
+E	4,49	🏣	Japanese post office
+E	4,49	🏤	post office
+E	4,49	🏥	hospital
+E	4,49	🏦	bank
+E	4,49	🏨	hotel
+E	4,49	🏩	love hotel
+E	4,49	🏪	convenience store
+E	4,49	🏫	school
+E	4,49	🏬	department store
+E	4,49	🏭	factory
+E	4,49	🏯	Japanese castle
+E	4,49	🏰	castle
+E	4,49	💒	wedding
+E	4,49	🗼	Tokyo tower
+E	4,49	🗽	Statue of Liberty
+E	4,50	⛪	church
+E	4,50	🕌	mosque
+E	4,50	🛕	hindu temple
+E	4,50	🕍	synagogue
+E	4,50	⛩️	shinto shrine
+E	4,50	🕋	kaaba
+E	4,51	⛲	fountain
+E	4,51	⛺	tent
+E	4,51	🌁	foggy
+E	4,51	🌃	night with stars
+E	4,51	🏙️	cityscape
+E	4,51	🌄	sunrise over mountains
+E	4,51	🌅	sunrise
+E	4,51	🌆	cityscape at dusk
+E	4,51	🌇	sunset
+E	4,51	🌉	bridge at night
+E	4,51	♨️	hot springs
+E	4,51	🎠	carousel horse
+E	4,51	🛝	playground slide
+E	4,51	🎡	ferris wheel
+E	4,51	🎢	roller coaster
+E	4,51	💈	barber pole
+E	4,51	🎪	circus tent
+E	4,52	🚂	locomotive
+E	4,52	🚃	railway car
+E	4,52	🚄	high-speed train
+E	4,52	🚅	bullet train
+E	4,52	🚆	train
+E	4,52	🚇	metro
+E	4,52	🚈	light rail
+E	4,52	🚉	station
+E	4,52	🚊	tram
+E	4,52	🚝	monorail
+E	4,52	🚞	mountain railway
+E	4,52	🚋	tram car
+E	4,52	🚌	bus
+E	4,52	🚍	oncoming bus
+E	4,52	🚎	trolleybus
+E	4,52	🚐	minibus
+E	4,52	🚑	ambulance
+E	4,52	🚒	fire engine
+E	4,52	🚓	police car
+E	4,52	🚔	oncoming police car
+E	4,52	🚕	taxi
+E	4,52	🚖	oncoming taxi
+E	4,52	🚗	automobile
+E	4,52	🚘	oncoming automobile
+E	4,52	🚙	sport utility vehicle
+E	4,52	🛻	pickup truck
+E	4,52	🚚	delivery truck
+E	4,52	🚛	articulated lorry
+E	4,52	🚜	tractor
+E	4,52	🏎️	racing car
+E	4,52	🏍️	motorcycle
+E	4,52	🛵	motor scooter
+E	4,52	🦽	manual wheelchair
+E	4,52	🦼	motorized wheelchair
+E	4,52	🛺	auto rickshaw
+E	4,52	🚲	bicycle
+E	4,52	🛴	kick scooter
+E	4,52	🛹	skateboard
+E	4,52	🛼	roller skate
+E	4,52	🚏	bus stop
+E	4,52	🛣️	motorway
+E	4,52	🛤️	railway track
+E	4,52	🛢️	oil drum
+E	4,52	⛽	fuel pump
+E	4,52	🛞	wheel
+E	4,52	🚨	police car light
+E	4,52	🚥	horizontal traffic light
+E	4,52	🚦	vertical traffic light
+E	4,52	🛑	stop sign
+E	4,52	🚧	construction
+E	4,53	🛙	lighthouse
+E	4,53	⚓	anchor
+E	4,53	🛟	ring buoy
+E	4,53	⛵	sailboat
+E	4,53	🛶	canoe
+E	4,53	🚤	speedboat
+E	4,53	🛳️	passenger ship
+E	4,53	⛴️	ferry
+E	4,53	🛥️	motor boat
+E	4,53	🚢	ship
+E	4,54	✈️	airplane
+E	4,54	🛩️	small airplane
+E	4,54	🛫	airplane departure
+E	4,54	🛬	airplane arrival
+E	4,54	🪂	parachute
+E	4,54	💺	seat
+E	4,54	🚁	helicopter
+E	4,54	🚟	suspension railway
+E	4,54	🚠	mountain cableway
+E	4,54	🚡	aerial tramway
+E	4,54	🛰️	satellite
+E	4,54	🚀	rocket
+E	4,54	🛸	flying saucer
+E	4,55	🛎️	bellhop bell
+E	4,55	🧳	luggage
+E	4,56	⌛	hourglass done
+E	4,56	⏳	hourglass not done
+E	4,56	⌚	watch
+E	4,56	⏰	alarm clock
+E	4,56	⏱️	stopwatch
+E	4,56	⏲️	timer clock
+E	4,56	🕰️	mantelpiece clock
+E	4,56	🕛	twelve o’clock
+E	4,56	🕧	twelve-thirty
+E	4,56	🕐	one o’clock
+E	4,56	🕜	one-thirty
+E	4,56	🕑	two o’clock
+E	4,56	🕝	two-thirty
+E	4,56	🕒	three o’clock
+E	4,56	🕞	three-thirty
+E	4,56	🕓	four o’clock
+E	4,56	🕟	four-thirty
+E	4,56	🕔	five o’clock
+E	4,56	🕠	five-thirty
+E	4,56	🕕	six o’clock
+E	4,56	🕡	six-thirty
+E	4,56	🕖	seven o’clock
+E	4,56	🕢	seven-thirty
+E	4,56	🕗	eight o’clock
+E	4,56	🕣	eight-thirty
+E	4,56	🕘	nine o’clock
+E	4,56	🕤	nine-thirty
+E	4,56	🕙	ten o’clock
+E	4,56	🕥	ten-thirty
+E	4,56	🕚	eleven o’clock
+E	4,56	🕦	eleven-thirty
+E	4,57	🌑	new moon
+E	4,57	🌒	waxing crescent moon
+E	4,57	🌓	first quarter moon
+E	4,57	🌔	waxing gibbous moon
+E	4,57	🌕	full moon
+E	4,57	🌖	waning gibbous moon
+E	4,57	🌗	last quarter moon
+E	4,57	🌘	waning crescent moon
+E	4,57	🌙	crescent moon
+E	4,57	🌚	new moon face
+E	4,57	🌛	first quarter moon face
+E	4,57	🌜	last quarter moon face
+E	4,57	🌡️	thermometer
+E	4,57	☀️	sun
+E	4,57	🌝	full moon face
+E	4,57	🌞	sun with face
+E	4,57	🪐	ringed planet
+E	4,57	⭐	star
+E	4,57	🌟	glowing star
+E	4,57	🌠	shooting star
+E	4,57	🌌	milky way
+E	4,57	☁️	cloud
+E	4,57	⛅	sun behind cloud
+E	4,57	⛈️	cloud with lightning and rain
+E	4,57	🌤️	sun behind small cloud
+E	4,57	🌥️	sun behind large cloud
+E	4,57	🌦️	sun behind rain cloud
+E	4,57	🌧️	cloud with rain
+E	4,57	🌨️	cloud with snow
+E	4,57	🌩️	cloud with lightning
+E	4,57	🌪️	tornado
+E	4,57	🌫️	fog
+E	4,57	🌬️	wind face
+E	4,57	🌀	cyclone
+E	4,57	🌈	rainbow
+E	4,57	🌂	closed umbrella
+E	4,57	☂️	umbrella
+E	4,57	☔	umbrella with rain drops
+E	4,57	⛱️	umbrella on ground
+E	4,57	⚡	high voltage
+E	4,57	❄️	snowflake
+E	4,57	☃️	snowman
+E	4,57	⛄	snowman without snow
+E	4,57	☄️	comet
+E	4,57	🪋	meteor
+E	4,57	🔥	fire
+E	4,57	💧	droplet
+E	4,57	🌊	water wave
+E	5,58	🎃	jack-o-lantern
+E	5,58	🎄	Christmas tree
+E	5,58	🎆	fireworks
+E	5,58	🎇	sparkler
+E	5,58	🧨	firecracker
+E	5,58	✨	sparkles
+E	5,58	🎈	balloon
+E	5,58	🎉	party popper
+E	5,58	🎊	confetti ball
+E	5,58	🎋	tanabata tree
+E	5,58	🎍	pine decoration
+E	5,58	🎎	Japanese dolls
+E	5,58	🎏	carp streamer
+E	5,58	🎐	wind chime
+E	5,58	🎑	moon viewing ceremony
+E	5,58	🧧	red envelope
+E	5,58	🎀	ribbon
+E	5,58	🎁	wrapped gift
+E	5,58	🎗️	reminder ribbon
+E	5,58	🎟️	admission tickets
+E	5,58	🎫	ticket
+E	5,59	🎖️	military medal
+E	5,59	🏆	trophy
+E	5,59	🏅	sports medal
+E	5,59	🥇	1st place medal
+E	5,59	🥈	2nd place medal
+E	5,59	🥉	3rd place medal
+E	5,60	⚽	soccer ball
+E	5,60	⚾	baseball
+E	5,60	🥎	softball
+E	5,60	🏀	basketball
+E	5,60	🏐	volleyball
+E	5,60	🏈	american football
+E	5,60	🏉	rugby football
+E	5,60	🎾	tennis
+E	5,60	🥏	flying disc
+E	5,60	🎳	bowling
+E	5,60	🏏	cricket game
+E	5,60	🏑	field hockey
+E	5,60	🏒	ice hockey
+E	5,60	🥍	lacrosse
+E	5,60	🏓	ping pong
+E	5,60	🏸	badminton
+E	5,60	🥊	boxing glove
+E	5,60	🥋	martial arts uniform
+E	5,60	🥅	goal net
+E	5,60	⛳	flag in hole
+E	5,60	⛸️	ice skate
+E	5,60	🎣	fishing pole
+E	5,60	🤿	diving mask
+E	5,60	🎽	running shirt
+E	5,60	🎿	skis
+E	5,60	🛷	sled
+E	5,60	🥌	curling stone
+E	5,61	🎯	bullseye
+E	5,61	🪀	yo-yo
+E	5,61	🪁	kite
+E	5,61	🔫	water pistol
+E	5,61	🎱	pool 8 ball
+E	5,61	🔮	crystal ball
+E	5,61	🪄	magic wand
+E	5,61	🎮	video game
+E	5,61	🕹️	joystick
+E	5,61	🎰	slot machine
+E	5,61	🎲	game die
+E	5,61	🧩	puzzle piece
+E	5,61	🧸	teddy bear
+E	5,61	🪅	piñata
+E	5,61	🪩	mirror ball
+E	5,61	🪆	nesting dolls
+E	5,61	♠️	spade suit
+E	5,61	♥️	heart suit
+E	5,61	♦️	diamond suit
+E	5,61	♣️	club suit
+E	5,61	♟️	chess pawn
+E	5,61	🃏	joker
+E	5,61	🀄	mahjong red dragon
+E	5,61	🎴	flower playing cards
+E	5,62	🎭	performing arts
+E	5,62	🖼️	framed picture
+E	5,62	🎨	artist palette
+E	5,62	🧵	thread
+E	5,62	🪡	sewing needle
+E	5,62	🧶	yarn
+E	5,62	🪢	knot
+E	6,63	👓	glasses
+E	6,63	🕶️	sunglasses
+E	6,63	🥽	goggles
+E	6,63	🥼	lab coat
+E	6,63	🦺	safety vest
+E	6,63	👔	necktie
+E	6,63	👕	t-shirt
+E	6,63	👖	jeans
+E	6,63	🧣	scarf
+E	6,63	🧤	gloves
+E	6,63	🧥	coat
+E	6,63	🧦	socks
+E	6,63	👗	dress
+E	6,63	👘	kimono
+E	6,63	🥻	sari
+E	6,63	🩱	one-piece swimsuit
+E	6,63	🩲	briefs
+E	6,63	🩳	shorts
+E	6,63	👙	bikini
+E	6,63	👚	woman’s clothes
+E	6,63	🪭	folding hand fan
+E	6,63	👛	purse
+E	6,63	👜	handbag
+E	6,63	👝	clutch bag
+E	6,63	🛍️	shopping bags
+E	6,63	🎒	backpack
+E	6,63	🩴	thong sandal
+E	6,63	👞	man’s shoe
+E	6,63	👟	running shoe
+E	6,63	🥾	hiking boot
+E	6,63	🥿	flat shoe
+E	6,63	👠	high-heeled shoe
+E	6,63	👡	woman’s sandal
+E	6,63	🩰	ballet shoes
+E	6,63	👢	woman’s boot
+E	6,63	🪮	hair pick
+E	6,63	👑	crown
+E	6,63	👒	woman’s hat
+E	6,63	🎩	top hat
+E	6,63	🎓	graduation cap
+E	6,63	🧢	billed cap
+E	6,63	🪖	military helmet
+E	6,63	⛑️	rescue worker’s helmet
+E	6,63	📿	prayer beads
+E	6,63	💄	lipstick
+E	6,63	💍	ring
+E	6,63	💎	gem stone
+E	6,64	🔇	muted speaker
+E	6,64	🔈	speaker low volume
+E	6,64	🔉	speaker medium volume
+E	6,64	🔊	speaker high volume
+E	6,64	📢	loudspeaker
+E	6,64	📣	megaphone
+E	6,64	📯	postal horn
+E	6,64	🔔	bell
+E	6,64	🔕	bell with slash
+E	6,65	🎼	musical score
+E	6,65	🎵	musical note
+E	6,65	🎶	musical notes
+E	6,65	🎙️	studio microphone
+E	6,65	🎚️	level slider
+E	6,65	🎛️	control knobs
+E	6,65	🎤	microphone
+E	6,65	🎧	headphone
+E	6,65	📻	radio
+E	6,66	🎷	saxophone
+E	6,66	🎺	trumpet
+E	6,66	🪊	trombone
+E	6,66	🪗	accordion
+E	6,66	🎸	guitar
+E	6,66	🎹	musical keyboard
+E	6,66	🎻	violin
+E	6,66	🪕	banjo
+E	6,66	🥁	drum
+E	6,66	🪘	long drum
+E	6,66	🪇	maracas
+E	6,66	🪈	flute
+E	6,66	🪉	harp
+E	6,67	📱	mobile phone
+E	6,67	📲	mobile phone with arrow
+E	6,67	☎️	telephone
+E	6,67	📞	telephone receiver
+E	6,67	📟	pager
+E	6,67	📠	fax machine
+E	6,68	🔋	battery
+E	6,68	🪫	low battery
+E	6,68	🔌	electric plug
+E	6,68	💻	laptop
+E	6,68	🖥️	desktop computer
+E	6,68	🖨️	printer
+E	6,68	⌨️	keyboard
+E	6,68	🖱️	computer mouse
+E	6,68	🖲️	trackball
+E	6,68	💽	computer disk
+E	6,68	💾	floppy disk
+E	6,68	💿	optical disk
+E	6,68	📀	dvd
+E	6,68	🧮	abacus
+E	6,69	🎥	movie camera
+E	6,69	🎞️	film frames
+E	6,69	📽️	film projector
+E	6,69	🎬	clapper board
+E	6,69	📺	television
+E	6,69	📷	camera
+E	6,69	📸	camera with flash
+E	6,69	📹	video camera
+E	6,69	📼	videocassette
+E	6,69	🔍	magnifying glass tilted left
+E	6,69	🔎	magnifying glass tilted right
+E	6,69	🕯️	candle
+E	6,69	💡	light bulb
+E	6,69	🔦	flashlight
+E	6,69	🏮	red paper lantern
+E	6,69	🪔	diya lamp
+E	6,70	📔	notebook with decorative cover
+E	6,70	📕	closed book
+E	6,70	📖	open book
+E	6,70	📗	green book
+E	6,70	📘	blue book
+E	6,70	📙	orange book
+E	6,70	📚	books
+E	6,70	📓	notebook
+E	6,70	📒	ledger
+E	6,70	📃	page with curl
+E	6,70	📜	scroll
+E	6,70	📄	page facing up
+E	6,70	📰	newspaper
+E	6,70	🗞️	rolled-up newspaper
+E	6,70	📑	bookmark tabs
+E	6,70	🔖	bookmark
+E	6,70	🏷️	label
+E	6,71	🪙	coin
+E	6,71	💰	money bag
+E	6,71	🪎	treasure chest
+E	6,71	💴	yen banknote
+E	6,71	💵	dollar banknote
+E	6,71	💶	euro banknote
+E	6,71	💷	pound banknote
+E	6,71	💸	money with wings
+E	6,71	💳	credit card
+E	6,71	🧾	receipt
+E	6,71	💹	chart increasing with yen
+E	6,72	✉️	envelope
+E	6,72	📧	e-mail
+E	6,72	📨	incoming envelope
+E	6,72	📩	envelope with arrow
+E	6,72	📤	outbox tray
+E	6,72	📥	inbox tray
+E	6,72	📦	package
+E	6,72	📫	closed mailbox with raised flag
+E	6,72	📪	closed mailbox with lowered flag
+E	6,72	📬	open mailbox with raised flag
+E	6,72	📭	open mailbox with lowered flag
+E	6,72	📮	postbox
+E	6,72	🗳️	ballot box with ballot
+E	6,73	✏️	pencil
+E	6,73	✒️	black nib
+E	6,73	🖋️	fountain pen
+E	6,73	🖊️	pen
+E	6,73	🖌️	paintbrush
+E	6,73	🖍️	crayon
+E	6,73	📝	memo
+E	6,73	🪌	eraser
+E	6,74	💼	briefcase
+E	6,74	📁	file folder
+E	6,74	📂	open file folder
+E	6,74	🗂️	card index dividers
+E	6,74	📅	calendar
+E	6,74	📆	tear-off calendar
+E	6,74	🗒️	spiral notepad
+E	6,74	🗓️	spiral calendar
+E	6,74	📇	card index
+E	6,74	📈	chart increasing
+E	6,74	📉	chart decreasing
+E	6,74	📊	bar chart
+E	6,74	📋	clipboard
+E	6,74	📌	pushpin
+E	6,74	📍	round pushpin
+E	6,74	📎	paperclip
+E	6,74	🖇️	linked paperclips
+E	6,74	📏	straight ruler
+E	6,74	📐	triangular ruler
+E	6,74	✂️	scissors
+E	6,74	🗃️	card file box
+E	6,74	🗄️	file cabinet
+E	6,74	🗑️	wastebasket
+E	6,75	🔒	locked
+E	6,75	🔓	unlocked
+E	6,75	🔏	locked with pen
+E	6,75	🔐	locked with key
+E	6,75	🔑	key
+E	6,75	🗝️	old key
+E	6,76	🪍	net with handle
+E	6,76	🔨	hammer
+E	6,76	🪓	axe
+E	6,76	⛏️	pick
+E	6,76	⚒️	hammer and pick
+E	6,76	🛠️	hammer and wrench
+E	6,76	🗡️	dagger
+E	6,76	⚔️	crossed swords
+E	6,76	💣	bomb
+E	6,76	🪃	boomerang
+E	6,76	🏹	bow and arrow
+E	6,76	🛡️	shield
+E	6,76	🪚	carpentry saw
+E	6,76	🔧	wrench
+E	6,76	🪛	screwdriver
+E	6,76	🔩	nut and bolt
+E	6,76	⚙️	gear
+E	6,76	🗜️	clamp
+E	6,76	⚖️	balance scale
+E	6,76	🦯	white cane
+E	6,76	🔗	link
+E	6,76	⛓️‍💥	broken chain
+E	6,76	⛓️	chains
+E	6,76	🪝	hook
+E	6,76	🧰	toolbox
+E	6,76	🧲	magnet
+E	6,76	🪜	ladder
+E	6,76	🪏	shovel
+E	6,77	⚗️	alembic
+E	6,77	🧪	test tube
+E	6,77	🧫	petri dish
+E	6,77	🧬	dna
+E	6,77	🔬	microscope
+E	6,77	🔭	telescope
+E	6,77	📡	satellite antenna
+E	6,78	💉	syringe
+E	6,78	🩸	drop of blood
+E	6,78	💊	pill
+E	6,78	🩹	adhesive bandage
+E	6,78	🩼	crutch
+E	6,78	🩺	stethoscope
+E	6,78	🩻	x-ray
+E	6,79	🚪	door
+E	6,79	🛗	elevator
+E	6,79	🪞	mirror
+E	6,79	🪟	window
+E	6,79	🛏️	bed
+E	6,79	🛋️	couch and lamp
+E	6,79	🪑	chair
+E	6,79	🚽	toilet
+E	6,79	🪠	plunger
+E	6,79	🚿	shower
+E	6,79	🛁	bathtub
+E	6,79	🪤	mouse trap
+E	6,79	🪒	razor
+E	6,79	🧴	lotion bottle
+E	6,79	🧷	safety pin
+E	6,79	🧹	broom
+E	6,79	🧺	basket
+E	6,79	🧻	roll of paper
+E	6,79	🪣	bucket
+E	6,79	🧼	soap
+E	6,79	🫧	bubbles
+E	6,79	🪥	toothbrush
+E	6,79	🧽	sponge
+E	6,79	🧯	fire extinguisher
+E	6,79	🛒	shopping cart
+E	6,80	🚬	cigarette
+E	6,80	⚰️	coffin
+E	6,80	🪦	headstone
+E	6,80	⚱️	funeral urn
+E	6,80	🧿	nazar amulet
+E	6,80	🪬	hamsa
+E	6,80	🗿	moai
+E	6,80	🪧	placard
+E	6,80	🪪	identification card
+E	7,81	🏧	ATM sign
+E	7,81	🚮	litter in bin sign
+E	7,81	🚰	potable water
+E	7,81	♿	wheelchair symbol
+E	7,81	🚹	men’s room
+E	7,81	🚺	women’s room
+E	7,81	🚻	restroom
+E	7,81	🚼	baby symbol
+E	7,81	🚾	water closet
+E	7,81	🛂	passport control
+E	7,81	🛃	customs
+E	7,81	🛄	baggage claim
+E	7,81	🛅	left luggage
+E	7,82	⚠️	warning
+E	7,82	🚸	children crossing
+E	7,82	⛔	no entry
+E	7,82	🚫	prohibited
+E	7,82	🚳	no bicycles
+E	7,82	🚭	no smoking
+E	7,82	🚯	no littering
+E	7,82	🚱	non-potable water
+E	7,82	🚷	no pedestrians
+E	7,82	📵	no mobile phones
+E	7,82	🔞	no one under eighteen
+E	7,82	☢️	radioactive
+E	7,82	☣️	biohazard
+E	7,83	⬆️	up arrow
+E	7,83	↗️	up-right arrow
+E	7,83	➡️	right arrow
+E	7,83	↘️	down-right arrow
+E	7,83	⬇️	down arrow
+E	7,83	↙️	down-left arrow
+E	7,83	⬅️	left arrow
+E	7,83	↖️	up-left arrow
+E	7,83	↕️	up-down arrow
+E	7,83	↔️	left-right arrow
+E	7,83	↩️	right arrow curving left
+E	7,83	↪️	left arrow curving right
+E	7,83	⤴️	right arrow curving up
+E	7,83	⤵️	right arrow curving down
+E	7,83	🔃	clockwise vertical arrows
+E	7,83	🔄	counterclockwise arrows button
+E	7,83	🔙	BACK arrow
+E	7,83	🔚	END arrow
+E	7,83	🔛	ON! arrow
+E	7,83	🔜	SOON arrow
+E	7,83	🔝	TOP arrow
+E	7,84	🛐	place of worship
+E	7,84	⚛️	atom symbol
+E	7,84	🕉️	om
+E	7,84	✡️	star of David
+E	7,84	☸️	wheel of dharma
+E	7,84	☯️	yin yang
+E	7,84	✝️	latin cross
+E	7,84	☦️	orthodox cross
+E	7,84	☪️	star and crescent
+E	7,84	☮️	peace symbol
+E	7,84	🕎	menorah
+E	7,84	🔯	dotted six-pointed star
+E	7,84	🪯	khanda
+E	7,85	♈	Aries
+E	7,85	♉	Taurus
+E	7,85	♊	Gemini
+E	7,85	♋	Cancer
+E	7,85	♌	Leo
+E	7,85	♍	Virgo
+E	7,85	♎	Libra
+E	7,85	♏	Scorpio
+E	7,85	♐	Sagittarius
+E	7,85	♑	Capricorn
+E	7,85	♒	Aquarius
+E	7,85	♓	Pisces
+E	7,85	⛎	Ophiuchus
+E	7,86	🔀	shuffle tracks button
+E	7,86	🔁	repeat button
+E	7,86	🔂	repeat single button
+E	7,86	▶️	play button
+E	7,86	⏩	fast-forward button
+E	7,86	⏭️	next track button
+E	7,86	⏯️	play or pause button
+E	7,86	◀️	reverse button
+E	7,86	⏪	fast reverse button
+E	7,86	⏮️	last track button
+E	7,86	🔼	upwards button
+E	7,86	⏫	fast up button
+E	7,86	🔽	downwards button
+E	7,86	⏬	fast down button
+E	7,86	⏸️	pause button
+E	7,86	⏹️	stop button
+E	7,86	⏺️	record button
+E	7,86	⏏️	eject button
+E	7,86	🎦	cinema
+E	7,86	🔅	dim button
+E	7,86	🔆	bright button
+E	7,86	📶	antenna bars
+E	7,86	🛜	wireless
+E	7,86	📳	vibration mode
+E	7,86	📴	mobile phone off
+E	7,87	♀️	female sign
+E	7,87	♂️	male sign
+E	7,87	⚧️	transgender symbol
+E	7,88	✖️	multiply
+E	7,88	➕	plus
+E	7,88	➖	minus
+E	7,88	➗	divide
+E	7,88	🟰	heavy equals sign
+E	7,88	♾️	infinity
+E	7,89	‼️	double exclamation mark
+E	7,89	⁉️	exclamation question mark
+E	7,89	❓	red question mark
+E	7,89	❔	white question mark
+E	7,89	❕	white exclamation mark
+E	7,89	❗	red exclamation mark
+E	7,89	〰️	wavy dash
+E	7,90	💱	currency exchange
+E	7,90	💲	heavy dollar sign
+E	7,91	⚕️	medical symbol
+E	7,91	♻️	recycling symbol
+E	7,91	⚜️	fleur-de-lis
+E	7,91	🔱	trident emblem
+E	7,91	📛	name badge
+E	7,91	🔰	Japanese symbol for beginner
+E	7,91	⭕	hollow red circle
+E	7,91	✅	check mark button
+E	7,91	☑️	check box with check
+E	7,91	✔️	check mark
+E	7,91	❌	cross mark
+E	7,91	❎	cross mark button
+E	7,91	➰	curly loop
+E	7,91	➿	double curly loop
+E	7,91	〽️	part alternation mark
+E	7,91	✳️	eight-spoked asterisk
+E	7,91	✴️	eight-pointed star
+E	7,91	❇️	sparkle
+E	7,91	©️	copyright
+E	7,91	®️	registered
+E	7,91	™️	trade mark
+E	7,91	🫟	splatter
+E	7,92	#️⃣	keycap: #
+E	7,92	*️⃣	keycap: *
+E	7,92	0️⃣	keycap: 0
+E	7,92	1️⃣	keycap: 1
+E	7,92	2️⃣	keycap: 2
+E	7,92	3️⃣	keycap: 3
+E	7,92	4️⃣	keycap: 4
+E	7,92	5️⃣	keycap: 5
+E	7,92	6️⃣	keycap: 6
+E	7,92	7️⃣	keycap: 7
+E	7,92	8️⃣	keycap: 8
+E	7,92	9️⃣	keycap: 9
+E	7,92	🔟	keycap: 10
+E	7,93	🔠	input latin uppercase
+E	7,93	🔡	input latin lowercase
+E	7,93	🔢	input numbers
+E	7,93	🔣	input symbols
+E	7,93	🔤	input latin letters
+E	7,93	🅰️	A button (blood type)
+E	7,93	🆎	AB button (blood type)
+E	7,93	🅱️	B button (blood type)
+E	7,93	🆑	CL button
+E	7,93	🆒	COOL button
+E	7,93	🆓	FREE button
+E	7,93	ℹ️	information
+E	7,93	🆔	ID button
+E	7,93	Ⓜ️	circled M
+E	7,93	🆕	NEW button
+E	7,93	🆖	NG button
+E	7,93	🅾️	O button (blood type)
+E	7,93	🆗	OK button
+E	7,93	🅿️	P button
+E	7,93	🆘	SOS button
+E	7,93	🆙	UP! button
+E	7,93	🆚	VS button
+E	7,93	🈁	Japanese “here” button
+E	7,93	🈂️	Japanese “service charge” button
+E	7,93	🈷️	Japanese “monthly amount” button
+E	7,93	🈶	Japanese “not free of charge” button
+E	7,93	🈯	Japanese “reserved” button
+E	7,93	🉐	Japanese “bargain” button
+E	7,93	🈹	Japanese “discount” button
+E	7,93	🈚	Japanese “free of charge” button
+E	7,93	🈲	Japanese “prohibited” button
+E	7,93	🉑	Japanese “acceptable” button
+E	7,93	🈸	Japanese “application” button
+E	7,93	🈴	Japanese “passing grade” button
+E	7,93	🈳	Japanese “vacancy” button
+E	7,93	㊗️	Japanese “congratulations” button
+E	7,93	㊙️	Japanese “secret” button
+E	7,93	🈺	Japanese “open for business” button
+E	7,93	🈵	Japanese “no vacancy” button
+E	7,94	🔴	red circle
+E	7,94	🟠	orange circle
+E	7,94	🟡	yellow circle
+E	7,94	🟢	green circle
+E	7,94	🔵	blue circle
+E	7,94	🟣	purple circle
+E	7,94	🟤	brown circle
+E	7,94	⚫	black circle
+E	7,94	⚪	white circle
+E	7,94	🟥	red square
+E	7,94	🟧	orange square
+E	7,94	🟨	yellow square
+E	7,94	🟩	green square
+E	7,94	🟦	blue square
+E	7,94	🟪	purple square
+E	7,94	🟫	brown square
+E	7,94	⬛	black large square
+E	7,94	⬜	white large square
+E	7,94	◼️	black medium square
+E	7,94	◻️	white medium square
+E	7,94	◾	black medium-small square
+E	7,94	◽	white medium-small square
+E	7,94	▪️	black small square
+E	7,94	▫️	white small square
+E	7,94	🔶	large orange diamond
+E	7,94	🔷	large blue diamond
+E	7,94	🔸	small orange diamond
+E	7,94	🔹	small blue diamond
+E	7,94	🔺	red triangle pointed up
+E	7,94	🔻	red triangle pointed down
+E	7,94	💠	diamond with a dot
+E	7,94	🔘	radio button
+E	7,94	🔳	white square button
+E	7,94	🔲	black square button
+E	8,95	🏁	chequered flag
+E	8,95	🚩	triangular flag
+E	8,95	🎌	crossed flags
+E	8,95	🏴	black flag
+E	8,95	🏳️	white flag
+E	8,95	🏳️‍🌈	rainbow flag
+E	8,95	🏳️‍⚧️	transgender flag
+E	8,95	🏴‍☠️	pirate flag
+E	8,96	🇦🇨	flag: Ascension Island
+E	8,96	🇦🇩	flag: Andorra
+E	8,96	🇦🇪	flag: United Arab Emirates
+E	8,96	🇦🇫	flag: Afghanistan
+E	8,96	🇦🇬	flag: Antigua & Barbuda
+E	8,96	🇦🇮	flag: Anguilla
+E	8,96	🇦🇱	flag: Albania
+E	8,96	🇦🇲	flag: Armenia
+E	8,96	🇦🇴	flag: Angola
+E	8,96	🇦🇶	flag: Antarctica
+E	8,96	🇦🇷	flag: Argentina
+E	8,96	🇦🇸	flag: American Samoa
+E	8,96	🇦🇹	flag: Austria
+E	8,96	🇦🇺	flag: Australia
+E	8,96	🇦🇼	flag: Aruba
+E	8,96	🇦🇽	flag: Åland Islands
+E	8,96	🇦🇿	flag: Azerbaijan
+E	8,96	🇧🇦	flag: Bosnia & Herzegovina
+E	8,96	🇧🇧	flag: Barbados
+E	8,96	🇧🇩	flag: Bangladesh
+E	8,96	🇧🇪	flag: Belgium
+E	8,96	🇧🇫	flag: Burkina Faso
+E	8,96	🇧🇬	flag: Bulgaria
+E	8,96	🇧🇭	flag: Bahrain
+E	8,96	🇧🇮	flag: Burundi
+E	8,96	🇧🇯	flag: Benin
+E	8,96	🇧🇱	flag: St. Barthélemy
+E	8,96	🇧🇲	flag: Bermuda
+E	8,96	🇧🇳	flag: Brunei
+E	8,96	🇧🇴	flag: Bolivia
+E	8,96	🇧🇶	flag: Caribbean Netherlands
+E	8,96	🇧🇷	flag: Brazil
+E	8,96	🇧🇸	flag: Bahamas
+E	8,96	🇧🇹	flag: Bhutan
+E	8,96	🇧🇻	flag: Bouvet Island
+E	8,96	🇧🇼	flag: Botswana
+E	8,96	🇧🇾	flag: Belarus
+E	8,96	🇧🇿	flag: Belize
+E	8,96	🇨🇦	flag: Canada
+E	8,96	🇨🇨	flag: Cocos (Keeling) Islands
+E	8,96	🇨🇩	flag: Congo - Kinshasa
+E	8,96	🇨🇫	flag: Central African Republic
+E	8,96	🇨🇬	flag: Congo - Brazzaville
+E	8,96	🇨🇭	flag: Switzerland
+E	8,96	🇨🇮	flag: Côte d’Ivoire
+E	8,96	🇨🇰	flag: Cook Islands
+E	8,96	🇨🇱	flag: Chile
+E	8,96	🇨🇲	flag: Cameroon
+E	8,96	🇨🇳	flag: China
+E	8,96	🇨🇴	flag: Colombia
+E	8,96	🇨🇵	flag: Clipperton Island
+E	8,96	🇨🇶	flag: Sark
+E	8,96	🇨🇷	flag: Costa Rica
+E	8,96	🇨🇺	flag: Cuba
+E	8,96	🇨🇻	flag: Cape Verde
+E	8,96	🇨🇼	flag: Curaçao
+E	8,96	🇨🇽	flag: Christmas Island
+E	8,96	🇨🇾	flag: Cyprus
+E	8,96	🇨🇿	flag: Czechia
+E	8,96	🇩🇪	flag: Germany
+E	8,96	🇩🇬	flag: Diego Garcia
+E	8,96	🇩🇯	flag: Djibouti
+E	8,96	🇩🇰	flag: Denmark
+E	8,96	🇩🇲	flag: Dominica
+E	8,96	🇩🇴	flag: Dominican Republic
+E	8,96	🇩🇿	flag: Algeria
+E	8,96	🇪🇦	flag: Ceuta & Melilla
+E	8,96	🇪🇨	flag: Ecuador
+E	8,96	🇪🇪	flag: Estonia
+E	8,96	🇪🇬	flag: Egypt
+E	8,96	🇪🇭	flag: Western Sahara
+E	8,96	🇪🇷	flag: Eritrea
+E	8,96	🇪🇸	flag: Spain
+E	8,96	🇪🇹	flag: Ethiopia
+E	8,96	🇪🇺	flag: European Union
+E	8,96	🇫🇮	flag: Finland
+E	8,96	🇫🇯	flag: Fiji
+E	8,96	🇫🇰	flag: Falkland Islands
+E	8,96	🇫🇲	flag: Micronesia
+E	8,96	🇫🇴	flag: Faroe Islands
+E	8,96	🇫🇷	flag: France
+E	8,96	🇬🇦	flag: Gabon
+E	8,96	🇬🇧	flag: United Kingdom
+E	8,96	🇬🇩	flag: Grenada
+E	8,96	🇬🇪	flag: Georgia
+E	8,96	🇬🇫	flag: French Guiana
+E	8,96	🇬🇬	flag: Guernsey
+E	8,96	🇬🇭	flag: Ghana
+E	8,96	🇬🇮	flag: Gibraltar
+E	8,96	🇬🇱	flag: Greenland
+E	8,96	🇬🇲	flag: Gambia
+E	8,96	🇬🇳	flag: Guinea
+E	8,96	🇬🇵	flag: Guadeloupe
+E	8,96	🇬🇶	flag: Equatorial Guinea
+E	8,96	🇬🇷	flag: Greece
+E	8,96	🇬🇸	flag: South Georgia & South Sandwich Islands
+E	8,96	🇬🇹	flag: Guatemala
+E	8,96	🇬🇺	flag: Guam
+E	8,96	🇬🇼	flag: Guinea-Bissau
+E	8,96	🇬🇾	flag: Guyana
+E	8,96	🇭🇰	flag: Hong Kong SAR China
+E	8,96	🇭🇲	flag: Heard Island & McDonald Islands
+E	8,96	🇭🇳	flag: Honduras
+E	8,96	🇭🇷	flag: Croatia
+E	8,96	🇭🇹	flag: Haiti
+E	8,96	🇭🇺	flag: Hungary
+E	8,96	🇮🇨	flag: Canary Islands
+E	8,96	🇮🇩	flag: Indonesia
+E	8,96	🇮🇪	flag: Ireland
+E	8,96	🇮🇱	flag: Israel
+E	8,96	🇮🇲	flag: Isle of Man
+E	8,96	🇮🇳	flag: India
+E	8,96	🇮🇴	flag: British Indian Ocean Territory
+E	8,96	🇮🇶	flag: Iraq
+E	8,96	🇮🇷	flag: Iran
+E	8,96	🇮🇸	flag: Iceland
+E	8,96	🇮🇹	flag: Italy
+E	8,96	🇯🇪	flag: Jersey
+E	8,96	🇯🇲	flag: Jamaica
+E	8,96	🇯🇴	flag: Jordan
+E	8,96	🇯🇵	flag: Japan
+E	8,96	🇰🇪	flag: Kenya
+E	8,96	🇰🇬	flag: Kyrgyzstan
+E	8,96	🇰🇭	flag: Cambodia
+E	8,96	🇰🇮	flag: Kiribati
+E	8,96	🇰🇲	flag: Comoros
+E	8,96	🇰🇳	flag: St. Kitts & Nevis
+E	8,96	🇰🇵	flag: North Korea
+E	8,96	🇰🇷	flag: South Korea
+E	8,96	🇰🇼	flag: Kuwait
+E	8,96	🇰🇾	flag: Cayman Islands
+E	8,96	🇰🇿	flag: Kazakhstan
+E	8,96	🇱🇦	flag: Laos
+E	8,96	🇱🇧	flag: Lebanon
+E	8,96	🇱🇨	flag: St. Lucia
+E	8,96	🇱🇮	flag: Liechtenstein
+E	8,96	🇱🇰	flag: Sri Lanka
+E	8,96	🇱🇷	flag: Liberia
+E	8,96	🇱🇸	flag: Lesotho
+E	8,96	🇱🇹	flag: Lithuania
+E	8,96	🇱🇺	flag: Luxembourg
+E	8,96	🇱🇻	flag: Latvia
+E	8,96	🇱🇾	flag: Libya
+E	8,96	🇲🇦	flag: Morocco
+E	8,96	🇲🇨	flag: Monaco
+E	8,96	🇲🇩	flag: Moldova
+E	8,96	🇲🇪	flag: Montenegro
+E	8,96	🇲🇫	flag: St. Martin
+E	8,96	🇲🇬	flag: Madagascar
+E	8,96	🇲🇭	flag: Marshall Islands
+E	8,96	🇲🇰	flag: North Macedonia
+E	8,96	🇲🇱	flag: Mali
+E	8,96	🇲🇲	flag: Myanmar (Burma)
+E	8,96	🇲🇳	flag: Mongolia
+E	8,96	🇲🇴	flag: Macao SAR China
+E	8,96	🇲🇵	flag: Northern Mariana Islands
+E	8,96	🇲🇶	flag: Martinique
+E	8,96	🇲🇷	flag: Mauritania
+E	8,96	🇲🇸	flag: Montserrat
+E	8,96	🇲🇹	flag: Malta
+E	8,96	🇲🇺	flag: Mauritius
+E	8,96	🇲🇻	flag: Maldives
+E	8,96	🇲🇼	flag: Malawi
+E	8,96	🇲🇽	flag: Mexico
+E	8,96	🇲🇾	flag: Malaysia
+E	8,96	🇲🇿	flag: Mozambique
+E	8,96	🇳🇦	flag: Namibia
+E	8,96	🇳🇨	flag: New Caledonia
+E	8,96	🇳🇪	flag: Niger
+E	8,96	🇳🇫	flag: Norfolk Island
+E	8,96	🇳🇬	flag: Nigeria
+E	8,96	🇳🇮	flag: Nicaragua
+E	8,96	🇳🇱	flag: Netherlands
+E	8,96	🇳🇴	flag: Norway
+E	8,96	🇳🇵	flag: Nepal
+E	8,96	🇳🇷	flag: Nauru
+E	8,96	🇳🇺	flag: Niue
+E	8,96	🇳🇿	flag: New Zealand
+E	8,96	🇴🇲	flag: Oman
+E	8,96	🇵🇦	flag: Panama
+E	8,96	🇵🇪	flag: Peru
+E	8,96	🇵🇫	flag: French Polynesia
+E	8,96	🇵🇬	flag: Papua New Guinea
+E	8,96	🇵🇭	flag: Philippines
+E	8,96	🇵🇰	flag: Pakistan
+E	8,96	🇵🇱	flag: Poland
+E	8,96	🇵🇲	flag: St. Pierre & Miquelon
+E	8,96	🇵🇳	flag: Pitcairn Islands
+E	8,96	🇵🇷	flag: Puerto Rico
+E	8,96	🇵🇸	flag: Palestinian Territories
+E	8,96	🇵🇹	flag: Portugal
+E	8,96	🇵🇼	flag: Palau
+E	8,96	🇵🇾	flag: Paraguay
+E	8,96	🇶🇦	flag: Qatar
+E	8,96	🇷🇪	flag: Réunion
+E	8,96	🇷🇴	flag: Romania
+E	8,96	🇷🇸	flag: Serbia
+E	8,96	🇷🇺	flag: Russia
+E	8,96	🇷🇼	flag: Rwanda
+E	8,96	🇸🇦	flag: Saudi Arabia
+E	8,96	🇸🇧	flag: Solomon Islands
+E	8,96	🇸🇨	flag: Seychelles
+E	8,96	🇸🇩	flag: Sudan
+E	8,96	🇸🇪	flag: Sweden
+E	8,96	🇸🇬	flag: Singapore
+E	8,96	🇸🇭	flag: St. Helena, Ascension & Tristan da Cunha
+E	8,96	🇸🇮	flag: Slovenia
+E	8,96	🇸🇯	flag: Svalbard & Jan Mayen
+E	8,96	🇸🇰	flag: Slovakia
+E	8,96	🇸🇱	flag: Sierra Leone
+E	8,96	🇸🇲	flag: San Marino
+E	8,96	🇸🇳	flag: Senegal
+E	8,96	🇸🇴	flag: Somalia
+E	8,96	🇸🇷	flag: Suriname
+E	8,96	🇸🇸	flag: South Sudan
+E	8,96	🇸🇹	flag: São Tomé & Príncipe
+E	8,96	🇸🇻	flag: El Salvador
+E	8,96	🇸🇽	flag: Sint Maarten
+E	8,96	🇸🇾	flag: Syria
+E	8,96	🇸🇿	flag: Eswatini
+E	8,96	🇹🇦	flag: Tristan da Cunha
+E	8,96	🇹🇨	flag: Turks & Caicos Islands
+E	8,96	🇹🇩	flag: Chad
+E	8,96	🇹🇫	flag: French Southern and Antarctic Lands
+E	8,96	🇹🇬	flag: Togo
+E	8,96	🇹🇭	flag: Thailand
+E	8,96	🇹🇯	flag: Tajikistan
+E	8,96	🇹🇰	flag: Tokelau
+E	8,96	🇹🇱	flag: Timor-Leste
+E	8,96	🇹🇲	flag: Turkmenistan
+E	8,96	🇹🇳	flag: Tunisia
+E	8,96	🇹🇴	flag: Tonga
+E	8,96	🇹🇷	flag: Türkiye
+E	8,96	🇹🇹	flag: Trinidad & Tobago
+E	8,96	🇹🇻	flag: Tuvalu
+E	8,96	🇹🇼	flag: Taiwan
+E	8,96	🇹🇿	flag: Tanzania
+E	8,96	🇺🇦	flag: Ukraine
+E	8,96	🇺🇬	flag: Uganda
+E	8,96	🇺🇲	flag: U.S. Outlying Islands
+E	8,96	🇺🇳	flag: United Nations
+E	8,96	🇺🇸	flag: United States
+E	8,96	🇺🇾	flag: Uruguay
+E	8,96	🇺🇿	flag: Uzbekistan
+E	8,96	🇻🇦	flag: Vatican City
+E	8,96	🇻🇨	flag: St. Vincent & Grenadines
+E	8,96	🇻🇪	flag: Venezuela
+E	8,96	🇻🇬	flag: British Virgin Islands
+E	8,96	🇻🇮	flag: U.S. Virgin Islands
+E	8,96	🇻🇳	flag: Vietnam
+E	8,96	🇻🇺	flag: Vanuatu
+E	8,96	🇼🇫	flag: Wallis & Futuna
+E	8,96	🇼🇸	flag: Samoa
+E	8,96	🇽🇰	flag: Kosovo
+E	8,96	🇾🇪	flag: Yemen
+E	8,96	🇾🇹	flag: Mayotte
+E	8,96	🇿🇦	flag: South Africa
+E	8,96	🇿🇲	flag: Zambia
+E	8,96	🇿🇼	flag: Zimbabwe
+E	8,97	🏴󠁧󠁢󠁥󠁮󠁧󠁿	flag: England
+E	8,97	🏴󠁧󠁢󠁳󠁣󠁴󠁿	flag: Scotland
+E	8,97	🏴󠁧󠁢󠁷󠁬󠁳󠁿	flag: Wales
