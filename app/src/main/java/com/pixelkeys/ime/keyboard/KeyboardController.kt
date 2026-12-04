@@ -1,6 +1,8 @@
 package com.pixelkeys.ime.keyboard
 
 import com.pixelkeys.ime.ai.AiRepository
+import com.pixelkeys.ime.ai.OnDeviceAi
+import com.pixelkeys.ime.data.prefs.AiProvider
 import com.pixelkeys.ime.data.prefs.InputLanguage
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.data.prefs.PreferencesRepository
@@ -18,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,7 +31,15 @@ import kotlinx.coroutines.withContext
 data class AiRefineState(
     val isLoading: Boolean = false,
     val previewText: String? = null,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    /** Step 7: progress line while the on-device path works (model download / inference). */
+    val statusMessage: String? = null,
+    /**
+     * Step 7: true when neither on-device AI nor a BYOK key can run — the
+     * drawer then shows the single "On-device AI not supported on this
+     * phone — add an API key in Settings" line with a Settings shortcut.
+     */
+    val onDeviceUnsupported: Boolean = false
 )
 
 /**
@@ -558,29 +569,87 @@ class KeyboardController(
 
     // ── AI Refine & Translate (Module 4) ──────────────────────────────────────
 
+    /** Step 7: the in-flight refine call, so the drawer can cancel it. */
+    private var aiRefineJob: Job? = null
+
+    /**
+     * Step 7: text immediately before the cursor (up to [maxChars]), used by
+     * the AI Refine / Translate drawers to prefill their input box when the
+     * user hasn't typed anything into it.
+     */
+    fun getTextBeforeCursor(maxChars: Int): String = target.getTextBeforeCursor(maxChars)
+
     /**
      * Initiates an AI refinement/translation of the given [text].
      * Result is stored in [KeyboardUiState.aiRefine] for the UI to display
      * in the inline preview bar. Call [commitAiRefineResult] or [discardAiRefineResult]
      * to act on it.
+     *
+     * Step 7 routing: when the user has configured a BYOK key (or a custom
+     * endpoint), the cloud provider handles the request exactly as before.
+     * With no key, the on-device path is the default: ML Kit Translate for
+     * TRANSLATE, Gemini Nano for the tone modes, and the local Avro
+     * transliteration as the Clean Bangla fallback. When nothing can run,
+     * the state flags [AiRefineState.onDeviceUnsupported] so the drawer
+     * shows the one clear instruction instead of failing silently.
      */
     fun requestAiRefine(text: String, mode: AiRepository.ToneMode) {
         if (text.isBlank()) return
+        aiRefineJob?.cancel()
         _uiState.update { it.copy(aiRefine = AiRefineState(isLoading = true)) }
-        scope.launch {
+        aiRefineJob = scope.launch {
+            val outcome = runAiRefine(text, mode)
+            if (!isActive) return@launch
+            _uiState.update { state -> state.copy(aiRefine = outcome) }
+        }
+    }
+
+    /** Step 7: cancels the in-flight refine call and clears the loading state. */
+    fun cancelAiRefine() {
+        aiRefineJob?.cancel()
+        aiRefineJob = null
+        _uiState.update { it.copy(aiRefine = AiRefineState()) }
+    }
+
+    private suspend fun runAiRefine(text: String, mode: AiRepository.ToneMode): AiRefineState {
+        val hasByokKey = currentPrefs.apiKeyFor().isNotBlank() ||
+            currentPrefs.aiProvider == AiProvider.CUSTOM
+        if (hasByokKey) {
             val result = AiRepository.refineText(
                 text = text,
                 mode = mode,
                 prefs = currentPrefs
             )
-            _uiState.update { state ->
-                state.copy(
-                    aiRefine = AiRefineState(
-                        isLoading = false,
-                        previewText = result.getOrNull(),
-                        errorMessage = result.exceptionOrNull()?.message
-                    )
-                )
+            return AiRefineState(
+                previewText = result.getOrNull(),
+                errorMessage = result.exceptionOrNull()?.message
+            )
+        }
+
+        // No key configured → on-device is the default path.
+        val result = OnDeviceAi.refine(text, mode) { status -> updateAiRefineStatus(status) }
+        return when {
+            result.isSuccess -> AiRefineState(previewText = result.getOrNull())
+            result.exceptionOrNull() is OnDeviceAi.UnavailableException -> {
+                if (mode == AiRepository.ToneMode.CLEAN_BANGLA) {
+                    // Best-effort local fallback: Avro transliteration.
+                    AiRefineState(previewText = OnDeviceAi.cleanBanglaFallback(text))
+                } else {
+                    AiRefineState(onDeviceUnsupported = true)
+                }
+            }
+            else -> AiRefineState(
+                errorMessage = result.exceptionOrNull()?.message ?: "On-device AI failed."
+            )
+        }
+    }
+
+    private fun updateAiRefineStatus(message: String) {
+        _uiState.update { state ->
+            if (state.aiRefine.isLoading) {
+                state.copy(aiRefine = state.aiRefine.copy(statusMessage = message))
+            } else {
+                state
             }
         }
     }
@@ -588,15 +657,19 @@ class KeyboardController(
     /**
      * Replaces the original text (of [originalLength] characters) with the
      * AI preview. Commits via InputConnection and closes the preview.
+     *
+     * Step 7: the original span is removed with ONE deleteBeforeCursor call
+     * (a single deleteSurroundingText on a real InputConnection), not a
+     * per-character delete loop.
      */
     fun commitAiRefineResult(originalLength: Int) {
         val preview = _uiState.value.aiRefine.previewText ?: return
         commitPendingComposing()
-        // Phase 5: one counted delete instead of originalLength single-char
-        // deletes — the adapter checks the selection once and issues a
-        // single deleteSurroundingText(originalLength, 0) when there is no
-        // selection (previously: one IPC selection check per character).
-        if (originalLength > 0) target.deleteBackward(originalLength)
+        // Step 7 (AI path) + Phase 5 (cost): ONE counted delete of exactly
+        // the span that was refined — deleteBeforeCursor issues a single
+        // deleteSurroundingText(originalLength, 0), so there is no
+        // per-character delete loop and no per-character IPC check.
+        if (originalLength > 0) target.deleteBeforeCursor(originalLength)
         target.commitText(preview)
         _uiState.update { it.copy(aiRefine = AiRefineState()) }
     }

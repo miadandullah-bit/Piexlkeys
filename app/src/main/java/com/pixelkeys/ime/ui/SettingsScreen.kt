@@ -417,6 +417,15 @@ fun SettingsScreen(
                         fontSize = 11.sp
                     )
 
+                    // Step 7: keys are encrypted on-device; with no key,
+                    // Translate and Refine run on-device (ML Kit) instead.
+                    Text(
+                        text = "Your key is stored encrypted on this device only. " +
+                            "No key? Translate & Refine use on-device AI where supported.",
+                        color = StudioPalette.TextSecondary,
+                        fontSize = 11.sp
+                    )
+
                     // API Key input with visibility toggle
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BasicTextField(

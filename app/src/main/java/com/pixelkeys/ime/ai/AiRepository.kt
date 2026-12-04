@@ -44,6 +44,9 @@ private data class AiThemePayload(
 class RateLimitException(message: String) : Exception(message)
 class GeminiNotFoundException(message: String) : Exception(message)
 
+/** Step 7: the configured model does not exist at the provider (HTTP 404). */
+class ModelNotFoundException(message: String) : Exception(message)
+
 // ─── AI Repository ────────────────────────────────────────────────────────────
 
 /**
@@ -77,6 +80,20 @@ object AiRepository {
                 IllegalStateException("Enter your ${provider.displayName} API key first.")
             )
         }
+        // Step 7: verify the chosen model actually exists before the ping,
+        // so a typo'd/retired model id produces a helpful suggestion
+        // ("model not available, try <default>") instead of a raw 404.
+        val modelExists = checkModelExists(
+            provider = provider,
+            baseUrl = prefs.baseUrlFor(provider),
+            model = model,
+            apiKey = apiKey
+        )
+        if (modelExists == false) {
+            return@withContext Result.failure(
+                IllegalStateException(modelNotAvailableMessage(provider, model))
+            )
+        }
         runCatching {
             val reply = callProvider(
                 provider = provider,
@@ -87,7 +104,53 @@ object AiRepository {
                 jsonMode = false
             ).trim()
             "Connected to ${provider.displayName} ($model): ${reply.take(32)}"
+        }.recoverCatching { error ->
+            // A 404 can still slip through when the models endpoint is not
+            // supported by the provider — translate it the same way.
+            if (error is GeminiNotFoundException || error is ModelNotFoundException) {
+                throw IllegalStateException(modelNotAvailableMessage(provider, model))
+            }
+            throw error
         }
+    }
+
+    private fun modelNotAvailableMessage(provider: AiProvider, model: String): String =
+        "Model '$model' is not available on ${provider.displayName}. " +
+            "Try '${provider.defaultModel}' instead."
+
+    /**
+     * Step 7: best-effort model existence probe.
+     * Returns true when the provider confirms the model, false on a 404,
+     * and null when the provider/endpoint cannot answer (caller proceeds
+     * with the normal ping and its own error handling).
+     */
+    private fun checkModelExists(
+        provider: AiProvider,
+        baseUrl: String,
+        model: String,
+        apiKey: String
+    ): Boolean? {
+        val cleanBase = baseUrl.trim().trimEnd('/')
+        val cleanModel = model.trim().ifBlank { provider.defaultModel }
+        val endpoint = "$cleanBase/models/$cleanModel"
+        return runCatching {
+            val conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = CONNECT_TIMEOUT_MS
+                readTimeout = READ_TIMEOUT_MS
+                setRequestProperty("User-Agent", "PixelKeys-IME/1.5")
+                if (provider == AiProvider.GEMINI) {
+                    if (apiKey.isNotBlank()) setRequestProperty("x-goog-api-key", apiKey)
+                } else if (apiKey.isNotBlank()) {
+                    setRequestProperty("Authorization", "Bearer $apiKey")
+                }
+            }
+            when (conn.responseCode) {
+                in 200..299 -> true
+                404 -> false
+                else -> null
+            }
+        }.getOrNull()
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -215,20 +278,7 @@ object AiRepository {
         val quick = quickPhraseMap[lowerInput]
         if (quick != null) return@withContext Result.success(quick)
 
-        val prompt = """
-            You are a professional translator specializing in Bengali, English, Banglish (Romanized Bengali), Arabic, Hindi, and other languages.
-            
-            Task: Translate the following text into $targetLanguage.
-            
-            Rules:
-            - Auto-detect the source language (may be Banglish/Romanized Bengali, Bengali Unicode, English, or mixed).
-            - If the source is Banglish (Romanized Bengali like "ami tomake bhalobasi"), translate it naturally as Bengali content.
-            - Produce a natural, fluent translation — not a word-for-word literal one.
-            - Return ONLY the translated text. No explanation, no markdown, no labels.
-            
-            Text to translate:
-            $trimmedText
-        """.trimIndent()
+        val prompt = buildTranslatePrompt(trimmedText, targetLanguage)
 
         runCatching {
             callProviderWithFallback(
@@ -259,6 +309,44 @@ object AiRepository {
         )
         if (mode == ToneMode.TRANSLATE) return@withContext translate(trimmedText, prefs)
 
+        val prompt = buildRefinePrompt(trimmedText, mode)
+
+        runCatching {
+            callProviderWithFallback(
+                provider = prefs.aiProvider,
+                prefs = prefs,
+                prompt = prompt,
+                jsonMode = false
+            ).trim()
+        }
+    }
+
+    // ── Prompt builders (Step 7: shared with the on-device GenAI path) ──────
+
+    /** The exact translation prompt the cloud path sends. */
+    internal fun buildTranslatePrompt(text: String, targetLanguage: String): String = """
+        You are a professional translator specializing in Bengali, English, Banglish (Romanized Bengali), Arabic, Hindi, and other languages.
+
+        Task: Translate the following text into $targetLanguage.
+
+        Rules:
+        - Auto-detect the source language (may be Banglish/Romanized Bengali, Bengali Unicode, English, or mixed).
+        - If the source is Banglish (Romanized Bengali like "ami tomake bhalobasi"), translate it naturally as Bengali content.
+        - Produce a natural, fluent translation — not a word-for-word literal one.
+        - Return ONLY the translated text. No explanation, no markdown, no labels.
+
+        Text to translate:
+        $text
+    """.trimIndent()
+
+    /**
+     * The exact refine prompt the cloud path sends for [mode]
+     * (TRANSLATE excluded — it routes to [buildTranslatePrompt]).
+     * OnDeviceAi feeds this same prompt to Gemini Nano so on-device and
+     * cloud refinement behave identically.
+     */
+    internal fun buildRefinePrompt(text: String, mode: ToneMode): String {
+        val trimmedText = text.trim()
         val instruction = when (mode) {
             ToneMode.FIX_GRAMMAR -> """
                 Fix all grammar, spelling, and punctuation errors in the text below.
@@ -310,19 +398,10 @@ object AiRepository {
             ToneMode.TRANSLATE -> "" // handled above
         }
 
-        val prompt = if (mode == ToneMode.CLEAN_BANGLA) {
+        return if (mode == ToneMode.CLEAN_BANGLA) {
             instruction // already includes the input
         } else {
             "$instruction\n\nText:\n$trimmedText"
-        }
-
-        runCatching {
-            callProviderWithFallback(
-                provider = prefs.aiProvider,
-                prefs = prefs,
-                prompt = prompt,
-                jsonMode = false
-            ).trim()
         }
     }
 
@@ -396,18 +475,31 @@ object AiRepository {
 
     // ── Gemini REST API (native format) ───────────────────────────────────────
 
-    private fun callGeminiApi(
+    /**
+     * Step 7: a fully-built Gemini request, separated from the HTTP call so
+     * it can be unit-tested. The API key travels in the `x-goog-api-key`
+     * HEADER — never in the URL query, where it would leak into logs,
+     * proxies and error messages.
+     */
+    internal data class GeminiRequest(
+        val url: String,
+        val headers: Map<String, String>,
+        val bodyJson: String
+    )
+
+    internal fun buildGeminiRequest(
         baseUrl: String,
         model: String,
         apiKey: String,
         prompt: String,
         jsonMode: Boolean
-    ): String {
+    ): GeminiRequest {
         val cleanBase = baseUrl.trim().trimEnd('/')
         val cleanModel = model.trim().ifBlank { AiProvider.GEMINI.defaultModel }
+        val cleanKey = apiKey.trim()
 
         // Support both v1beta and v1 paths; always use generateContent
-        val endpoint = "$cleanBase/models/$cleanModel:generateContent?key=${apiKey.trim()}"
+        val endpoint = "$cleanBase/models/$cleanModel:generateContent"
 
         val generationConfig = buildJsonObject {
             put("temperature", 0.4)
@@ -429,17 +521,39 @@ object AiRepository {
             put("generationConfig", generationConfig)
         }
 
-        val conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+        val headers = buildMap {
+            put("Content-Type", "application/json; charset=UTF-8")
+            put("User-Agent", "PixelKeys-IME/1.5")
+            if (cleanKey.isNotBlank()) put("x-goog-api-key", cleanKey)
+        }
+
+        return GeminiRequest(
+            url = endpoint,
+            headers = headers,
+            bodyJson = json.encodeToString(JsonObject.serializer(), body)
+        )
+    }
+
+    private fun callGeminiApi(
+        baseUrl: String,
+        model: String,
+        apiKey: String,
+        prompt: String,
+        jsonMode: Boolean
+    ): String {
+        val cleanModel = model.trim().ifBlank { AiProvider.GEMINI.defaultModel }
+        val request = buildGeminiRequest(baseUrl, model, apiKey, prompt, jsonMode)
+
+        val conn = (URL(request.url).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
             doOutput = true
-            setRequestProperty("Content-Type", "application/json; charset=UTF-8")
-            setRequestProperty("User-Agent", "PixelKeys-IME/1.5")
+            request.headers.forEach { (name, value) -> setRequestProperty(name, value) }
         }
 
         conn.outputStream.use { os ->
-            os.write(json.encodeToString(JsonObject.serializer(), body).toByteArray(Charsets.UTF_8))
+            os.write(request.bodyJson.toByteArray(Charsets.UTF_8))
         }
 
         val code = conn.responseCode
@@ -512,6 +626,9 @@ object AiRepository {
         if (code == 429) throw RateLimitException("${provider.displayName} rate limit exceeded (429).")
         if (code !in 200..299) {
             val detail = extractApiErrorMessage(responseText)
+            if (code == 404) throw ModelNotFoundException(
+                "${provider.displayName} model '${model.trim()}' unavailable (404): $detail"
+            )
             throw IllegalStateException("${provider.displayName} API error ($code): $detail")
         }
 

@@ -45,6 +45,18 @@ android {
     }
 }
 
+// Step 7: ML Kit's GenAI libraries (genai-prompt/genai-common 1.0.0-beta4,
+// and every earlier beta) are published with Kotlin 2.2/2.3 metadata, which
+// this project's Kotlin 2.0.21 compiler cannot read. The exact API surface
+// used (Generation.getClient / checkStatus / download / generateContent)
+// was verified against the published AAR bytecode, and all GenAI access is
+// isolated in ai/GenAiPromptClient.kt behind a runtime availability check.
+// This flag only relaxes the compile-time metadata version check; remove
+// it once the project upgrades to Kotlin 2.2+.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -60,6 +72,10 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+    // Step 7: on-device AI — ML Kit Translate (offline EN<->BN) and the
+    // GenAI Prompt API (Gemini Nano via AICore) behind OnDeviceAi.
+    implementation(libs.mlkit.translate)
+    implementation(libs.mlkit.genai.prompt)
 
     testImplementation(libs.junit)
 }

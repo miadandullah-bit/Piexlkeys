@@ -1,5 +1,6 @@
 package com.pixelkeys.ime.keyboard
 
+import android.content.Intent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -56,12 +57,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.pixelkeys.ime.MainActivity
 import com.pixelkeys.ime.ai.AiRepository
+import com.pixelkeys.ime.ai.OnDeviceAi
 import com.pixelkeys.ime.data.local.ClipboardDao
 import com.pixelkeys.ime.data.local.ClipboardItemEntity
 import com.pixelkeys.ime.data.local.ClipboardSyncManager
 import com.pixelkeys.ime.data.local.DataStoreEmojiRecentsStore
 import com.pixelkeys.ime.data.local.EmojiRecentsTracker
+import com.pixelkeys.ime.data.prefs.AiProvider
 import com.pixelkeys.ime.data.prefs.InputLanguage
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.data.prefs.OneHandedMode
@@ -69,8 +73,10 @@ import com.pixelkeys.ime.data.prefs.PreferencesRepository
 import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.theme.KeyboardThemeSpec
 import com.pixelkeys.ime.theme.contrastTextOn
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 
@@ -762,6 +768,10 @@ fun VoiceDrawer(
 fun TranslateDrawer(
     theme: KeyboardThemeSpec,
     prefs: KeyboardPreferences,
+    // Step 7: reads text before the cursor so an empty box is prefilled
+    // from the editor, same as the AI Refine drawer. Defaults to none
+    // (e.g. previews) — the board passes the controller-backed reader.
+    textBeforeCursorProvider: () -> String = { "" },
     onInsert: (String) -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -769,6 +779,58 @@ fun TranslateDrawer(
     var output by remember { mutableStateOf("") }
     var errorMsg by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
+    // Step 7: progress line (on-device model download) + cancellable call.
+    var statusMsg by remember { mutableStateOf<String?>(null) }
+    var translateJob by remember { mutableStateOf<Job?>(null) }
+
+    // Step 7: prefill an empty box with the text before the cursor.
+    LaunchedEffect(Unit) {
+        if (input.isEmpty()) {
+            val before = textBeforeCursorProvider()
+            if (before.isNotBlank()) input = before
+        }
+    }
+
+    fun startTranslate() {
+        val source = if (input.isNotBlank()) {
+            input
+        } else {
+            val before = textBeforeCursorProvider()
+            if (before.isNotBlank()) {
+                input = before
+                before
+            } else {
+                errorMsg = "Type or place the cursor after some text first"
+                return
+            }
+        }
+        if (loading) return
+        loading = true
+        errorMsg = null
+        statusMsg = null
+        translateJob = scope.launch {
+            try {
+                // Step 7 routing: a configured BYOK key (or a custom
+                // endpoint) means the user picked the cloud provider;
+                // otherwise translation runs on-device via ML Kit.
+                val useCloud = prefs.apiKeyFor().isNotBlank() ||
+                    prefs.aiProvider == AiProvider.CUSTOM
+                val result = if (useCloud) {
+                    AiRepository.translate(source, prefs)
+                } else {
+                    OnDeviceAi.translateEnBn(source) { status -> statusMsg = status }
+                }
+                result
+                    .onSuccess { output = it }
+                    .onFailure { errorMsg = it.message }
+            } catch (e: CancellationException) {
+                // Cancelled via the Cancel button — stay silent.
+            } finally {
+                statusMsg = null
+                loading = false
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -802,18 +864,7 @@ fun TranslateDrawer(
             )
             Spacer(Modifier.width(8.dp))
             Button(
-                onClick = {
-                    if (input.isNotBlank() && !loading) {
-                        loading = true
-                        errorMsg = null
-                        scope.launch {
-                            AiRepository.translate(input, prefs)
-                                .onSuccess { output = it }
-                                .onFailure { errorMsg = it.message }
-                            loading = false
-                        }
-                    }
-                },
+                onClick = { startTranslate() },
                 colors = ButtonDefaults.buttonColors(containerColor = theme.actionSurface)
             ) {
                 if (loading) {
@@ -822,6 +873,27 @@ fun TranslateDrawer(
                     Text("Go", fontWeight = FontWeight.Bold)
                 }
             }
+            if (loading) {
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(theme.modifierSurface)
+                        .border(1.dp, theme.borderColor, RoundedCornerShape(8.dp))
+                        .clickable {
+                            translateJob?.cancel()
+                            translateJob = null
+                            loading = false
+                            statusMsg = null
+                        }
+                        .padding(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    Text("Cancel", color = theme.secondaryText, fontSize = 12.sp)
+                }
+            }
+        }
+        if (statusMsg != null) {
+            Text(statusMsg!!, color = theme.secondaryText, fontSize = 12.sp)
         }
         if (errorMsg != null) {
             Text(errorMsg!!, color = theme.accentColor, fontSize = 12.sp)
@@ -862,12 +934,25 @@ fun AiRefineDrawer(
     controller: KeyboardController
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val aiState by controller.uiState
         .map { it.aiRefine }
         .collectAsState(initial = AiRefineState())
 
     var inputText by remember { mutableStateOf("") }
     var originalLength by remember { mutableIntStateOf(0) }
+    // Step 7: visible hint when there is no text in the box AND none before
+    // the cursor — refining must never fail silently.
+    var noTextHint by remember { mutableStateOf(false) }
+
+    // Step 7: prefill an empty box with up to 500 chars before the cursor,
+    // shown in the box so the user sees exactly what will be refined.
+    LaunchedEffect(Unit) {
+        if (inputText.isEmpty()) {
+            val before = controller.getTextBeforeCursor(500)
+            if (before.isNotBlank()) inputText = before
+        }
+    }
 
     val toneChips = remember {
         listOf(
@@ -899,7 +984,10 @@ fun AiRefineDrawer(
         Row(verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(
                 value = inputText,
-                onValueChange = { inputText = it },
+                onValueChange = {
+                    inputText = it
+                    noTextHint = false
+                },
                 textStyle = TextStyle(color = theme.keyText, fontSize = 13.sp),
                 cursorBrush = SolidColor(theme.accentColor),
                 modifier = Modifier
@@ -919,6 +1007,16 @@ fun AiRefineDrawer(
             )
         }
 
+        // Step 7: no text anywhere — say so visibly instead of doing nothing.
+        if (noTextHint) {
+            Text(
+                text = "Type or place the cursor after some text first",
+                color = theme.accentColor,
+                fontSize = 12.sp,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
         // Tone chips (horizontal scroll)
         Row(
             modifier = Modifier
@@ -934,9 +1032,24 @@ fun AiRefineDrawer(
                         .background(theme.modifierSurface)
                         .border(1.dp, theme.accentColor.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
                         .clickable(enabled = !isLoading) {
-                            val text = inputText.trim()
-                            originalLength = text.length
-                            controller.requestAiRefine(text, mode)
+                            // Step 7: an empty box falls back to the text
+                            // before the cursor (shown in the box first).
+                            // Replace deletes exactly raw.length chars — the
+                            // span that was actually refined.
+                            val fromCursor = inputText.isEmpty()
+                            val raw = if (fromCursor) {
+                                controller.getTextBeforeCursor(500)
+                            } else {
+                                inputText
+                            }
+                            if (raw.isBlank()) {
+                                noTextHint = true
+                            } else {
+                                noTextHint = false
+                                if (fromCursor) inputText = raw
+                                originalLength = raw.length
+                                controller.requestAiRefine(raw, mode)
+                            }
                         }
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
@@ -950,7 +1063,7 @@ fun AiRefineDrawer(
             }
         }
 
-        // Loading
+        // Loading (Step 7: live progress line + Cancel)
         if (aiState.isLoading) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -963,7 +1076,22 @@ fun AiRefineDrawer(
                     color = theme.accentColor
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Processing…", color = theme.secondaryText, fontSize = 12.sp)
+                Text(
+                    aiState.statusMessage ?: "Processing…",
+                    color = theme.secondaryText,
+                    fontSize = 12.sp
+                )
+                Spacer(Modifier.width(12.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(theme.modifierSurface)
+                        .border(1.dp, theme.borderColor, RoundedCornerShape(8.dp))
+                        .clickable { controller.cancelAiRefine() }
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Text("Cancel", color = theme.secondaryText, fontSize = 11.sp)
+                }
             }
         }
 
@@ -975,6 +1103,40 @@ fun AiRefineDrawer(
                 fontSize = 11.sp,
                 modifier = Modifier.fillMaxWidth()
             )
+        }
+
+        // Step 7: on-device AI unavailable and no key configured — exactly
+        // one clear instruction, plus a shortcut to Settings → AI Service.
+        if (aiState.onDeviceUnsupported) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = OnDeviceAi.UNSUPPORTED_MESSAGE,
+                    color = theme.accentColor,
+                    fontSize = 12.sp,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(theme.modifierSurface)
+                        .border(1.dp, theme.accentColor.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
+                        .clickable {
+                            runCatching {
+                                val intent = Intent(context, MainActivity::class.java)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                context.startActivity(intent)
+                            }
+                        }
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        text = "Open Settings → AI Service",
+                        color = theme.keyText,
+                        fontSize = 11.sp,
+                        fontFamily = theme.keyFontFamily()
+                    )
+                }
+            }
         }
 
         // AI Preview + Replace / Discard
