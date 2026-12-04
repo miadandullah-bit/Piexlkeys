@@ -335,7 +335,7 @@ fun SettingsScreen(
                 StudioCard {
                     StudioSectionHeader(
                         title = "Haptics & Key Audio",
-                        subtitle = "Tune tactile feedback strength and click profile",
+                        subtitle = "Tune tactile feedback strength and click profile. If vibration is off in Android's system settings, keys won't vibrate here either — the system setting wins, like Gboard",
                         accent = accent
                     )
 

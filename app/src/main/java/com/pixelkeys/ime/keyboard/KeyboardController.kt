@@ -244,13 +244,25 @@ class KeyboardController(
         }
     }
 
-    fun onKeyTap(key: KeySpec) {
-        hapticController.performKeyPress(
+    /**
+     * Step 5: key haptics (and the click sound) fire on touch DOWN from
+     * the grid's touch handler, not on tap-up — see
+     * [com.pixelkeys.ime.haptics.HapticController.performKeyDown]. Also
+     * (re)arms the backspace-repeat first-tick haptic for this press.
+     */
+    fun onKeyDownHaptic(key: KeySpec, view: android.view.View?) {
+        if (key.type == KeyType.BACKSPACE) backspaceTicksThisPress = 0
+        hapticController.performKeyDown(
+            view = view,
             durationMs = currentPrefs.hapticStrengthMs,
             style = currentPrefs.hapticStyle,
             soundEnabled = currentPrefs.soundEnabled
         )
+    }
 
+    fun onKeyTap(key: KeySpec) {
+        // Step 5: no haptic call here — it moved to touch-down
+        // (onKeyDownHaptic); calling it here as well would double-buzz.
         when (key.type) {
             KeyType.CHAR -> handleCharInput(key.output)
             KeyType.SHIFT -> handleShiftTap()
@@ -284,21 +296,26 @@ class KeyboardController(
     }
 
     fun onSecondaryCharTap(secondaryChar: String) {
-        hapticController.performKeyPress(
-            durationMs = (currentPrefs.hapticStrengthMs + 6).coerceAtMost(50),
-            style = currentPrefs.hapticStyle,
-            soundEnabled = currentPrefs.soundEnabled
-        )
+        // Step 5: no haptic here either — this press already buzzed on
+        // touch-down; a second buzz on the secondary commit would double.
         commitPendingComposing()
         target.commitText(secondaryChar)
     }
 
+    /** Step 5: ticks seen for the current backspace hold. */
+    private var backspaceTicksThisPress: Int = 0
+
     fun onBackspaceRepeatTick() {
-        hapticController.performKeyPress(
-            durationMs = (currentPrefs.hapticStrengthMs / 2).coerceAtLeast(6),
-            style = currentPrefs.hapticStyle,
-            soundEnabled = false
-        )
+        // Step 5: haptic on the FIRST repeat tick only (it confirms the
+        // auto-repeat started) — not on every 45 ms tick.
+        if (backspaceTicksThisPress == 0) {
+            hapticController.performKeyPress(
+                durationMs = (currentPrefs.hapticStrengthMs / 2).coerceAtLeast(6),
+                style = currentPrefs.hapticStyle,
+                soundEnabled = false
+            )
+        }
+        backspaceTicksThisPress++
         handleBackspace()
     }
 

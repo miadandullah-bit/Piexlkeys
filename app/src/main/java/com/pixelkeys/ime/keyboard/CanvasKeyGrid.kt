@@ -413,7 +413,11 @@ internal fun CanvasKeyGrid(
     touchPredictionEnabled: Boolean = false,
     touchCalibration: TouchCalibration? = null,
     touchPriorsProvider: (() -> Map<Char, Float>?)? = null,
-    onTouchCalibrationSample: (() -> Unit)? = null
+    onTouchCalibrationSample: (() -> Unit)? = null,
+    // Step 5: fired on touch DOWN with the resolved key and the grid's
+    // view, so haptics land on finger-down (the board wires this to
+    // HapticController.performKeyDown via the controller).
+    onKeyDown: ((KeySpec, android.view.View) -> Unit)? = null
 ) {
     val density = LocalDensity.current
     val keyHeightPx = with(density) { keyHeight.roundToPx() }
@@ -442,6 +446,8 @@ internal fun CanvasKeyGrid(
     val currentOnTrackpadEnd = rememberUpdatedState(onTrackpadEnd)
     val currentTouchPriorsProvider = rememberUpdatedState(touchPriorsProvider)
     val currentOnTouchCalibrationSample = rememberUpdatedState(onTouchCalibrationSample)
+    val currentOnKeyDown = rememberUpdatedState(onKeyDown)
+    val gridView = androidx.compose.ui.platform.LocalView.current
 
     Canvas(
         modifier = modifier
@@ -532,6 +538,10 @@ internal fun CanvasKeyGrid(
                                                 )
                                                 tracks[change.id] = newTrack
                                                 pressHolder.press(flatIndex)
+                                                // Step 5: haptics on DOWN,
+                                                // for the (possibly
+                                                // prediction-resolved) key.
+                                                currentOnKeyDown.value?.invoke(key, gridView)
                                                 showKeyPreview(previewHolder, rect, key, isSecondary = false)
                                                 newTrack.job = gestureScope.launch {
                                                     runLongPress(
