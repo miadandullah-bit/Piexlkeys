@@ -84,6 +84,39 @@ class DictionaryProvider private constructor(
         return out
     }
 
+    /**
+     * Step 4: next-letter priors for touch prediction — for each letter,
+     * the total frequency weight of dictionary words that continue
+     * [prefix] with that letter (weight = 1/(rank + 20), so common words
+     * dominate), max-normalised so the most likely letter is 1.0. Letters
+     * no word continues with are absent from the map (the caller applies
+     * its own floor). An empty prefix yields the first-letter
+     * distribution. One pass over the bucket for the prefix's first two
+     * letters (or the whole list for an empty prefix); called at most
+     * once per touch-down and cached by the controller per prefix.
+     */
+    fun nextLetterPriors(prefix: String): Map<Char, Float> {
+        val p = prefix.lowercase()
+        val bucket: List<String> = when {
+            p.length >= 2 -> byFirstTwo[p.substring(0, 2)].orEmpty()
+            p.length == 1 -> byFirstChar[p[0]].orEmpty()
+            else -> words
+        }
+        val weights = HashMap<Char, Double>()
+        for (word in bucket) {
+            if (word.length <= p.length || !word.startsWith(p)) continue
+            val rank = rankByWord[word] ?: continue
+            val letter = word[p.length]
+            weights[letter] = (weights[letter] ?: 0.0) + 1.0 / (rank + 20.0)
+        }
+        if (weights.isEmpty()) return emptyMap()
+        val max = weights.values.max()
+        if (max <= 0.0) return emptyMap()
+        val out = HashMap<Char, Float>(weights.size)
+        for ((letter, w) in weights) out[letter] = (w / max).toFloat()
+        return out
+    }
+
     /** Distance-0 contraction correction ("dont" -> "don't"), or null. */
     fun correctionFor(word: String): String? = CONTRACTIONS[word]
 

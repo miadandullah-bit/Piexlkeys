@@ -404,7 +404,16 @@ internal fun CanvasKeyGrid(
     onTrackpadStart: () -> Unit,
     onTrackpadDrag: (Float) -> Unit,
     onTrackpadEnd: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Step 4: touch prediction (dynamic hit targets). All optional — with
+    // the defaults the grid behaves exactly as before (pure bounds
+    // hit-test). When enabled, the initial down target may be re-resolved
+    // by TouchPredictionEngine; long-press, secondary chars, backspace
+    // repeat and the space trackpad are untouched.
+    touchPredictionEnabled: Boolean = false,
+    touchCalibration: TouchCalibration? = null,
+    touchPriorsProvider: (() -> Map<Char, Float>?)? = null,
+    onTouchCalibrationSample: (() -> Unit)? = null
 ) {
     val density = LocalDensity.current
     val keyHeightPx = with(density) { keyHeight.roundToPx() }
@@ -431,6 +440,8 @@ internal fun CanvasKeyGrid(
     val currentOnTrackpadStart = rememberUpdatedState(onTrackpadStart)
     val currentOnTrackpadDrag = rememberUpdatedState(onTrackpadDrag)
     val currentOnTrackpadEnd = rememberUpdatedState(onTrackpadEnd)
+    val currentTouchPriorsProvider = rememberUpdatedState(touchPriorsProvider)
+    val currentOnTouchCalibrationSample = rememberUpdatedState(onTouchCalibrationSample)
 
     Canvas(
         modifier = modifier
@@ -455,9 +466,56 @@ internal fun CanvasKeyGrid(
                                 when {
                                     change.pressed && !change.previousPressed -> {
                                         if (track == null) {
-                                            val flatIndex = KeyGridGeometry.hitTest(
+                                            val visualIndex = KeyGridGeometry.hitTest(
                                                 gridState.rects, change.position.x, change.position.y
                                             )
+                                            // Step 4: touch prediction may
+                                            // re-resolve the down target to a
+                                            // neighbouring key (see
+                                            // TouchPredictionEngine). With it
+                                            // off this is the plain hit-test.
+                                            val flatIndex = if (touchPredictionEnabled &&
+                                                touchCalibration != null
+                                            ) {
+                                                val letters = HashMap<Int, Char>()
+                                                gridState.flatKeys.forEachIndexed { i, k ->
+                                                    if (k.type == KeyType.CHAR && k.output.length == 1) {
+                                                        letters[i] = k.output[0].lowercaseChar()
+                                                    }
+                                                }
+                                                val resolved = TouchPredictionEngine.resolve(
+                                                    x = change.position.x,
+                                                    y = change.position.y,
+                                                    rects = gridState.rects,
+                                                    letters = letters,
+                                                    visualIndex = visualIndex,
+                                                    priors = currentTouchPriorsProvider.value?.invoke(),
+                                                    calibration = touchCalibration,
+                                                    enabled = true
+                                                )
+                                                if (resolved == visualIndex) {
+                                                    // Confident tap: geometry and
+                                                    // the model agree — feed the
+                                                    // personal calibration.
+                                                    val vRect = gridState.rects.getOrNull(visualIndex)
+                                                    val vKey = gridState.flatKeys.getOrNull(visualIndex)
+                                                    if (vRect != null && vKey != null &&
+                                                        vKey.type == KeyType.CHAR
+                                                    ) {
+                                                        touchCalibration.recordSample(
+                                                            rowIndex = vRect.rowIndex,
+                                                            dxPx = change.position.x - vRect.centerX,
+                                                            dyPx = change.position.y - vRect.centerY,
+                                                            keyWidthPx = vRect.width,
+                                                            keyHeightPx = vRect.height
+                                                        )
+                                                        currentOnTouchCalibrationSample.value?.invoke()
+                                                    }
+                                                }
+                                                resolved
+                                            } else {
+                                                visualIndex
+                                            }
                                             val key = gridState.flatKeys.getOrNull(flatIndex)
                                             val rect = gridState.rects.getOrNull(flatIndex)
                                             // A second finger landing on an already
