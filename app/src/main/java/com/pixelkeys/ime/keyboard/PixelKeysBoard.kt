@@ -146,7 +146,13 @@ fun PixelKeysBoard(
                     }
                     UtilityDrawer.RESIZE -> ResizeDrawer(theme, prefs, prefsRepo)
                     UtilityDrawer.VOICE -> VoiceDrawer(theme, prefs, voiceController)
-                    UtilityDrawer.TRANSLATE -> TranslateDrawer(theme, prefs) {
+                    UtilityDrawer.TRANSLATE -> TranslateDrawer(
+                        theme = theme,
+                        prefs = prefs,
+                        // Step 7: before-cursor prefill for the Translate
+                        // drawer (one-line wiring; key grid untouched).
+                        textBeforeCursorProvider = { controller.getTextBeforeCursor(500) }
+                    ) {
                         controller.commitTextDirectly(it)
                     }
                     UtilityDrawer.AI_REFINE -> AiRefineDrawer(

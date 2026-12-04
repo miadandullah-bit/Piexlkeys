@@ -14,6 +14,22 @@ interface TextTargetAdapter {
     fun deleteBackward(count: Int = 1)
     fun moveCursor(delta: Int)
     fun performEditorAction()
+
+    /**
+     * Step 7: returns up to [n] characters of text immediately before the
+     * cursor (fewer near the start of the field, "" when there is none).
+     * Used by the AI Refine / Translate drawers to prefill from the editor
+     * when their input box is empty.
+     */
+    fun getTextBeforeCursor(n: Int): String
+
+    /**
+     * Step 7: deletes up to [count] characters immediately before the cursor
+     * as ONE operation (a single deleteSurroundingText call on a real
+     * InputConnection), so AI Refine's Replace removes exactly the span that
+     * was read with [getTextBeforeCursor] — no per-character delete loop.
+     */
+    fun deleteBeforeCursor(count: Int)
 }
 
 class InputConnectionTargetAdapter(
@@ -75,6 +91,18 @@ class InputConnectionTargetAdapter(
             }
             selectionKnownEmpty = true
         }
+        ic.deleteSurroundingText(count, 0)
+    }
+
+    override fun getTextBeforeCursor(n: Int): String {
+        if (n <= 0) return ""
+        val ic = inputConnectionProvider() ?: return ""
+        return runCatching { ic.getTextBeforeCursor(n, 0)?.toString() }.getOrNull().orEmpty()
+    }
+
+    override fun deleteBeforeCursor(count: Int) {
+        if (count <= 0) return
+        val ic = inputConnectionProvider() ?: return
         ic.deleteSurroundingText(count, 0)
     }
 
@@ -159,6 +187,34 @@ class PlaygroundTargetAdapter(
             val updated = full.substring(0, deleteFrom) + full.substring(selMin)
             state.value = TextFieldValue(text = updated, selection = TextRange(deleteFrom))
         }
+    }
+
+    override fun getTextBeforeCursor(n: Int): String {
+        if (n <= 0) return ""
+        val current = state.value
+        val cursor = current.selection.min.coerceIn(0, current.text.length)
+        return current.text.substring(0, cursor).takeLast(n)
+    }
+
+    override fun deleteBeforeCursor(count: Int) {
+        if (count <= 0) return
+        composingStart = null
+        composingEnd = null
+        val current = state.value
+        val full = current.text
+        val selMin = current.selection.min.coerceIn(0, full.length)
+        val selMax = current.selection.max.coerceIn(selMin, full.length)
+        // The deletion window ends at the selection: a collapsed cursor
+        // deletes exactly [count] chars before it; an active selection is
+        // removed as well, extended left by any remaining count. Near the
+        // start of the text fewer chars may exist — delete what is there.
+        val selectionLength = selMax - selMin
+        val extraBefore = (count - selectionLength).coerceAtLeast(0)
+        val deleteFrom = (selMin - extraBefore).coerceAtLeast(0)
+        val deleteTo = if (selectionLength > 0) selMax else selMin
+        if (deleteTo <= deleteFrom) return
+        val updated = full.substring(0, deleteFrom) + full.substring(deleteTo)
+        state.value = TextFieldValue(text = updated, selection = TextRange(deleteFrom))
     }
 
     override fun moveCursor(delta: Int) {

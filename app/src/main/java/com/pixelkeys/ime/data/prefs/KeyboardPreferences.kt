@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "pixel_keys_prefs")
 
@@ -137,6 +139,51 @@ data class KeyboardPreferences(
 }
 
 class PreferencesRepository(private val context: Context) {
+
+    /**
+     * Step 7: API keys live in the Keystore-encrypted [ApiKeyStore], not in
+     * plaintext DataStore. The DataStore key entries below remain only so
+     * pre-Step-7 plaintext keys can be migrated (and then scrubbed).
+     */
+    private val apiKeyStore by lazy { ApiKeyStore(context) }
+    private val keyMigrationMutex = Mutex()
+
+    /**
+     * One-time (self-healing) migration: copies any plaintext API keys left
+     * in DataStore by older versions into the encrypted store, then removes
+     * the plaintext copies. A plaintext key is only scrubbed once its
+     * encrypted copy is confirmed stored; if encryption fails the key stays
+     * put and migration retries on the next preferences emission.
+     */
+    private suspend fun migrateLegacyApiKeysIfNeeded(prefs: Preferences) {
+        val legacy = listOf(
+            AiProvider.GEMINI to prefs[Keys.GEMINI_API_KEY],
+            AiProvider.GROQ to prefs[Keys.GROQ_API_KEY],
+            AiProvider.OPENAI to prefs[Keys.OPENAI_API_KEY],
+            AiProvider.OPENROUTER to prefs[Keys.OPENROUTER_API_KEY],
+            AiProvider.CUSTOM to prefs[Keys.CUSTOM_AI_API_KEY]
+        ).filter { !it.second.isNullOrBlank() }
+        if (legacy.isEmpty()) return
+        keyMigrationMutex.withLock {
+            val existing = apiKeyStore.snapshot()
+            var allStored = true
+            for ((provider, key) in legacy) {
+                if (existing[provider].isNullOrBlank()) {
+                    if (!apiKeyStore.put(provider, key!!.trim())) allStored = false
+                }
+            }
+            if (allStored) {
+                context.dataStore.edit { editable ->
+                    editable.remove(Keys.GEMINI_API_KEY)
+                    editable.remove(Keys.GROQ_API_KEY)
+                    editable.remove(Keys.OPENAI_API_KEY)
+                    editable.remove(Keys.OPENROUTER_API_KEY)
+                    editable.remove(Keys.CUSTOM_AI_API_KEY)
+                }
+            }
+        }
+    }
+
     private object Keys {
         val THEME_ID = stringPreferencesKey("active_theme_id")
         val LANGUAGE = stringPreferencesKey("active_language")
@@ -167,6 +214,10 @@ class PreferencesRepository(private val context: Context) {
     }
 
     val preferencesFlow: Flow<KeyboardPreferences> = context.dataStore.data.map { prefs ->
+        // Step 7: migrate any legacy plaintext keys, then read keys from
+        // the encrypted store — never from DataStore.
+        migrateLegacyApiKeysIfNeeded(prefs)
+        val secureKeys = apiKeyStore.snapshot()
         KeyboardPreferences(
             activeThemeId = prefs[Keys.THEME_ID] ?: "pixel_block",
             activeLanguage = runCatching {
@@ -191,21 +242,21 @@ class PreferencesRepository(private val context: Context) {
             aiProvider = runCatching {
                 AiProvider.valueOf(prefs[Keys.AI_PROVIDER] ?: AiProvider.GEMINI.name)
             }.getOrDefault(AiProvider.GEMINI),
-            geminiApiKey = prefs[Keys.GEMINI_API_KEY] ?: "",
+            geminiApiKey = secureKeys[AiProvider.GEMINI].orEmpty(),
             geminiModel = prefs[Keys.GEMINI_MODEL]?.ifBlank { AiProvider.GEMINI.defaultModel }
                 ?: AiProvider.GEMINI.defaultModel,
-            groqApiKey = prefs[Keys.GROQ_API_KEY] ?: "",
+            groqApiKey = secureKeys[AiProvider.GROQ].orEmpty(),
             groqModel = prefs[Keys.GROQ_MODEL]?.ifBlank { AiProvider.GROQ.defaultModel }
                 ?: AiProvider.GROQ.defaultModel,
-            openaiApiKey = prefs[Keys.OPENAI_API_KEY] ?: "",
+            openaiApiKey = secureKeys[AiProvider.OPENAI].orEmpty(),
             openaiModel = prefs[Keys.OPENAI_MODEL]?.ifBlank { AiProvider.OPENAI.defaultModel }
                 ?: AiProvider.OPENAI.defaultModel,
-            openrouterApiKey = prefs[Keys.OPENROUTER_API_KEY] ?: "",
+            openrouterApiKey = secureKeys[AiProvider.OPENROUTER].orEmpty(),
             openrouterModel = prefs[Keys.OPENROUTER_MODEL]?.ifBlank { AiProvider.OPENROUTER.defaultModel }
                 ?: AiProvider.OPENROUTER.defaultModel,
             customAiBaseUrl = prefs[Keys.CUSTOM_AI_BASE_URL]?.ifBlank { AiProvider.CUSTOM.defaultBaseUrl }
                 ?: AiProvider.CUSTOM.defaultBaseUrl,
-            customAiApiKey = prefs[Keys.CUSTOM_AI_API_KEY] ?: "",
+            customAiApiKey = secureKeys[AiProvider.CUSTOM].orEmpty(),
             customAiModel = prefs[Keys.CUSTOM_AI_MODEL]?.ifBlank { AiProvider.CUSTOM.defaultModel }
                 ?: AiProvider.CUSTOM.defaultModel
         )
@@ -280,13 +331,23 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setProviderApiKey(provider: AiProvider, apiKey: String) {
         val trimmed = apiKey.trim()
+        // Step 7: keys are written to the Keystore-encrypted store. Any
+        // legacy plaintext copy in DataStore is scrubbed. If encryption is
+        // unavailable (broken Keystore), fall back to the legacy slot so the
+        // key is not lost — migration moves it once the Keystore recovers.
+        val stored = apiKeyStore.put(provider, trimmed)
         context.dataStore.edit { prefs ->
             when (provider) {
-                AiProvider.GEMINI -> prefs[Keys.GEMINI_API_KEY] = trimmed
-                AiProvider.GROQ -> prefs[Keys.GROQ_API_KEY] = trimmed
-                AiProvider.OPENAI -> prefs[Keys.OPENAI_API_KEY] = trimmed
-                AiProvider.OPENROUTER -> prefs[Keys.OPENROUTER_API_KEY] = trimmed
-                AiProvider.CUSTOM -> prefs[Keys.CUSTOM_AI_API_KEY] = trimmed
+                AiProvider.GEMINI ->
+                    if (stored) prefs.remove(Keys.GEMINI_API_KEY) else prefs[Keys.GEMINI_API_KEY] = trimmed
+                AiProvider.GROQ ->
+                    if (stored) prefs.remove(Keys.GROQ_API_KEY) else prefs[Keys.GROQ_API_KEY] = trimmed
+                AiProvider.OPENAI ->
+                    if (stored) prefs.remove(Keys.OPENAI_API_KEY) else prefs[Keys.OPENAI_API_KEY] = trimmed
+                AiProvider.OPENROUTER ->
+                    if (stored) prefs.remove(Keys.OPENROUTER_API_KEY) else prefs[Keys.OPENROUTER_API_KEY] = trimmed
+                AiProvider.CUSTOM ->
+                    if (stored) prefs.remove(Keys.CUSTOM_AI_API_KEY) else prefs[Keys.CUSTOM_AI_API_KEY] = trimmed
             }
         }
     }

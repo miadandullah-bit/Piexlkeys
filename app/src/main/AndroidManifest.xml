@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Step 7: the ML Kit GenAI libraries declare minSdk 26 while the app
+         supports 24. All GenAI access is gated behind an SDK_INT >= 26 check
+         in OnDeviceAi/GenAiPromptClient, so API 24-25 devices never load
+         those classes and simply get the "on-device AI not supported" path. -->
+    <uses-sdk tools:overrideLibrary="com.google.mlkit.genai.prompt, com.google.mlkit.genai.common" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
