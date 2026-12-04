@@ -199,26 +199,40 @@ fun SettingsScreen(
                         accent = accent
                     )
 
+                    // Step 8: sliders keep a local drag value and persist
+                    // only on release (onValueChangeFinished). Before, every
+                    // tick launched a DataStore edit — a disk write plus a
+                    // prefs re-emission per pixel of drag. `remember(persisted)`
+                    // re-syncs local state when the persisted value lands,
+                    // which is the value just released, so nothing jumps.
+                    var heightDrag by remember(prefs.heightScale) { mutableStateOf(prefs.heightScale) }
                     Text(
-                        text = "Key Height: ${(prefs.heightScale * 100).toInt()}%",
+                        text = "Key Height: ${(heightDrag * 100).toInt()}%",
                         color = StudioPalette.TextPrimary,
                         fontSize = 13.sp
                     )
                     Slider(
-                        value = prefs.heightScale,
-                        onValueChange = { scope.launch { repo.setHeightScale(it) } },
+                        value = heightDrag,
+                        onValueChange = { heightDrag = it },
+                        onValueChangeFinished = {
+                            scope.launch { repo.setHeightScale(heightDrag) }
+                        },
                         valueRange = 0.85f..1.45f,
                         colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent)
                     )
 
+                    var fontDrag by remember(prefs.keyFontSizeSp) { mutableStateOf(prefs.keyFontSizeSp) }
                     Text(
-                        text = "Key Label Size: ${prefs.keyFontSizeSp.toInt()}sp",
+                        text = "Key Label Size: ${fontDrag.toInt()}sp",
                         color = StudioPalette.TextPrimary,
                         fontSize = 13.sp
                     )
                     Slider(
-                        value = prefs.keyFontSizeSp,
-                        onValueChange = { scope.launch { repo.setKeyFontSizeSp(it) } },
+                        value = fontDrag,
+                        onValueChange = { fontDrag = it },
+                        onValueChangeFinished = {
+                            scope.launch { repo.setKeyFontSizeSp(fontDrag) }
+                        },
                         valueRange = 15f..24f,
                         colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent)
                     )
@@ -339,14 +353,20 @@ fun SettingsScreen(
                         accent = accent
                     )
 
+                    var hapticDrag by remember(prefs.hapticStrengthMs) {
+                        mutableStateOf(prefs.hapticStrengthMs.toFloat())
+                    }
                     Text(
-                        text = "Vibration Duration: ${prefs.hapticStrengthMs} ms",
+                        text = "Vibration Duration: ${hapticDrag.toInt()} ms",
                         color = StudioPalette.TextPrimary,
                         fontSize = 13.sp
                     )
                     Slider(
-                        value = prefs.hapticStrengthMs.toFloat(),
-                        onValueChange = { scope.launch { repo.setHapticStrength(it.toInt()) } },
+                        value = hapticDrag,
+                        onValueChange = { hapticDrag = it },
+                        onValueChangeFinished = {
+                            scope.launch { repo.setHapticStrength(hapticDrag.toInt()) }
+                        },
                         valueRange = 0f..50f,
                         colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent)
                     )

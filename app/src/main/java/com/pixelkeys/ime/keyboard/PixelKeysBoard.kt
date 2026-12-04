@@ -103,6 +103,27 @@ fun PixelKeysBoard(
         )
     }
 
+    // Step 8: ResizeDrawer live preview without per-tick persistence.
+    // While the resize drawer is open its sliders report drag values
+    // here (and persist only on release — Step 8 item 4); the grid
+    // renders the override until the persisted value catches up. An
+    // override clears the moment prefs reach it, or when the drawer
+    // closes, so the rendered size never jumps.
+    var resizeHeightOverride by remember { mutableStateOf<Float?>(null) }
+    var resizeFontOverride by remember { mutableStateOf<Float?>(null) }
+    LaunchedEffect(prefs.heightScale) {
+        if (resizeHeightOverride == prefs.heightScale) resizeHeightOverride = null
+    }
+    LaunchedEffect(prefs.keyFontSizeSp) {
+        if (resizeFontOverride == prefs.keyFontSizeSp) resizeFontOverride = null
+    }
+    LaunchedEffect(activeDrawer) {
+        if (activeDrawer != UtilityDrawer.RESIZE) {
+            resizeHeightOverride = null
+            resizeFontOverride = null
+        }
+    }
+
     val boardWidthFraction = if (prefs.oneHandedMode == OneHandedMode.NONE) 1f else 0.86f
     val boardAlignment = when (prefs.oneHandedMode) {
         OneHandedMode.LEFT -> Alignment.CenterStart
@@ -169,7 +190,13 @@ fun PixelKeysBoard(
                     ) {
                         controller.commitTextDirectly(it)
                     }
-                    UtilityDrawer.RESIZE -> ResizeDrawer(theme, prefs, prefsRepo)
+                    UtilityDrawer.RESIZE -> ResizeDrawer(
+                        theme = theme,
+                        prefs = prefs,
+                        prefsRepo = prefsRepo,
+                        onHeightPreview = { resizeHeightOverride = it },
+                        onFontPreview = { resizeFontOverride = it }
+                    )
                     UtilityDrawer.VOICE -> VoiceDrawer(theme, prefs, voiceController)
                     UtilityDrawer.TRANSLATE -> TranslateDrawer(
                         theme = theme,
@@ -188,7 +215,7 @@ fun PixelKeysBoard(
                 }
             }
 
-            val keyHeight = (54f * prefs.heightScale).dp
+            val keyHeight = (54f * (resizeHeightOverride ?: prefs.heightScale)).dp
 
             // Phase 3B: the whole key grid is one Canvas with one gesture
             // handler (CanvasKeyGrid) instead of a Row/Column tree of
@@ -203,7 +230,7 @@ fun PixelKeysBoard(
                 CanvasKeyGrid(
                     rows = rows,
                     theme = theme,
-                    keyFontSizeSp = prefs.keyFontSizeSp,
+                    keyFontSizeSp = resizeFontOverride ?: prefs.keyFontSizeSp,
                     keyHeight = keyHeight,
                     isTrackpadMode = isTrackpadMode,
                     shiftState = shiftState,
@@ -223,7 +250,17 @@ fun PixelKeysBoard(
                         null
                     },
                     onTouchCalibrationSample = { touchCalibVersion++ },
-                    onKeyDown = { key, view -> controller.onKeyDownHaptic(key, view) }
+                    onKeyDown = { key, view -> controller.onKeyDownHaptic(key, view) },
+                    // Step 8: swipe typing. The grid only starts a glide
+                    // under exactly the conditions the controller itself
+                    // enforces (toggle on, ALPHA layer, EN_US) — the
+                    // controller re-checks them in onSwipeUpdate /
+                    // onSwipeEnd, so the two can never disagree.
+                    swipeEnabled = prefs.swipeTypingEnabled &&
+                        layer == KeyboardLayer.ALPHA &&
+                        prefs.activeLanguage == InputLanguage.EN_US,
+                    onSwipeUpdate = { x, y -> controller.onSwipeUpdate(x, y) },
+                    onSwipeEnd = { controller.onSwipeEnd() }
                 )
             }
         }

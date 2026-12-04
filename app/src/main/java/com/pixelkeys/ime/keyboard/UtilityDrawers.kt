@@ -662,9 +662,22 @@ fun ClipboardDrawer(
 fun ResizeDrawer(
     theme: KeyboardThemeSpec,
     prefs: KeyboardPreferences,
-    prefsRepo: PreferencesRepository
+    prefsRepo: PreferencesRepository,
+    // Step 8: live drag previews, reported to the board so the grid can
+    // resize during the drag WITHOUT a DataStore write per tick. The
+    // sliders persist only on release (onValueChangeFinished) — before
+    // Step 8 every tick launched a full DataStore edit, and the board's
+    // single prefs collection re-emitted (recomposing the board) for
+    // every one of them.
+    onHeightPreview: (Float) -> Unit = {},
+    onFontPreview: (Float) -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
+    // Local drag values: the slider and its label track the finger from
+    // here; `remember(persisted)` re-syncs the moment the persisted
+    // value lands (which is the value just released, so nothing jumps).
+    var heightLocal by remember(prefs.heightScale) { mutableStateOf(prefs.heightScale) }
+    var fontLocal by remember(prefs.keyFontSizeSp) { mutableStateOf(prefs.keyFontSizeSp) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -673,26 +686,38 @@ fun ResizeDrawer(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            text = "KEY HEIGHT: ${(prefs.heightScale * 100).toInt()}%",
+            text = "KEY HEIGHT: ${(heightLocal * 100).toInt()}%",
             color = theme.keyText,
             fontSize = 12.sp,
             fontFamily = theme.keyFontFamily()
         )
         Slider(
-            value = prefs.heightScale,
-            onValueChange = { scope.launch { prefsRepo.setHeightScale(it) } },
+            value = heightLocal,
+            onValueChange = {
+                heightLocal = it
+                onHeightPreview(it)
+            },
+            onValueChangeFinished = {
+                scope.launch { prefsRepo.setHeightScale(heightLocal) }
+            },
             valueRange = 0.85f..1.45f,
             colors = SliderDefaults.colors(thumbColor = theme.accentColor, activeTrackColor = theme.accentColor)
         )
         Text(
-            text = "KEY LABEL SIZE: ${prefs.keyFontSizeSp.toInt()}sp",
+            text = "KEY LABEL SIZE: ${fontLocal.toInt()}sp",
             color = theme.keyText,
             fontSize = 12.sp,
             fontFamily = theme.keyFontFamily()
         )
         Slider(
-            value = prefs.keyFontSizeSp,
-            onValueChange = { scope.launch { prefsRepo.setKeyFontSizeSp(it) } },
+            value = fontLocal,
+            onValueChange = {
+                fontLocal = it
+                onFontPreview(it)
+            },
+            onValueChangeFinished = {
+                scope.launch { prefsRepo.setKeyFontSizeSp(fontLocal) }
+            },
             valueRange = 15f..24f,
             colors = SliderDefaults.colors(thumbColor = theme.accentColor, activeTrackColor = theme.accentColor)
         )

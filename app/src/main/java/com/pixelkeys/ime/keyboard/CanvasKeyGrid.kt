@@ -113,11 +113,32 @@ private class PointerTrack(
     val key: KeySpec,
     val flatIndex: Int,
     val rect: KeyRect,
-    var lastX: Float
+    var lastX: Float,
+    // Step 8: swipe-typing state for this pointer. [downX]/[downY] are
+    // the raw touch-down point (the glide path is fed from raw positions,
+    // never from key centres, so Step 4's re-resolution of the down
+    // target does not distort the path).
+    val downX: Float = lastX,
+    val downY: Float = 0f
 ) {
     var isLongPressed: Boolean = false
     var trackpadActive: Boolean = false
     var job: Job? = null
+
+    // Step 8: swipe decision for this pointer. Undecided until the
+    // pointer either crosses the touch slop (→ swipe if the down key is
+    // a letter and the layout has letter anchors) or is ruled out
+    // (long-press armed first, non-letter key, no anchors). Once decided
+    // it never flips back: a glide stays a glide, a tap stays a tap.
+    var swipeDecided: Boolean = false
+    var swipeActive: Boolean = false
+
+    /** The key currently carrying the press highlight while gliding. */
+    var swipeFlatIndex: Int = flatIndex
+
+    /** Last raw point actually fed to the controller (feed throttling). */
+    var lastFedX: Float = downX
+    var lastFedY: Float = downY
 }
 
 /** Everything the draw pass needs for one key that does not depend on the
@@ -417,7 +438,21 @@ internal fun CanvasKeyGrid(
     // Step 5: fired on touch DOWN with the resolved key and the grid's
     // view, so haptics land on finger-down (the board wires this to
     // HapticController.performKeyDown via the controller).
-    onKeyDown: ((KeySpec, android.view.View) -> Unit)? = null
+    onKeyDown: ((KeySpec, android.view.View) -> Unit)? = null,
+    // Step 8: swipe typing. All optional — with the defaults the grid
+    // behaves exactly as before. When [swipeEnabled], a single-finger
+    // glide that starts on a letter key and crosses the touch slop
+    // before any long-press arms becomes a swipe: the pending
+    // long-press job is cancelled, the key preview hides, raw points
+    // (normalized by SwipePathNormalizer) stream to [onSwipeUpdate],
+    // and finger-up calls [onSwipeEnd] INSTEAD of onTap. Taps,
+    // long-press secondaries, backspace repeat, the space trackpad and
+    // multi-touch rollover are untouched: movement is only ever
+    // interpreted for the pointer whose down key is a letter, and only
+    // until its gesture is decided (see PointerTrack.swipeDecided).
+    swipeEnabled: Boolean = false,
+    onSwipeUpdate: ((Float, Float) -> Unit)? = null,
+    onSwipeEnd: (() -> Unit)? = null
 ) {
     val density = LocalDensity.current
     val keyHeightPx = with(density) { keyHeight.roundToPx() }
@@ -447,6 +482,8 @@ internal fun CanvasKeyGrid(
     val currentTouchPriorsProvider = rememberUpdatedState(touchPriorsProvider)
     val currentOnTouchCalibrationSample = rememberUpdatedState(onTouchCalibrationSample)
     val currentOnKeyDown = rememberUpdatedState(onKeyDown)
+    val currentOnSwipeUpdate = rememberUpdatedState(onSwipeUpdate)
+    val currentOnSwipeEnd = rememberUpdatedState(onSwipeEnd)
     val gridView = androidx.compose.ui.platform.LocalView.current
 
     Canvas(
@@ -463,6 +500,15 @@ internal fun CanvasKeyGrid(
             .onGloballyPositioned { previewHolder.gridCoords = it }
             .pointerInput(rows) {
                 val tracks = HashMap<PointerId, PointerTrack>()
+                // Step 8: gesture thresholds in raw pixels. A letter-key
+                // press turns into a swipe once the pointer strays
+                // farther than the touch slop from its down point;
+                // streamed path points are thinned to about a quarter
+                // of the slop, so a fast glide still yields a faithful
+                // polyline without flooding the controller with
+                // near-duplicate points.
+                val swipeSlopPx = viewConfiguration.touchSlop
+                val swipeFeedStepPx = swipeSlopPx * 0.25f
                 try {
                     awaitPointerEventScope {
                         while (true) {
@@ -534,7 +580,8 @@ internal fun CanvasKeyGrid(
                                                     key = key,
                                                     flatIndex = flatIndex,
                                                     rect = rect,
-                                                    lastX = change.position.x
+                                                    lastX = change.position.x,
+                                                    downY = change.position.y
                                                 )
                                                 tracks[change.id] = newTrack
                                                 pressHolder.press(flatIndex)
@@ -570,16 +617,112 @@ internal fun CanvasKeyGrid(
                                                 // trackpad sensitivity.
                                                 currentOnTrackpadDrag.value(rawDx / 1.04f)
                                             }
+                                        } else if (swipeEnabled && currentOnSwipeUpdate.value != null) {
+                                            // Step 8: swipe typing. Only a
+                                            // letter-key press can become a
+                                            // glide, and only if it crosses
+                                            // the slop before its long-press
+                                            // arms — a key whose secondary
+                                            // already armed keeps the old
+                                            // behaviour exactly (moves
+                                            // ignored, secondary fires on
+                                            // up). At most one glide runs at
+                                            // a time; other pointers keep
+                                            // their normal tap semantics.
+                                            val px = change.position.x
+                                            val py = change.position.y
+                                            if (!track.swipeDecided) {
+                                                val dx = px - track.downX
+                                                val dy = py - track.downY
+                                                if (!track.isLongPressed &&
+                                                    dx * dx + dy * dy > swipeSlopPx * swipeSlopPx
+                                                ) {
+                                                    track.swipeDecided = true
+                                                    val start = if (SwipePathNormalizer.isSwipeStartKey(track.key) &&
+                                                        tracks.values.none { it.swipeActive }
+                                                    ) {
+                                                        SwipePathNormalizer.normalize(
+                                                            gridState.rects, gridState.flatKeys,
+                                                            track.downX, track.downY
+                                                        )
+                                                    } else {
+                                                        null
+                                                    }
+                                                    if (start != null) {
+                                                        track.swipeActive = true
+                                                        // The pending secondary
+                                                        // long-press must not
+                                                        // arm mid-glide.
+                                                        track.job?.cancel()
+                                                        previewHolder.hide(track.key.id)
+                                                        currentOnSwipeUpdate.value
+                                                            ?.invoke(start.first, start.second)
+                                                        track.lastFedX = track.downX
+                                                        track.lastFedY = track.downY
+                                                    }
+                                                }
+                                            }
+                                            if (track.swipeActive) {
+                                                change.consume()
+                                                // The press highlight follows
+                                                // the finger, through the
+                                                // same pressed set the draw
+                                                // pass already renders.
+                                                val hover = KeyGridGeometry.hitTest(
+                                                    gridState.rects, px, py
+                                                )
+                                                if (hover >= 0 && hover != track.swipeFlatIndex) {
+                                                    pressHolder.release(track.swipeFlatIndex)
+                                                    pressHolder.press(hover)
+                                                    track.swipeFlatIndex = hover
+                                                }
+                                                val fdx = px - track.lastFedX
+                                                val fdy = py - track.lastFedY
+                                                if (fdx * fdx + fdy * fdy >= swipeFeedStepPx * swipeFeedStepPx) {
+                                                    val n = SwipePathNormalizer.normalize(
+                                                        gridState.rects, gridState.flatKeys, px, py
+                                                    )
+                                                    if (n != null) {
+                                                        currentOnSwipeUpdate.value
+                                                            ?.invoke(n.first, n.second)
+                                                        track.lastFedX = px
+                                                        track.lastFedY = py
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                     !change.pressed && change.previousPressed && track != null -> {
                                         tracks.remove(change.id)
                                         track.job?.cancel()
-                                        pressHolder.release(track.flatIndex)
+                                        // Step 8: while gliding, the press
+                                        // highlight sits on swipeFlatIndex,
+                                        // not on the down key.
+                                        pressHolder.release(
+                                            if (track.swipeActive) track.swipeFlatIndex else track.flatIndex
+                                        )
                                         previewHolder.hide(track.key.id)
                                         val secLabel = track.key.secondaryLabel
                                         when {
                                             track.trackpadActive -> currentOnTrackpadEnd.value()
+                                            track.swipeActive -> {
+                                                // The lift position is the
+                                                // path's end — the decoder
+                                                // reads its end-letter
+                                                // candidates from it, so feed
+                                                // it unthrottled, then end
+                                                // the glide INSTEAD of
+                                                // tapping the down key.
+                                                val end = SwipePathNormalizer.normalize(
+                                                    gridState.rects, gridState.flatKeys,
+                                                    change.position.x, change.position.y
+                                                )
+                                                if (end != null) {
+                                                    currentOnSwipeUpdate.value
+                                                        ?.invoke(end.first, end.second)
+                                                }
+                                                currentOnSwipeEnd.value?.invoke()
+                                            }
                                             track.isLongPressed && track.key.type == KeyType.CHAR &&
                                                 secLabel != null -> currentOnSecondaryTap.value(secLabel)
                                             !track.isLongPressed -> currentOnTap.value(track.key)
