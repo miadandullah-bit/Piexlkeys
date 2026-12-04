@@ -222,7 +222,8 @@ fun PixelKeysBoard(
                     } else {
                         null
                     },
-                    onTouchCalibrationSample = { touchCalibVersion++ }
+                    onTouchCalibrationSample = { touchCalibVersion++ },
+                    onKeyDown = { key, view -> controller.onKeyDownHaptic(key, view) }
                 )
             }
         }
