@@ -263,6 +263,26 @@ class KeyboardController(
         }
     }
 
+    // Step 4: next-letter priors for touch prediction, cached per
+    // composing prefix (the prefix changes on nearly every keystroke, but
+    // a touch-down never needs a fresher map than the last keystroke's).
+    private var cachedPriorPrefix: String? = null
+    private var cachedPriors: Map<Char, Float> = emptyMap()
+
+    /** Priors for the letter most likely to follow the current composing
+     *  prefix; empty when nothing is composing (the provider then yields
+     *  the first-letter distribution). Called from the board's touch-down
+     *  path only. */
+    fun nextLetterPriors(): Map<Char, Float> {
+        val composing = _uiState.value.composingWord
+        val prefix = composing.takeLastWhile { it.isLetter() }.lowercase()
+        if (prefix != cachedPriorPrefix) {
+            cachedPriors = EnglishEngine.nextLetterPriors(prefix)
+            cachedPriorPrefix = prefix
+        }
+        return cachedPriors
+    }
+
     fun onSecondaryCharTap(secondaryChar: String) {
         hapticController.performKeyPress(
             durationMs = (currentPrefs.hapticStrengthMs + 6).coerceAtMost(50),

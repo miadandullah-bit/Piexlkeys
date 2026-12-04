@@ -141,6 +141,19 @@ object EnglishEngine {
     /** Word count of the installed dictionary, 0 when on the bootstrap list. */
     fun installedDictionarySize(): Int = dictionary?.size ?: 0
 
+    /** Bootstrap dictionary as a provider, for priors before the real one loads. */
+    private val baseProvider: DictionaryProvider by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        DictionaryProvider.fromWords(baseDictionaryDistinct)
+    }
+
+    /**
+     * Step 4: next-letter priors for touch prediction, from the installed
+     * dictionary (or the bootstrap list before it loads). See
+     * [DictionaryProvider.nextLetterPriors].
+     */
+    fun nextLetterPriors(prefix: String): Map<Char, Float> =
+        (dictionary ?: baseProvider).nextLetterPriors(prefix)
+
     private val dpBufferThreadLocal = object : ThreadLocal<IntArray>() {
         override fun initialValue(): IntArray = IntArray(64)
     }

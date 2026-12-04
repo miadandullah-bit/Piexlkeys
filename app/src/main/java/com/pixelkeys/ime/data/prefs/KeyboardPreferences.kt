@@ -101,6 +101,8 @@ data class KeyboardPreferences(
     val soundEnabled: Boolean = false,
     val autocorrectEnabled: Boolean = true,
     val learningEnabled: Boolean = true,
+    val smartTouchTargetsEnabled: Boolean = true,
+    val touchCalibrationData: String = "",
     val swipeTypingEnabled: Boolean = true,
     val clipboardAutoCapture: Boolean = true,
     val aiProvider: AiProvider = AiProvider.GEMINI,
@@ -197,6 +199,8 @@ class PreferencesRepository(private val context: Context) {
         val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
         val AUTOCORRECT = booleanPreferencesKey("autocorrect_enabled")
         val LEARNING_ENABLED = booleanPreferencesKey("learning_enabled")
+        val SMART_TOUCH_TARGETS = booleanPreferencesKey("smart_touch_targets_enabled")
+        val TOUCH_CALIBRATION = stringPreferencesKey("touch_calibration_data")
         val SWIPE_TYPING = booleanPreferencesKey("swipe_typing_enabled")
         val CLIPBOARD_AUTO_CAPTURE = booleanPreferencesKey("clipboard_auto_capture")
         val AI_PROVIDER = stringPreferencesKey("ai_provider")
@@ -237,6 +241,8 @@ class PreferencesRepository(private val context: Context) {
             soundEnabled = prefs[Keys.SOUND_ENABLED] ?: false,
             autocorrectEnabled = prefs[Keys.AUTOCORRECT] ?: true,
             learningEnabled = prefs[Keys.LEARNING_ENABLED] ?: true,
+            smartTouchTargetsEnabled = prefs[Keys.SMART_TOUCH_TARGETS] ?: true,
+            touchCalibrationData = prefs[Keys.TOUCH_CALIBRATION] ?: "",
             swipeTypingEnabled = prefs[Keys.SWIPE_TYPING] ?: true,
             clipboardAutoCapture = prefs[Keys.CLIPBOARD_AUTO_CAPTURE] ?: true,
             aiProvider = runCatching {
@@ -315,6 +321,19 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setLearningEnabled(enabled: Boolean) {
         context.dataStore.edit { it[Keys.LEARNING_ENABLED] = enabled }
+    }
+
+    suspend fun setSmartTouchTargetsEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.SMART_TOUCH_TARGETS] = enabled }
+    }
+
+    /** Step 4: persists the encoded per-row touch calibration (tiny string). */
+    suspend fun setTouchCalibrationData(data: String) {
+        context.dataStore.edit { it[Keys.TOUCH_CALIBRATION] = data }
+    }
+
+    suspend fun resetTouchCalibration() {
+        context.dataStore.edit { it.remove(Keys.TOUCH_CALIBRATION) }
     }
 
     suspend fun setSwipeTypingEnabled(enabled: Boolean) {

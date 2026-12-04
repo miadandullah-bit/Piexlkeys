@@ -291,6 +291,25 @@ fun SettingsScreen(
                         accent = accent
                     ) { scope.launch { repo.setLearningEnabled(it) } }
 
+                    StudioToggleRow(
+                        title = "Smart Touch Targets",
+                        description = "Predict the key you meant to tap and widen its invisible touch area. Keys look exactly the same",
+                        checked = prefs.smartTouchTargetsEnabled,
+                        accent = accent
+                    ) { scope.launch { repo.setSmartTouchTargetsEnabled(it) } }
+
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                repo.resetTouchCalibration()
+                                learnStatusMsg = "Touch calibration reset."
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Reset Touch Calibration", fontSize = 12.sp)
+                    }
+
                     OutlinedButton(
                         onClick = {
                             scope.launch {

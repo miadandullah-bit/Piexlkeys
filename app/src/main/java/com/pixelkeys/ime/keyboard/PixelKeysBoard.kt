@@ -41,6 +41,7 @@ import androidx.compose.ui.zIndex
 import com.pixelkeys.ime.data.local.ClipboardDao
 import com.pixelkeys.ime.data.local.ClipboardItemEntity
 import com.pixelkeys.ime.data.local.ClipboardSyncManager
+import com.pixelkeys.ime.data.prefs.InputLanguage
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.data.prefs.OneHandedMode
 import com.pixelkeys.ime.data.prefs.PreferencesRepository
@@ -48,6 +49,7 @@ import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.theme.DotMatrixText
 import com.pixelkeys.ime.theme.KeyboardThemeSpec
 import com.pixelkeys.ime.theme.contrastTextOn
+import kotlinx.coroutines.delay
 
 @Composable
 fun PixelKeysBoard(
@@ -109,6 +111,29 @@ fun PixelKeysBoard(
     }
 
     val previewHolder = remember { KeyPreviewHolder() }
+
+    // Step 4: touch prediction calibration. The holder lives here; the
+    // grid records confident-tap samples into it and bumps the version,
+    // and persistence to DataStore is debounced so a burst of typing
+    // writes at most once per pause. The persisted string is loaded back
+    // whenever it changes (including Settings → Reset).
+    val touchCalibration = remember { TouchCalibration() }
+    LaunchedEffect(prefs.touchCalibrationData) {
+        touchCalibration.loadFrom(prefs.touchCalibrationData)
+    }
+    var touchCalibVersion by remember { mutableStateOf(0) }
+    LaunchedEffect(touchCalibVersion) {
+        if (touchCalibVersion > 0) {
+            delay(1500)
+            prefsRepo.setTouchCalibrationData(touchCalibration.encode())
+        }
+    }
+    // Linguistic priors apply only on the ALPHA layer in English/Avro
+    // (the composing prefix is Latin there); every other layer/language
+    // gets spatial-only prediction.
+    val useLinguisticPriors = layer == KeyboardLayer.ALPHA &&
+        (prefs.activeLanguage == InputLanguage.EN_US ||
+            prefs.activeLanguage == InputLanguage.AVRO_BN)
 
     Box(
         modifier = modifier
@@ -189,7 +214,15 @@ fun PixelKeysBoard(
                     onTrackpadStart = { controller.onTrackpadStart() },
                     onTrackpadDrag = { controller.onTrackpadDrag(it) },
                     onTrackpadEnd = { controller.onTrackpadEnd() },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    touchPredictionEnabled = prefs.smartTouchTargetsEnabled,
+                    touchCalibration = touchCalibration,
+                    touchPriorsProvider = if (useLinguisticPriors) {
+                        { controller.nextLetterPriors() }
+                    } else {
+                        null
+                    },
+                    onTouchCalibrationSample = { touchCalibVersion++ }
                 )
             }
         }
