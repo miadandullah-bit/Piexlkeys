@@ -22,6 +22,16 @@ class VoiceTypingController(
     private val onCommitText: (String) -> Unit
 ) {
     private var speechRecognizer: SpeechRecognizer? = null
+
+    /**
+     * Phase 5: true while a recognizer exists and has not been torn down.
+     * stopListening() is called unconditionally from onFinishInputView /
+     * onDestroy even when voice typing was never started; this flag lets
+     * those calls return immediately instead of touching a null recognizer
+     * and copying the state on every keyboard close.
+     */
+    private var recognizerActive = false
+
     private val _state = MutableStateFlow(VoiceState())
     val state: StateFlow<VoiceState> = _state.asStateFlow()
 
@@ -88,9 +98,12 @@ class VoiceTypingController(
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         }
         recognizer.startListening(intent)
+        recognizerActive = true
     }
 
     fun stopListening() {
+        if (!recognizerActive) return
+        recognizerActive = false
         speechRecognizer?.stopListening()
         speechRecognizer?.destroy()
         speechRecognizer = null

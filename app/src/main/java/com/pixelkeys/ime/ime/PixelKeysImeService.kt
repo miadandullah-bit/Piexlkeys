@@ -5,6 +5,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.Lifecycle
@@ -19,6 +20,7 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.pixelkeys.ime.PixelKeysApp
+import com.pixelkeys.ime.data.local.CustomThemeEntity
 import com.pixelkeys.ime.data.local.UserWordDao
 import com.pixelkeys.ime.data.local.UserWordEntity
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
@@ -37,6 +39,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 class PixelKeysImeService : InputMethodService(),
@@ -55,6 +59,15 @@ class PixelKeysImeService : InputMethodService(),
 
     private lateinit var keyboardController: KeyboardController
     private lateinit var voiceController: VoiceTypingController
+    private lateinit var targetAdapter: InputConnectionTargetAdapter
+
+    /**
+     * Phase 4: the one preferences collection for the whole IME. The
+     * serviceScope collector in onCreate feeds this StateFlow (and the
+     * controller); the Compose tree observes it instead of opening a
+     * second DataStore collection via preferencesFlow.collectAsState.
+     */
+    private val prefsState = MutableStateFlow(KeyboardPreferences())
 
     override fun onCreate() {
         super.onCreate()
@@ -64,10 +77,11 @@ class PixelKeysImeService : InputMethodService(),
         val app = application as PixelKeysApp
         app.clipboardSyncManager.startListening()
 
-        val adapter = InputConnectionTargetAdapter(
+        targetAdapter = InputConnectionTargetAdapter(
             inputConnectionProvider = { currentInputConnection },
             editorInfoProvider = { currentInputEditorInfo }
         )
+        val adapter = targetAdapter
         keyboardController = KeyboardController(
             scope = serviceScope,
             prefsRepo = app.preferencesRepository,
@@ -112,6 +126,7 @@ class PixelKeysImeService : InputMethodService(),
 
         serviceScope.launch {
             app.preferencesRepository.preferencesFlow.collect { prefs ->
+                prefsState.value = prefs
                 keyboardController.updatePreferences(prefs)
                 app.clipboardSyncManager.autoCaptureEnabled = prefs.clipboardAutoCapture
             }
@@ -120,7 +135,33 @@ class PixelKeysImeService : InputMethodService(),
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
+        // Phase 5: a new input target means any cached selection knowledge
+        // in the adapter belongs to the previous editor — forget it.
+        if (::targetAdapter.isInitialized) targetAdapter.invalidateSelectionCache()
         keyboardController.resetSession()
+    }
+
+    override fun onUpdateSelection(
+        oldSelStart: Int,
+        oldSelEnd: Int,
+        newSelStart: Int,
+        newSelEnd: Int,
+        candidatesStart: Int,
+        candidatesEnd: Int
+    ) {
+        super.onUpdateSelection(
+            oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd
+        )
+        // Phase 5: the editor just reported its selection, so refresh the
+        // adapter's cache from it instead of paying an IPC
+        // getSelectedText() on the next backspace press/tick.
+        if (::targetAdapter.isInitialized) {
+            if (newSelStart == newSelEnd) {
+                targetAdapter.markSelectionEmpty()
+            } else {
+                targetAdapter.invalidateSelectionCache()
+            }
+        }
     }
 
     override fun onStartInputView(editorInfo: EditorInfo?, restarting: Boolean) {
@@ -156,9 +197,27 @@ class PixelKeysImeService : InputMethodService(),
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
 
             setContent {
-                val prefs by app.preferencesRepository.preferencesFlow.collectAsState(initial = KeyboardPreferences())
-                val customThemes by app.database.customThemeDao().observeAll().collectAsState(initial = emptyList())
-                val clipboardItems by app.database.clipboardDao().observeAll().collectAsState(initial = emptyList())
+                // Phase 4: observe the service's single prefs collection
+                // (see prefsState) instead of collecting preferencesFlow a
+                // second time here.
+                val prefs by prefsState.collectAsState()
+
+                // Phase 4: the custom-theme table is only queried when the
+                // active theme id actually names a custom theme. Built-in
+                // and Dynamic You resolutions never open Room for themes,
+                // and the clipboard table is not queried here at all — the
+                // board collects it only while the clipboard drawer is open.
+                val customThemesFlow = remember(prefs.activeThemeId) {
+                    val activeId = prefs.activeThemeId
+                    if (activeId != "dynamic_you" &&
+                        BuiltInThemes.allBuiltIns.none { it.id == activeId }
+                    ) {
+                        app.database.customThemeDao().observeAll()
+                    } else {
+                        flowOf(emptyList<CustomThemeEntity>())
+                    }
+                }
+                val customThemes by customThemesFlow.collectAsState(initial = emptyList())
 
                 val dynamicYou = BuiltInThemes.resolveDynamicYou(this@PixelKeysImeService)
                 val theme = when (prefs.activeThemeId) {
@@ -173,7 +232,6 @@ class PixelKeysImeService : InputMethodService(),
                     prefs = prefs,
                     prefsRepo = app.preferencesRepository,
                     theme = theme,
-                    clipboardItems = clipboardItems,
                     clipboardDao = app.database.clipboardDao(),
                     clipboardSyncManager = app.clipboardSyncManager,
                     voiceController = voiceController

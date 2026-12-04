@@ -21,29 +21,65 @@ class InputConnectionTargetAdapter(
     private val editorInfoProvider: () -> EditorInfo?
 ) : TextTargetAdapter {
 
+    /**
+     * Phase 5: getSelectedText() is an IPC round-trip, and deleteBackward
+     * used to pay it on EVERY call — including every ~45ms tick of a
+     * backspace hold. This caches the "there is no selection" fact for a
+     * gesture/segment: it is set by deleteBackward itself (a deleted
+     * selection stays deleted) and by the IME service when the editor
+     * reports a collapsed selection via onUpdateSelection, and it is
+     * forgotten whenever anything else moves text or cursor (the other
+     * adapter operations below, a reported non-empty selection, or a new
+     * input target). Semantics are unchanged: whenever the cache does not
+     * prove the selection is empty, the selection is checked and, if
+     * present, deleted exactly as before.
+     */
+    @Volatile
+    private var selectionKnownEmpty = false
+
+    /** Phase 5: forget the cached selection knowledge (editor state changed). */
+    fun invalidateSelectionCache() {
+        selectionKnownEmpty = false
+    }
+
+    /** Phase 5: the editor reported a collapsed selection — cache that fact. */
+    fun markSelectionEmpty() {
+        selectionKnownEmpty = true
+    }
+
     override fun commitText(text: String) {
+        invalidateSelectionCache()
         inputConnectionProvider()?.commitText(text, 1)
     }
 
     override fun setComposingText(text: String) {
+        invalidateSelectionCache()
         inputConnectionProvider()?.setComposingText(text, 1)
     }
 
     override fun finishComposingText() {
+        invalidateSelectionCache()
         inputConnectionProvider()?.finishComposingText()
     }
 
     override fun deleteBackward(count: Int) {
         val ic = inputConnectionProvider() ?: return
-        val selected = ic.getSelectedText(0)
-        if (!selected.isNullOrEmpty()) {
-            ic.commitText("", 1)
-        } else {
-            ic.deleteSurroundingText(count, 0)
+        if (!selectionKnownEmpty) {
+            val selected = ic.getSelectedText(0)
+            if (!selected.isNullOrEmpty()) {
+                ic.commitText("", 1)
+                // The selection is deleted and the cursor collapsed, so
+                // the rest of this gesture can skip the IPC check.
+                selectionKnownEmpty = true
+                return
+            }
+            selectionKnownEmpty = true
         }
+        ic.deleteSurroundingText(count, 0)
     }
 
     override fun moveCursor(delta: Int) {
+        invalidateSelectionCache()
         val ic = inputConnectionProvider() ?: return
         val keyCode = if (delta < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT
         val steps = kotlin.math.abs(delta)
@@ -54,6 +90,7 @@ class InputConnectionTargetAdapter(
     }
 
     override fun performEditorAction() {
+        invalidateSelectionCache()
         val ic = inputConnectionProvider() ?: return
         val actionId = (editorInfoProvider()?.imeOptions ?: 0) and EditorInfo.IME_MASK_ACTION
         if (actionId != EditorInfo.IME_ACTION_NONE && actionId != EditorInfo.IME_ACTION_UNSPECIFIED) {

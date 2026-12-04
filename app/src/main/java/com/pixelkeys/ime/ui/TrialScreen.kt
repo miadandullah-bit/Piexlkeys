@@ -27,6 +27,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,7 +46,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pixelkeys.ime.PixelKeysApp
-import com.pixelkeys.ime.data.local.ClipboardItemEntity
 import com.pixelkeys.ime.data.prefs.InputLanguage
 import com.pixelkeys.ime.data.prefs.KeyboardPreferences
 import com.pixelkeys.ime.engine.VoiceTypingController
@@ -63,7 +63,6 @@ fun TrialScreen(
     app: PixelKeysApp,
     prefs: KeyboardPreferences,
     theme: KeyboardThemeSpec,
-    clipboardItems: List<ClipboardItemEntity>,
     imeEnabled: Boolean,
     imeSelected: Boolean,
     onOpenThemes: () -> Unit,
@@ -81,7 +80,12 @@ fun TrialScreen(
             target = adapter
         )
     }
-    controller.updatePreferences(prefs)
+    // Phase 6: applying preferences is a side effect — it used to run
+    // during composition on every recomposition. It now runs once per
+    // prefs change, after composition.
+    LaunchedEffect(prefs) {
+        controller.updatePreferences(prefs)
+    }
 
     val voiceController = remember {
         VoiceTypingController(context) { spoken ->
@@ -294,7 +298,6 @@ fun TrialScreen(
             prefs = prefs,
             prefsRepo = app.preferencesRepository,
             theme = theme,
-            clipboardItems = clipboardItems,
             clipboardDao = app.database.clipboardDao(),
             clipboardSyncManager = app.clipboardSyncManager,
             voiceController = voiceController

@@ -155,7 +155,6 @@ fun PixelKeysStudioScreen(app: PixelKeysApp) {
                     app = app,
                     prefs = prefs,
                     theme = activeTheme,
-                    clipboardItems = clipboardItems,
                     imeEnabled = imeEnabled,
                     imeSelected = imeSelected,
                     onOpenThemes = { selectedTab = 1 },

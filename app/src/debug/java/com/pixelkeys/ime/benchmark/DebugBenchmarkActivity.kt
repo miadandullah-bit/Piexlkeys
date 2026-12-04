@@ -305,7 +305,6 @@ private fun DebugBenchmarkScreen(app: PixelKeysApp, createStartNs: Long) {
             prefs = activePrefs,
             prefsRepo = app.preferencesRepository,
             theme = BuiltInThemes.PixelBlock,
-            clipboardItems = emptyList(),
             clipboardDao = app.database.clipboardDao(),
             clipboardSyncManager = app.clipboardSyncManager,
             voiceController = voiceController,
