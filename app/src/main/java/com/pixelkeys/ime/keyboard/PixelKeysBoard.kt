@@ -20,6 +20,7 @@ import com.pixelkeys.ime.ui.PixelKeysIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -45,8 +46,6 @@ import com.pixelkeys.ime.engine.VoiceTypingController
 import com.pixelkeys.ime.theme.DotMatrixText
 import com.pixelkeys.ime.theme.KeyboardThemeSpec
 import com.pixelkeys.ime.theme.contrastTextOn
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 
 @Composable
 fun PixelKeysBoard(
@@ -54,41 +53,41 @@ fun PixelKeysBoard(
     prefs: KeyboardPreferences,
     prefsRepo: PreferencesRepository,
     theme: KeyboardThemeSpec,
-    clipboardItems: List<ClipboardItemEntity>,
     clipboardDao: ClipboardDao,
     clipboardSyncManager: ClipboardSyncManager,
     voiceController: VoiceTypingController,
     modifier: Modifier = Modifier
 ) {
-    val suggestions by remember(controller) {
-        controller.uiState.map { it.suggestions }.distinctUntilChanged()
-    }.collectAsState(initial = emptyList())
-
+    // Phase 4: the board used to split uiState into six separate
+    // map + distinctUntilChanged flows (plus a seventh, aiRefine, whose
+    // value was never even read here), each with its own collector and
+    // derived-flow allocation. The controller's StateFlow already
+    // conflates unchanged states via data-class equality, and Phase 3A's
+    // stable theme/model types keep recomposition scoped to the fields
+    // that actually changed — so the board now collects the single
+    // uiState flow and reads the fields it needs.
+    val uiState by controller.uiState.collectAsState()
+    val suggestions = uiState.suggestions
     // Step 3: the controller marks WHY the first chip is special (frequent
     // personal word or next-word prediction); the bar just renders it.
-    val topSuggestionKind by remember(controller) {
-        controller.uiState.map { it.topSuggestionKind }.distinctUntilChanged()
-    }.collectAsState(initial = TopSuggestionKind.NONE)
+    val topSuggestionKind = uiState.topSuggestionKind
+    val activeDrawer = uiState.activeDrawer
+    val layer = uiState.layer
+    val shiftState = uiState.shiftState
+    val isTrackpadMode = uiState.isTrackpadMode
 
-    val aiRefineState by remember(controller) {
-        controller.uiState.map { it.aiRefine }.distinctUntilChanged()
-    }.collectAsState(initial = AiRefineState())
-
-    val activeDrawer by remember(controller) {
-        controller.uiState.map { it.activeDrawer }.distinctUntilChanged()
-    }.collectAsState(initial = UtilityDrawer.NONE)
-
-    val layer by remember(controller) {
-        controller.uiState.map { it.layer }.distinctUntilChanged()
-    }.collectAsState(initial = KeyboardLayer.ALPHA)
-
-    val shiftState by remember(controller) {
-        controller.uiState.map { it.shiftState }.distinctUntilChanged()
-    }.collectAsState(initial = ShiftState.OFF)
-
-    val isTrackpadMode by remember(controller) {
-        controller.uiState.map { it.isTrackpadMode }.distinctUntilChanged()
-    }.collectAsState(initial = false)
+    // Phase 4: clipboard history is queried only while the clipboard
+    // drawer is open — previously the IME collected observeAll() for the
+    // whole lifetime of the input view, opening Room on every keyboard
+    // start even if the drawer was never opened. The last loaded items
+    // are kept (not cleared) when the drawer closes, so the close
+    // animation renders exactly what it did before; only the query stops.
+    var clipboardItems by remember { mutableStateOf<List<ClipboardItemEntity>>(emptyList()) }
+    LaunchedEffect(activeDrawer, clipboardDao) {
+        if (activeDrawer == UtilityDrawer.CLIPBOARD) {
+            clipboardDao.observeAll().collect { clipboardItems = it }
+        }
+    }
 
     val rows = remember(prefs.activeLanguage, layer, shiftState, prefs.showNumberRow, prefs.showEmojiKey) {
         KeyboardLayouts.getRows(

@@ -6,7 +6,9 @@ import android.content.Context
 import android.os.Build
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -77,14 +79,42 @@ class ClipboardSyncManager(
         return text.take(4000)
     }
 
-    fun syncNow(forceCapture: Boolean = false) {
-        val text = readCurrentSystemClip()
-        _lastSystemClip.value = text
-        if (text.isNullOrBlank()) return
-        if (!autoCaptureEnabled && !forceCapture) return
+    private var pendingSyncJob: Job? = null
+    private var pendingSyncForced = false
 
-        scope.launch {
+    /**
+     * Phase 4: the last clip text the sync path actually saved. An
+     * unchanged system clip is skipped before any Room query — previously
+     * every syncNow (keyboard open, window focus, resume, clip listener)
+     * re-ran findByText and re-touched the same row.
+     */
+    @Volatile
+    private var lastSyncedText: String? = null
+
+    /**
+     * Phase 4: syncNow used to read the system clipboard synchronously on
+     * the caller's thread (frequently the main thread) and launch a Room
+     * write per call. Now the read + save run entirely on the IO scope,
+     * bursts are debounced latest-only (~300ms), and an unchanged clip
+     * never reaches Room. A queued forced sync is never displaced by a
+     * later unforced call, so explicit captures (Sync button, Trial
+     * "Copy Test Clip") cannot be lost to the clip-change listener.
+     */
+    @Synchronized
+    fun syncNow(forceCapture: Boolean = false) {
+        val pending = pendingSyncJob
+        if (pending != null && pending.isActive && pendingSyncForced && !forceCapture) return
+        pending?.cancel()
+        pendingSyncForced = forceCapture
+        pendingSyncJob = scope.launch {
+            delay(SYNC_DEBOUNCE_MS)
+            val text = readCurrentSystemClip()
+            _lastSystemClip.value = text
+            if (text.isNullOrBlank()) return@launch
+            if (!autoCaptureEnabled && !forceCapture) return@launch
+            if (!forceCapture && text == lastSyncedText) return@launch
             saveClipText(text)
+            lastSyncedText = text
         }
     }
 
@@ -99,5 +129,10 @@ class ClipboardSyncManager(
             clipboardDao.insert(ClipboardItemEntity(text = text, timestamp = now))
             clipboardDao.trimUnpinned(50)
         }
+    }
+
+    private companion object {
+        /** Phase 4: latest-only debounce window for clipboard sync bursts. */
+        const val SYNC_DEBOUNCE_MS = 300L
     }
 }

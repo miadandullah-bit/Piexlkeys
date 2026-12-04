@@ -592,7 +592,11 @@ class KeyboardController(
     fun commitAiRefineResult(originalLength: Int) {
         val preview = _uiState.value.aiRefine.previewText ?: return
         commitPendingComposing()
-        if (originalLength > 0) repeat(originalLength) { target.deleteBackward(1) }
+        // Phase 5: one counted delete instead of originalLength single-char
+        // deletes — the adapter checks the selection once and issues a
+        // single deleteSurroundingText(originalLength, 0) when there is no
+        // selection (previously: one IPC selection check per character).
+        if (originalLength > 0) target.deleteBackward(originalLength)
         target.commitText(preview)
         _uiState.update { it.copy(aiRefine = AiRefineState()) }
     }
